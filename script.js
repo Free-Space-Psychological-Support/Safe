@@ -930,6 +930,294 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
   }
 
   // Public Pages
+
+  /* === HOME-ONLY HUGE Disability Support & Accessibility Hub === */
+  const FS_A11Y_KEY = 'fs_a11y_prefs_v1';
+  function fsGetA11y(){
+    try {
+      const d = JSON.parse(localStorage.getItem(FS_A11Y_KEY) || '{}');
+      return {
+        scale: (typeof d.scale === 'number' && d.scale >= 90 && d.scale <= 145) ? d.scale : 100,
+        contrast: !!d.contrast,
+        motion: !!d.motion,
+        dyslexia: !!d.dyslexia,
+        links: !!d.links,
+        tab: ['mobility','visual','hearing','learning'].includes(d.tab) ? d.tab : 'mobility'
+      };
+    } catch(_e) {
+      return { scale:100, contrast:false, motion:false, dyslexia:false, links:false, tab:'mobility' };
+    }
+  }
+  function fsSaveA11y(st){
+    try { localStorage.setItem(FS_A11Y_KEY, JSON.stringify(st)); } catch(_e) {}
+  }
+  function fsApplyA11y(st){
+    const s = st || fsGetA11y();
+    const r = document.documentElement;
+    r.style.fontSize = (s.scale === 100) ? '' : (s.scale + '%');
+    r.classList.toggle('fs-a11y-contrast', !!s.contrast);
+    r.classList.toggle('fs-a11y-motion', !!s.motion);
+    r.classList.toggle('fs-a11y-dyslexia', !!s.dyslexia);
+    r.classList.toggle('fs-a11y-links', !!s.links);
+    const val = document.getElementById('fsA11yScaleVal');
+    if (val) val.textContent = s.scale + '%';
+    document.querySelectorAll('[data-a11y-tgl]').forEach(btn => {
+      const k = btn.getAttribute('data-a11y-tgl');
+      const on = !!s[k];
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+  }
+  fsApplyA11y(fsGetA11y());
+
+  const FS_A11Y_PILLARS = {
+    mobility: {
+      ico: '♿',
+      title_ar: 'الدعم النفسي لذوي الإعاقة الحركية',
+      title_en: 'Physical Disability Support',
+      short_ar: 'تعزيز الاستقلالية، التعامل مع مشاعر العزلة، وبناء ثقة هادئة يومًا بعد يوم.',
+      short_en: 'Building autonomy, easing isolation, and nurturing steady self-confidence.',
+      tag_ar: 'استقلالية وثقة',
+      tag_en: 'Autonomy & Confidence',
+      detail_ar: 'التحدي النفسي الأكبر ليس في الجسد، بل في النظرة المجتمعية أو الضغط اليومي المستمر. مساحتنا تمنحك أدوات عملية للتعبير عن مشاعرك بدون أحكام.',
+      detail_en: 'The heaviest burden is often social stigma and daily exhaustion, not ability itself. Our space gives you judgment-free tools to process emotions.',
+      steps_ar: [
+        'قسّم أهدافك اليومية لخطوات صغيرة واقعية تحتفل بكل إنجاز فيها بدون جلد للذات.',
+        'ضع حدودًا نفسية واضحة أمام الشفقة الزائدة أو النصائح غير المطلوبة.',
+        'شارك في الجلسات الصوتية أو النصية من مكانك المريح بحرية وسرية كاملة.'
+      ],
+      steps_en: [
+        'Break daily goals into manageable steps and celebrate every win kindly.',
+        'Set calm, clear boundaries against pity or unsolicited advice.',
+        'Join live audio or text-friendly support circles comfortably from home.'
+      ],
+      note_ar: 'قوتك لا تُقاس بطريقة حركتك، بل بقدرتك على الاستمرار والاعتناء بنفسك.',
+      note_en: 'Your strength is measured by your resilience and self-care, not how you move.'
+    },
+    visual: {
+      ico: '👁️',
+      title_ar: 'الدعم النفسي لذوي الإعاقة البصرية',
+      title_en: 'Visual Disability Support',
+      short_ar: 'تجربة صديقة للصوت والاستماع العربي، لتصل لكل محتوى براحة وثقة تامة.',
+      short_en: 'Audio-first, high-contrast support designed for effortless listening and calm.',
+      tag_ar: 'صوت وتباين عالٍ',
+      tag_en: 'Audio & High Contrast',
+      detail_ar: 'لأن الوصول للمعرفة والدعم النفسي حق للجميع، جهّزنا أزرار «استماع» صوتي، ووضع تباين عالٍ، وتكبير خط فوري يعمل على الموقع بالكامل.',
+      detail_en: 'Access to mental health tools is a universal right. Use instant read-aloud buttons, high-contrast mode, and live font scaling across the entire platform.',
+      steps_ar: [
+        'استخدم أزرار «🔊 استماع» في المقالات وهذا القسم لسماع المحتوى بالعربي والإنجليزي.',
+        'فعّل وضع التباين العالي وتكبير الخط (`A+`) لراحة العين وتوضيح النصوص.',
+        'مارس تمارين التنفس الموجهة بالصوت لتخفيف التوتر واستعادة الهدوء الذهني.'
+      ],
+      steps_en: [
+        'Use the Read-Aloud buttons on articles and this section for effortless listening.',
+        'Enable High Contrast and A+ font scaling for clearer reading comfort.',
+        'Practice guided breathing sessions to release tension and restore calm.'
+      ],
+      note_ar: 'البصيرة والوعي الذاتي يفتحان آفاقًا أوسع من أي حدود بصرية.',
+      note_en: 'Inner clarity and self-awareness reach far beyond physical sight.'
+    },
+    hearing: {
+      ico: '🦻',
+      title_ar: 'الدعم النفسي لذوي الإعاقة السمعية',
+      title_en: 'Hearing Disability Support',
+      short_ar: 'مساحات نصية هادئة، شات مباشر داخل الجلسات، وتواصل واضح بدون ضغط.',
+      short_en: 'Text-first safe spaces, live room chat, and clear stress-free communication.',
+      tag_ar: 'تواصل نصي مريح',
+      tag_en: 'Text-Friendly Support',
+      detail_ar: 'يمكنك الاستفادة من كامل خدمات المنصة كتابيًا: من شات الجلسات المباشرة إلى اليوميات الخاصة والمساعد النفسي الذكي بدون أي عائق سمعي.',
+      detail_en: 'Access every core tool through text: live session chat, private journaling, and our supportive AI companion with zero audio barrier.',
+      steps_ar: [
+        'استخدم شات الجلسة النصي للتفاعل بالكتابة والتعبيرات السريعة داخل الغرفة المباشرة.',
+        'اعتمد على «توسيع المسافات» لقراءة المقالات واليوميات براحة بصرية أكبر.',
+        'اسمح لنفسك بطلب التواصل المكتوب والواضح من المحيطين بك دون حرج.'
+      ],
+      steps_en: [
+        'Use the live text chat and quick reactions inside every session room.',
+        'Turn on Dyslexia-friendly spacing for calm, crisp reading.',
+        'Ask comfortably for clear written communication whenever it helps you.'
+      ],
+      note_ar: 'الانتماء والفهم الحقيقي لا يحتاجان صوتًا عاليًا — بل مساحة تحترم طريقتك.',
+      note_en: 'True belonging never requires loud sound—only a space that respects how you connect.'
+    },
+    learning: {
+      ico: '🧩',
+      title_ar: 'صعوبات التعلم والتنوع العصبي',
+      title_en: 'Learning & Neurodiversity',
+      short_ar: 'تخفيف قلق الأداء، توسيع المسافات بين الأسطر، واكتشاف نقاط قوتك الفريدة.',
+      short_en: 'Reducing performance anxiety with wider reading spacing and strengths-based care.',
+      tag_ar: 'قراءة أسهل وهدوء',
+      tag_en: 'Calm Reading',
+      detail_ar: 'الاختلاف في طريقة الفهم أو التركيز أو القراءة ليس تقصيرًا أبدًا. نساعدك على بناء روتين هادئ يقلّل الضغط والتوتر الدراسي والعملي.',
+      detail_en: 'Thinking, focusing, or reading differently is never a flaw. Build gentle routines that reduce overwhelm at school, work, or home.',
+      steps_ar: [
+        'فعّل وضع «راحة القراءة» لتوسيع المسافات بين الحروف والأسطر وتقليل الإجهاد البصري.',
+        'استخدم وضع «إيقاف الحركات» لتقليل المشتّتات البصرية أثناء التركيز.',
+        'حوّل النقد الذاتي إلى فضول لطيف: جرّب أكثر من طريقة للتعلم تناسب إيقاعك.'
+      ],
+      steps_en: [
+        'Activate Reading Comfort mode for wider letter and line spacing.',
+        'Toggle Reduce Motion to minimize visual distractions while focusing.',
+        'Replace self-criticism with curiosity—use the learning pace that fits you best.'
+      ],
+      note_ar: 'عقلك يعمل بطريقة مميزة — ومع البيئة الداعمة تتألق نقاط قوتك.',
+      note_en: 'Your mind works uniquely—and in a supportive environment, your strengths shine.'
+    }
+  };
+
+  function fsBuildA11ySpotlight(tab, ar){
+    const p = FS_A11Y_PILLARS[tab] || FS_A11Y_PILLARS.mobility;
+    const steps = (ar ? p.steps_ar : p.steps_en).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+    return `
+      <div>
+        <h3>${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)}</h3>
+        <p>${escapeHtml(ar ? p.detail_ar : p.detail_en)}</p>
+        <ul class="fs-a11y-list">${steps}</ul>
+        <div style="margin-top:16px;padding:12px 16px;border-radius:14px;background:rgba(56,189,248,.14);font-weight:700;font-size:.94rem">
+          💙 ${escapeHtml(ar ? p.note_ar : p.note_en)}
+        </div>
+      </div>
+      <div class="fs-a11y-care">
+        <h4>🤝 ${ar ? 'دليل الأهل ومقدّمي الرعاية' : 'Family & Caregivers Guide'}</h4>
+        <div class="fs-a11y-care-grid">
+          <div class="fs-a11y-care-it">
+            <b>${ar ? 'دعم بدون وصمة' : 'Zero Stigma'}</b>
+            <span>${ar ? 'استمع لمشاعرهم قبل تقديم النصائح، ولا تختزل هويتهم في التحدي وحده.' : 'Listen before advising, and never reduce a loved one to a label.'}</span>
+          </div>
+          <div class="fs-a11y-care-it">
+            <b>${ar ? 'تعزيز الاستقلالية' : 'Respect Autonomy'}</b>
+            <span>${ar ? 'اسأل دائمًا «كيف تفضّل أن أساعدك؟» بدل المساعدة القسرية.' : 'Always ask “How would you like me to help?” rather than taking over.'}</span>
+          </div>
+          <div class="fs-a11y-care-it">
+            <b>${ar ? 'صحة الراعي النفسية' : 'Caregiver Care'}</b>
+            <span>${ar ? 'راحتك النفسية مهمة أيضًا — اطلب الدعم وامنح نفسك استراحة منتظمة.' : 'Your well-being matters too—rest and seek support without guilt.'}</span>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <a class="btn btn-primary btn-sm" href="#/sessions">${ar ? 'احجز جلسة دعم' : 'Book a Support Session'}</a>
+          <button type="button" class="btn btn-soft btn-sm ss-tts-btn" data-tts-target="#fsA11ySpot">🔊 ${ar ? 'استماع لهذا الجزء' : 'Listen to this part'}</button>
+        </div>
+      </div>`;
+  }
+
+  function renderHomeDisabilitySection(){
+    const ar = lang === 'ar';
+    const st = fsGetA11y();
+    const cards = Object.keys(FS_A11Y_PILLARS).map(key => {
+      const p = FS_A11Y_PILLARS[key];
+      const on = st.tab === key;
+      return `<button type="button" class="fs-a11y-card ${on?'active':''}" data-a11y-tab="${key}" aria-pressed="${on}">
+        <span class="fs-a11y-ico" aria-hidden="true">${p.ico}</span>
+        <h3>${escapeHtml(ar ? p.title_ar : p.title_en)}</h3>
+        <p>${escapeHtml(ar ? p.short_ar : p.short_en)}</p>
+        <span class="fs-a11y-card-tag">${escapeHtml(ar ? p.tag_ar : p.tag_en)} ${ar ? '←' : '→'}</span>
+      </button>`;
+    }).join('');
+    return `
+    <section class="sec fs-a11y-sec" id="accessibility-hub" aria-label="${ar?'دعم ذوي الإعاقة وإتاحة الوصول':'Disability Support & Accessibility'}">
+      <div class="wrap">
+        <div class="fs-a11y-hero rv" id="fsA11ySection">
+          <span class="fs-a11y-orb fs-a11y-orb-1" aria-hidden="true"></span>
+          <span class="fs-a11y-orb fs-a11y-orb-2" aria-hidden="true"></span>
+          <div class="fs-a11y-inner">
+            <div class="fs-a11y-head">
+              <div>
+                <span class="fs-a11y-badge">♿ ${ar ? 'مساحتنا الشاملة للجميع' : 'Inclusive Space for Everyone'}</span>
+                <h2 class="fs-a11y-title">${ar ? 'دعم ذوي الإعاقة وإتاحة الوصول' : 'Disability Support &amp; Accessibility'}</h2>
+                <p class="fs-a11y-sub">${ar ? 'لأن الدعم النفسي حق إنساني للجميع، صمّمنا هذا القسم الكبير في الصفحة الرئيسية ليجمع بين محتوى نفسي متخصص وأدوات إتاحة وصول فورية تعمل على الموقع بالكامل بضغطة واحدة.' : 'Because mental health support belongs to everyone, this flagship homepage hub unites specialized psychological guidance with instant accessibility tools that work across the entire site.'}</p>
+              </div>
+              <div class="fs-a11y-head-side">
+                <div class="fs-a11y-stats">
+                  <div class="fs-a11y-stat"><b>4</b><small>${ar?'مسارات دعم':'Support Tracks'}</small></div>
+                  <div class="fs-a11y-stat"><b>100%</b><small>${ar?'وصول فوري':'Live Tools'}</small></div>
+                  <div class="fs-a11y-stat"><b>AR/EN</b><small>${ar?'صوت ونص':'Audio &amp; Text'}</small></div>
+                </div>
+                <button type="button" class="btn btn-primary fs-a11y-listen-top ss-tts-btn" data-tts-target="#fsA11ySection">🔊 ${ar ? 'استماع لقسم ذوي الإعاقة بالكامل' : 'Listen to Full Accessibility Hub'}</button>
+              </div>
+            </div>
+
+            <div class="fs-a11y-tools" role="region" aria-label="${ar?'أدوات إتاحة الوصول':'Accessibility Controls'}">
+              <div class="fs-a11y-tools-head">
+                <strong>🛠️ ${ar ? 'أدوات إتاحة الوصول الفورية (تُطبَّق على الموقع بالكامل):' : 'Live Accessibility Tools (apply site-wide):'}</strong>
+                <button type="button" class="fs-a11y-reset" id="fsA11yReset">↺ ${ar ? 'إعادة ضبط الكل' : 'Reset All'}</button>
+              </div>
+              <div class="fs-a11y-tools-grid">
+                <div class="fs-a11y-zoom" role="group" aria-label="${ar?'حجم الخط':'Text size'}">
+                  <button type="button" id="fsA11yDec" aria-label="${ar?'تصغير الخط':'Decrease font size'}">A-</button>
+                  <span class="fs-a11y-zoom-val" id="fsA11yScaleVal">${st.scale}%</span>
+                  <button type="button" id="fsA11yInc" aria-label="${ar?'تكبير الخط':'Increase font size'}">A+</button>
+                </div>
+                <button type="button" class="fs-a11y-tgl ${st.contrast?'on':''}" data-a11y-tgl="contrast" aria-pressed="${st.contrast}">◐ ${ar ? 'تباين عالٍ' : 'High Contrast'}</button>
+                <button type="button" class="fs-a11y-tgl ${st.dyslexia?'on':''}" data-a11y-tgl="dyslexia" aria-pressed="${st.dyslexia}">Aa ${ar ? 'راحة عسر القراءة' : 'Reading Spacing'}</button>
+                <button type="button" class="fs-a11y-tgl ${st.motion?'on':''}" data-a11y-tgl="motion" aria-pressed="${st.motion}">⏸ ${ar ? 'إيقاف الحركات' : 'Reduce Motion'}</button>
+                <button type="button" class="fs-a11y-tgl ${st.links?'on':''}" data-a11y-tgl="links" aria-pressed="${st.links}">🔗 ${ar ? 'إبراز الروابط' : 'Highlight Links'}</button>
+              </div>
+            </div>
+
+            <div class="fs-a11y-grid" role="tablist" aria-label="${ar?'فئات الدعم النفسي':'Support Categories'}">
+              ${cards}
+            </div>
+
+            <div class="fs-a11y-spot" id="fsA11ySpot" role="tabpanel">
+              ${fsBuildA11ySpotlight(st.tab, ar)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if (!window.__fsA11yBound){
+    window.__fsA11yBound = true;
+    document.addEventListener('click', e => {
+      const inc = e.target.closest && e.target.closest('#fsA11yInc');
+      if (inc){
+        const s = fsGetA11y();
+        s.scale = Math.min(145, s.scale + 10);
+        fsSaveA11y(s); fsApplyA11y(s);
+        return;
+      }
+      const dec = e.target.closest && e.target.closest('#fsA11yDec');
+      if (dec){
+        const s = fsGetA11y();
+        s.scale = Math.max(90, s.scale - 10);
+        fsSaveA11y(s); fsApplyA11y(s);
+        return;
+      }
+      const rst = e.target.closest && e.target.closest('#fsA11yReset');
+      if (rst){
+        const s = { scale:100, contrast:false, motion:false, dyslexia:false, links:false, tab: fsGetA11y().tab };
+        fsSaveA11y(s); fsApplyA11y(s);
+        if (typeof showToast === 'function') showToast(lang === 'ar' ? 'تمت إعادة ضبط أدوات إتاحة الوصول.' : 'Accessibility settings reset.');
+        return;
+      }
+      const tgl = e.target.closest && e.target.closest('[data-a11y-tgl]');
+      if (tgl){
+        const k = tgl.getAttribute('data-a11y-tgl');
+        const s = fsGetA11y();
+        s[k] = !s[k];
+        fsSaveA11y(s); fsApplyA11y(s);
+        return;
+      }
+      const tab = e.target.closest && e.target.closest('[data-a11y-tab]');
+      if (tab){
+        const k = tab.getAttribute('data-a11y-tab');
+        if (!FS_A11Y_PILLARS[k]) return;
+        const s = fsGetA11y();
+        s.tab = k;
+        fsSaveA11y(s);
+        document.querySelectorAll('[data-a11y-tab]').forEach(b => {
+          const on = b.getAttribute('data-a11y-tab') === k;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        const spot = document.getElementById('fsA11ySpot');
+        if (spot){ spot.innerHTML = fsBuildA11ySpotlight(k, lang === 'ar'); if (typeof window.ssBindReadAloud === 'function') window.ssBindReadAloud('/'); }
+        return;
+      }
+    });
+  }
+
   function renderHome(){
     document.title = t('titlePrefix') + t('home.title');
     return `${headerHtml('/')}
@@ -1220,6 +1508,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
     </section>
     ${renderHomeIslamicSection()}
     ${renderHomeUpdatesSection()}
+    ${renderHomeDisabilitySection()}
     <section class="sec end-cta-sec">
       <div class="wrap">
         <div class="end-cta-pro rv">
