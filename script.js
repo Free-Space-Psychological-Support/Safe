@@ -751,7 +751,6 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
         <a class="${activeRoute.startsWith('/parents')?'on':''}" href="#/parents">${t('nav.parents')}</a>
         <a class="${activeRoute.startsWith('/islamic-support')?'on':''}" href="#/islamic-support">${lang==='ar'?'الدين والدعم النفسي':'Faith & Support'}</a>
         <a class="${activeRoute.startsWith('/disability-support')?'on':''}" href="#/disability-support">${lang==='ar'?'دعم ذوي الإعاقة':'Disability Support'}</a>
-        <span class="nav-br" aria-hidden="true"></span>
         <a class="${activeRoute.startsWith('/age-guide')?'on':''}" href="#/age-guide">${lang==='ar'?'دليل الأعمار':'Age Guide'}</a>
         <a class="${activeRoute==='/sessions-info'?'on':''}" href="#/sessions-info">${t('nav.sessions')}</a>
         <a class="${activeRoute==='/assistant'?'on':''}" href="#/assistant">${lang==='ar'?'المساعد الذكي':'Smart Assistant'}</a>
@@ -1396,8 +1395,6 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
               </div>
             </div>
 
-            ${fsBuildA11yToolbar(ar)}
-
             <div class="fs-a11y-grid">${cards}</div>
           </div>
         </div>
@@ -1405,26 +1402,220 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
     </section>`;
   }
 
+  const FS_DS_ENRICH = {
+    mobility: {
+      read_ar: '7–9 دقائق قراءة', read_en: '7–9 min read',
+      signs_ar: [
+        'الشعور بالإجهاد أو الإحباط عند تكرار مواجهة مداخل أو وسائل نقل غير مهيأة.',
+        'القلق المسبق قبل الخروج للمناسبات أو أماكن العمل غير المألوفة.',
+        'التردد في طلب المساعدة خوفًا من نظرة الشفقة أو الشعور بعبء على الآخرين.',
+        'استنزاف الطاقة الذهنية نتيجة التخطيط المزدوج لكل مشوار أو نشاط يومي.'
+      ],
+      signs_en: [
+        'Recurring frustration when encountering inaccessible entrances or transport.',
+        'Anticipatory anxiety before visiting unfamiliar workplaces or events.',
+        'Hesitation to ask for support due to fear of pity or feeling like a burden.',
+        'Mental exhaustion from constantly planning logistics and backup routes.'
+      ],
+      ex_title_ar: 'تمرين «تثبيت القيمة الذاتية» (3 دقائق)',
+      ex_title_en: '3-Minute Self-Agency Grounding Exercise',
+      ex_ar: 'اجلس في وضعية مريحة وأرح كتفيك. خذ 4 شهيق بطيء ثم زفير هادئ لمدة 6 ثوانٍ كرّره 5 مرات. بعد ذلك اكتب أو قل بصوت هادئ 3 أشياء أنجزتها هذا الأسبوع بقدرتك وتدبيرك، وأعد تذكير نفسك: «صعوبة المكان ليست نقصًا فيّ، بل فجوة في التصميم يمكن تجاوزها أو تحسينها».',
+      ex_en: 'Sit comfortably and relax your shoulders. Inhale gently for 4 seconds and exhale for 6 seconds, 5 times. Name 3 things you accomplished this week through your own judgment and strength, then remind yourself: "A barrier in the environment reflects design, not my worth."',
+      family_ar: [
+        'اسأل دائمًا: «هل تفضّل المساعدة وكيف؟» قبل المبادرة بلمس الكرسي المتحرك أو الأداة المساعدة.',
+        'ركّز في الحوار على الشخص وطموحاته لا على الإعاقة وحدها.',
+        'تأكد من ملاءمة أماكن اللقاءات العائلية والاجتماعية مسبقًا لتكون مريحة للجميع.'
+      ],
+      family_en: [
+        'Always ask "Would you like help, and how?" before touching a wheelchair or mobility aid.',
+        'Center conversations on the person and their goals rather than the disability.',
+        'Check venue accessibility before family and social gatherings so everyone participates comfortably.'
+      ],
+      myth_ar: 'الحصول على تسهيلات أو أدوات مساعدة يعني الضعف أو قلة الاعتماد على النفس.',
+      myth_en: 'Using accommodations or assistive tools means weakness or dependence.',
+      fact_ar: 'الأدوات المساعدة والتسهيلات البيئية هي مفاتيح استقلالية وإنجاز، تمامًا مثل النظارة الطبية أو السيارة، وتمكّن الإنسان من توجيه طاقته نحو أهدافه الحقيقية.',
+      fact_en: 'Assistive tools and accommodations are enablers of independence—just like eyeglasses—allowing people to direct energy toward their real goals.',
+      seek_ar: 'إذا استمر الشعور بالعزلة أو فقدان الشغف أو الإحباط الشديد لأكثر من أسبوعين متواصلين، يُنصح بالتحدث مع أخصائي نفسي داعم أو طبيب مختص لإعداد خطة تكيف نفسية مناسبة لحالتك.',
+      seek_en: 'If isolation, persistent low mood, or intense frustration lasts longer than two weeks, reaching out to a licensed mental health professional can help build a tailored coping plan.'
+    },
+    visual: {
+      read_ar: '7–9 دقائق قراءة', read_en: '7–9 min read',
+      signs_ar: [
+        'إرهاق ذهني سريع بسبب الاعتماد المكثّف على التركيز السمعي والذاكرة طوال اليوم.',
+        'الشعور بعدم اليقين أو التوتر في الأماكن المزدحمة أو سيئة التنظيم.',
+        'الإحباط من المواقع والملفات الرقمية غير المتوافقة مع قارئات الشاشة.',
+        'الانسحاب التدريجي من النقاشات الجماعية عند غياب الوصف اللفظي الواضح.'
+      ],
+      signs_en: [
+        'Rapid mental fatigue from heavy reliance on auditory focus and memory.',
+        'Tension or uncertainty in crowded or poorly organized spaces.',
+        'Frustration with websites and PDFs that lack screen-reader compatibility.',
+        'Gradual withdrawal from group conversations lacking clear verbal context.'
+      ],
+      ex_title_ar: 'تمرين «الخريطة الصوتية الهادئة» (3 دقائق)',
+      ex_title_en: '3-Minute Calm Soundscape Exercise',
+      ex_ar: 'أرخِ فكك وجبهتك، واستمع لمدة دقيقة كاملة إلى 3 أصوات بعيدة ثم صوتين قريبين ثم صوت تنفّسك فقط. هذا التدريب يخفّف الحمل السمعي الزائد، ويعيد للجهاز العصبي الإحساس بالطمأنينة والتحكم في المساحة المحيطة.',
+      ex_en: 'Relax your jaw and forehead. Spend one minute noticing 3 distant sounds, then 2 nearby sounds, then solely your breath. This lowers auditory overload and restores a calm sense of orientation and control.',
+      family_ar: [
+        'عرّف بنفسك عند الدخول للمكان وابدأ الحديث باسم الشخص حتى يعرف أنك تخاطبه.',
+        'استخدم أوصافًا واضحة ومحددة («على يمينك بجانب الكوب») بدلًا من «هنا» أو «هناك».',
+        'حافظ على ترتيب ثابت للأغراض الأساسية في المنزل وأخبر عند تحريك أي قطعة.'
+      ],
+      family_en: [
+        'Introduce yourself when entering a room and address the person by name.',
+        'Give specific directional cues ("to your right beside the cup") rather than "over here".',
+        'Keep essential household items in consistent places and mention when anything moves.'
+      ],
+      myth_ar: 'قلة البصر أو فقدانه تحدّ من القدرة على التعلّم الرقمي أو العمل الإبداعي.',
+      myth_en: 'Low vision or blindness prevents digital learning or creative careers.',
+      fact_ar: 'بفضل قارئات الشاشة وتقنيات الذكاء الاصطناعي والكتب الصوتية وتباين الألوان، يتفوق آلاف المكفوفين وضعاف البصر في البرمجة والكتابة والتعليم والموسيقى والقانون.',
+      fact_en: 'With screen readers, AI tools, audiobooks, and high-contrast displays, blind and low-vision individuals thrive in tech, writing, education, music, and law.',
+      seek_ar: 'عند تزايد القلق عند الخروج أو اضطراب النوم أو الشعور المستمر بالوحدة، فإن جلسات الدعم النفسي المتخصصة (مع إمكانية الحضور الصوتي المباشر) تقدّم أدوات فعّالة لإعادة الثقة والاتزان.',
+      seek_en: 'When outdoor anxiety, sleep disruption, or persistent loneliness increases, supportive counseling (accessible fully via audio) provides practical tools to restore confidence.'
+    },
+    hearing: {
+      read_ar: '7–9 دقائق قراءة', read_en: '7–9 min read',
+      signs_ar: [
+        'صداع أو إجهاد ذهني بنهاية اليوم بسبب الجهد العالي في قراءة الشفاه والانتباه البصري.',
+        'شعور بالاستبعاد أو الحرج أثناء التجمعات السريعة أو عند ضحك الجميع دون سماع السبب.',
+        'التوتر عند الاعتماد على المكالمات الهاتفية فقط في المواعيد أو الخدمات اليومية.',
+        'تفادي المبادرة بالكلام خوفًا من سوء الفهم أو الحاجة لتكرار الجملة.'
+      ],
+      signs_en: [
+        'End-of-day headaches or fatigue from intense lip-reading and visual focus.',
+        'Feeling left out during fast-paced group chats or jokes missed in noise.',
+        'Stress when services rely solely on voice phone calls without text options.',
+        'Avoiding speaking up due to worry about misunderstandings or repetition.'
+      ],
+      ex_title_ar: 'تمرين «إراحة العين والتنفّس البصري» (3 دقائق)',
+      ex_title_en: '3-Minute Visual Reset Exercise',
+      ex_ar: 'انظر بعيدًا عن الشاشة والوجوه نحو نقطة ثابتة وهادئة لمدة 20 ثانية. افرك كفيك برفق وضعهما قرب عينيك دون ضغط مع 4 أنفاس عميقة. ثم دوّن في سطر واحد احتياجك التواصلي الواضح قبل الاجتماع القادم (مثل: «يفضّل الكتابة أو إرسال النقاط بعد الحوار»).',
+      ex_en: 'Look away from screens and faces toward a calm fixed point for 20 seconds. Warm your palms gently and cup them near your eyes for 4 slow breaths. Write one clear communication preference for your next meeting (e.g., "Please share key notes in text").',
+      family_ar: [
+        'واجه الشخص مباشرة بإضاءة واضحة على وجهك وتحدث بسرعة طبيعية دون مبالغة أو صراخ.',
+        'اكتب الكلمات المفتاحية أو الأسماء أو المواعيد على الورق أو الهاتف فورًا عند الحاجة.',
+        'اطلب الانتباه بلطف عبر التلويح أو لمسة خفيفة على الكتف، ولا تبدأ الحديث من خلف الشخص.'
+      ],
+      family_en: [
+        'Face the person directly in good lighting and speak clearly at a natural pace without shouting.',
+        'Share key words, names, or schedules via text or note whenever helpful.',
+        'Get attention gently with a wave or light shoulder tap before speaking — never speak from behind.'
+      ],
+      myth_ar: 'قراءة الشفاه وحدها تكفي لفهم كل الحديث دون حاجة للترجمة النصية أو لغة الإشارة.',
+      myth_en: 'Lip-reading alone captures all spoken conversation without captions or sign language.',
+      fact_ar: 'أقل من ثلث أصوات اللغة يظهر بوضوح على الشفاه؛ لذلك فالترجمة النصية المباشرة ولغة الإشارة والتواصل المكتوب هي حقوق تواصل أساسية تمنع الإجهاد وسوء الفهم.',
+      fact_en: 'Only a fraction of speech sounds are visible on the lips; live captions, sign language, and written summaries are essential communication tools that prevent fatigue.',
+      seek_ar: 'إذا أدّى الإجهاد التواصلي إلى انعزال اجتماعي مستمر أو قلق حاد في بيئة الدراسة أو العمل، يساعد الأخصائي النفسي في بناء استراتيجيات توكيد ذات وإدارة ضغط مريحة لك.',
+      seek_en: 'If communication fatigue leads to ongoing isolation or intense anxiety at school or work, a supportive counselor can build sustainable self-advocacy and stress strategies.'
+    },
+    learning: {
+      read_ar: '7–9 دقائق قراءة', read_en: '7–9 min read',
+      signs_ar: [
+        'تشتّت الانتباه السريع أو صعوبة البدء بالمهام الطويلة رغم الرغبة الصادقة في الإنجاز.',
+        'الشعور بالذنب أو نقد الذات القاسي عند نسيان المواعيد أو تأخر القراءة مقارنة بالآخرين.',
+        'الإرهاق الحسي من الضوضاء أو الإضاءة القوية أو كثرة التنبيهات الرقمية.',
+        'تفاوت واضح بين الذكاء والفهم العميق وبين الأداء في الامتحانات التقليدية السريعة.'
+      ],
+      signs_en: [
+        'Difficulty starting long tasks despite genuine motivation to succeed.',
+        'Self-blame when forgetting deadlines or reading at a different pace.',
+        'Sensory overwhelm from bright lights, noise, or nonstop notifications.',
+        'A noticeable gap between deep understanding and performance on timed tests.'
+      ],
+      ex_title_ar: 'تمرين «تقسيم المهمة لـ 5 دقائق» (Pomodoro مصغّر)',
+      ex_title_en: '5-Minute Micro-Start Focus Exercise',
+      ex_ar: 'اختر مهمة واحدة فقط تؤجّلها. قسّمها إلى أصغر خطوة ممكنة تستغرق 5 دقائق فقط (مثل فتح الملف وكتابة أول سطرين). اضبط مؤقتًا وأغلق الإشعارات؛ بعد انتهاء الـ 5 دقائق لك كامل الحرية أن تتوقف أو تكمل. الهدف هو كسر حاجز البداية بدون ضغط.',
+      ex_en: 'Pick one postponed task and shrink it into a tiny 5-minute action (like opening the file and writing two lines). Silence notifications and set a timer. Once 5 minutes finish, you may stop or continue — the goal is breaking inertia gently.',
+      family_ar: [
+        'امدح الجهد والاستراتيجية والمثابرة بدلًا من المقارنة بالدرجات أو بالآخرين.',
+        'قدّم التعليمات خطوة واحدة واضحة ومكتوبة بدلًا من عدة طلبات شفهية دفعة واحدة.',
+        'احتفِ بالتقدم الصغير ووفّر بيئة دراسة هادئة ومنظمة بعيدًا عن المشتّتات.'
+      ],
+      family_en: [
+        'Praise effort, strategy, and persistence instead of comparing grades or speed with others.',
+        'Give one clear written instruction at a time rather than stacked verbal requests.',
+        'Celebrate small progress and maintain a calm, clutter-free study environment.'
+      ],
+      myth_ar: 'صعوبات التعلّم أو تشتت الانتباه تعني ضعف الذكاء أو الكسل.',
+      myth_en: 'Learning differences or ADHD mean lower intelligence or laziness.',
+      fact_ar: 'الدماغ ذو التنوع العصبي يعمل بطريقة معالجة مختلفة فقط، وكثيرًا ما يتميز بإبداع استثنائي وقدرة عالية على حل المشكلات والتفكير خارج الصندوق عند حصوله على البيئة المناسبة.',
+      fact_en: 'Neurodivergent brains simply process information differently and often demonstrate remarkable creativity and problem-solving when given supportive structures.',
+      seek_ar: 'عندما تعيق صعوبات التركيز أو التعلّم أو القلق الدراسي حياتك اليومية أو ثقتك بنفسك، يساعد التقييم التربوي أو النفسي المتخصص في الحصول على خطة تعلّم وتسهيلات رسمية مريحة.',
+      seek_en: 'When focus, learning, or study anxiety significantly interferes with daily life or self-esteem, a specialized educational or psychological evaluation opens access to practical accommodations.'
+    }
+  };
+
   function renderDsTopicCard(key, tp, idx, ar, openFirst){
     const num = String(idx + 1).padStart(2, '0');
     const cardId = `fsDsTopic_${key}_${idx}`;
+    const enr = FS_DS_ENRICH[key] || FS_DS_ENRICH.mobility;
     const steps = (ar ? tp.steps_ar : tp.steps_en).map(s => `<li>${escapeHtml(s)}</li>`).join('');
-    const hay = [tp.t_ar, tp.t_en, tp.p_ar, tp.p_en, ...(tp.steps_ar||[]), ...(tp.steps_en||[])].join(' ').toLowerCase();
+    const signs = (ar ? enr.signs_ar : enr.signs_en).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+    const fam = (ar ? enr.family_ar : enr.family_en).map(s => `<li>${escapeHtml(s)}</li>`).join('');
+    const hay = [
+      tp.t_ar, tp.t_en, tp.p_ar, tp.p_en,
+      ...(tp.steps_ar||[]), ...(tp.steps_en||[]),
+      tp.tip_ar, tp.tip_en, enr.fact_ar, enr.fact_en
+    ].join(' ').toLowerCase();
     return `
-      <details class="fs-ds-topic" id="${cardId}" data-ds-search="${escapeHtml(hay)}" ${openFirst ? 'open' : ''}>
+      <details class="fs-ds-topic fs-ds-topic-rich" id="${cardId}" data-ds-search="${escapeHtml(hay)}" ${openFirst ? 'open' : ''}>
         <summary class="fs-ds-topic-sum">
           <span class="fs-ds-num">${num}</span>
-          <span class="fs-ds-sum-txt">${escapeHtml(ar ? tp.t_ar : tp.t_en)}</span>
+          <div class="fs-ds-sum-main">
+            <span class="fs-ds-sum-txt">${escapeHtml(ar ? tp.t_ar : tp.t_en)}</span>
+            <span class="fs-ds-sum-meta">📖 ${escapeHtml(ar ? enr.read_ar : enr.read_en)} • ${ar ? 'دليل عملي متكامل' : 'Full Practical Guide'}</span>
+          </div>
           <span class="fs-ds-chev" aria-hidden="true">▾</span>
         </summary>
-        <div class="fs-ds-topic-body">
-          <p class="fs-ds-topic-p">${escapeHtml(ar ? tp.p_ar : tp.p_en)}</p>
-          <div class="fs-ds-steps-box">
-            <strong>${ar ? 'خطوات عملية:' : 'Practical steps:'}</strong>
-            <ol>${steps}</ol>
+        <div class="fs-ds-topic-body fs-ds-article-body">
+          <div class="fs-ds-meta-row">
+            <span class="fs-ds-badge">📚 ${ar ? 'مقال موسوعي — مركز دعم ذوي الإعاقة' : 'Comprehensive Guide — Disability Support Hub'}</span>
+            <button type="button" class="btn btn-soft btn-sm fs-ds-listen-inline" data-tts-btn="${cardId}">🔊 ${ar ? 'استماع للموضوع بالكامل' : 'Listen to Full Topic'}</button>
           </div>
+
+          <div class="fs-ds-intro-box">
+            <h4>${ar ? '1. مقدمة وفهم عميق للموقف' : '1. Introduction & Understanding the Experience'}</h4>
+            <p class="fs-ds-topic-p">${escapeHtml(ar ? tp.p_ar : tp.p_en)}</p>
+            <p class="fs-ds-topic-sub">${ar
+              ? 'يتأثر الإنسان نفسيًا بكل ما يحيط به من توقعات وأدوات وتسهيلات؛ لذا فإن بناء الوعي الذاتي واختيار استراتيجيات تكيف مرنة يمنحك مساحة أوسع للهدوء والإنجاز والشعور بالأمان.'
+              : 'Well-being is shaped by expectations, tools, and environmental support. Developing gentle self-awareness and flexible coping strategies expands calm, agency, and everyday confidence.'}</p>
+          </div>
+
+          <div class="fs-ds-article-grid">
+            <div class="fs-ds-box">
+              <h4>⚡ ${ar ? '2. علامات وتحديات شائعة' : '2. Common Signs & Challenges'}</h4>
+              <ul>${signs}</ul>
+            </div>
+            <div class="fs-ds-box fs-ds-steps-box">
+              <h4>✅ ${ar ? '3. خطة عملية خطوة بخطوة' : '3. Step-by-Step Practical Plan'}</h4>
+              <ol>${steps}</ol>
+            </div>
+          </div>
+
+          <div class="fs-ds-exercise">
+            <h4>🧘 ${escapeHtml(ar ? enr.ex_title_ar : enr.ex_title_en)}</h4>
+            <p>${escapeHtml(ar ? enr.ex_ar : enr.ex_en)}</p>
+          </div>
+
+          <div class="fs-ds-article-grid">
+            <div class="fs-ds-box">
+              <h4>🤝 ${ar ? '4. كيف تدعمك الأسرة والبيئة؟' : '4. Family & Community Support Tips'}</h4>
+              <ul>${fam}</ul>
+            </div>
+            <div class="fs-ds-box fs-ds-myth">
+              <h4>💡 ${ar ? '5. خرافة مقابل حقيقة علمية' : '5. Myth vs. Fact'}</h4>
+              <p><strong>${ar ? 'الخرافة:' : 'Myth:'}</strong> ${escapeHtml(ar ? enr.myth_ar : enr.myth_en)}</p>
+              <p style="margin-top:.55rem"><strong>${ar ? 'الحقيقة:' : 'Fact:'}</strong> ${escapeHtml(ar ? enr.fact_ar : enr.fact_en)}</p>
+            </div>
+          </div>
+
+          <div class="fs-ds-seek-box">
+            <strong>🩺 ${ar ? 'متى يُنصح بالتحدث مع متخصص؟' : 'When to Seek Specialist Support'}</strong>
+            <p>${escapeHtml(ar ? enr.seek_ar : enr.seek_en)}</p>
+          </div>
+
           <div class="fs-ds-topic-foot">
-            <span class="fs-ds-tip">💡 ${escapeHtml(ar ? tp.tip_ar : tp.tip_en)}</span>
+            <span class="fs-ds-tip">✨ ${ar ? 'خلاصة ذهبية:' : 'Key takeaway:'} ${escapeHtml(ar ? tp.tip_ar : tp.tip_en)}</span>
             <button type="button" class="btn btn-soft btn-sm" data-tts-btn="${cardId}">🔊 ${ar ? 'استماع' : 'Listen'}</button>
           </div>
         </div>
@@ -1465,7 +1656,6 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
               </div>
               <button type="button" class="btn btn-soft btn-sm fs-a11y-listen-btn" data-tts-btn="fsDsHubHero">🔊 ${ar ? 'استماع' : 'Listen'}</button>
             </div>
-            ${fsBuildA11yToolbar(ar)}
           </div>
         </div>
 
@@ -1516,7 +1706,6 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
               </div>
               <button type="button" class="btn btn-soft btn-sm fs-a11y-listen-btn" data-tts-btn="fsDsCatHero">🔊 ${ar ? 'استماع للوصف' : 'Listen'}</button>
             </div>
-            ${fsBuildA11yToolbar(ar)}
           </div>
         </div>
 
@@ -1636,18 +1825,10 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       <div class="grid g3" style="margin-top:2.4rem">
         <div class="card hov rv" data-tilt style="--d:0.04s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>${t('home.f1t')}</h3><p>${t('home.f1p')}</p></div>
         <div class="card hov rv" data-tilt style="--d:0.08s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div><h3>${t('home.f2t')}</h3><p>${t('home.f2p')}</p></div>
-        <div class="card hov rv" data-tilt style="--d:0.12s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2M9 9.5h.01M15 9.5h.01"/></svg></div><h3>${t('home.f3t')}</h3><p>${t('home.f3p')}</p></div>
-        <div class="card hov rv" data-tilt style="--d:0.16s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 10-3-3M3 12h16a3 3 0 11-3 3M3 16h8"/></svg></div><h3>${t('home.f4t')}</h3><p>${t('home.f4p')}</p></div>
-        <div class="card hov rv" data-tilt style="--d:0.04s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="10" rx="3" width="14" x="5" y="11"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>${t('home.f5t')}</h3><p>${t('home.f5p')}</p></div>
-        <div class="card hov rv" data-tilt style="--d:0.08s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>${t('home.f6t')}</h3><p>${t('home.f6p')}</p></div>
-        <a href="#/knowledge" class="card hov rv" data-tilt style="--d:0.12s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><h3>${t('home.f7t')}</h3><p>${t('home.f7p')}</p></a>
-        <a href="#/stories" class="card hov rv" data-tilt style="--d:0.16s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>${t('home.f8t')}</h3><p>${t('home.f8p')}</p></a>
-        <a href="#/books" class="card hov rv" data-tilt style="--d:0.04s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div><h3>${t('home.f9t')}</h3><p>${t('home.f9p')}</p></a>
-        <div class="rv" style="display:flex;flex-direction:column;gap:.55rem;--d:0.08s">
-          ${ssIsFaithHidden() ? '' : `<a href="#/islamic-support" class="card hov" data-tilt style="flex:1;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></div><h3>${t('home.f10t')}</h3><p>${t('home.f10p')}</p></a>`}
-        </div>
-        <a href="#/safety-plan" class="card hov rv" data-tilt style="--d:0.12s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></div><h3>${t('home.f11t')}</h3><p>${t('home.f11p')}</p></a>
-        <a href="#/journal" class="card hov rv" data-tilt style="--d:0.16s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><h3>${t('home.f12t')}</h3><p>${t('home.f12p')}</p></a>
+        <div class="card hov rv" data-tilt style="--d:0.12s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="10" rx="3" width="14" x="5" y="11"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>${t('home.f5t')}</h3><p>${t('home.f5p')}</p></div>
+        <a href="#/knowledge" class="card hov rv" data-tilt style="--d:0.16s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><h3>${t('home.f7t')}</h3><p>${t('home.f7p')}</p></a>
+        <a href="#/stories" class="card hov rv" data-tilt style="--d:0.20s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h3>${t('home.f8t')}</h3><p>${t('home.f8p')}</p></a>
+        <a href="#/safety-plan" class="card hov rv" data-tilt style="--d:0.24s;text-decoration:none;color:inherit"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg></div><h3>${t('home.f11t')}</h3><p>${t('home.f11p')}</p></a>
       </div>
     </div></section>
     ${renderHomeAgeSection()}
@@ -1876,8 +2057,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </div>
     </section>
     ${renderHomeIslamicSection()}
-    ${renderHomeUpdatesSection()}
     ${renderHomeDisabilitySection()}
+    ${renderHomeUpdatesSection()}
     <section class="sec end-cta-sec">
       <div class="wrap">
         <div class="end-cta-pro rv">
@@ -7020,7 +7201,7 @@ function renderAssistant(){
 
     window.ssStopReadAloud = function(){
       __ssTtsQueueToken++;
-      try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch(_e) {}
+      try { if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel(); } catch(_e) {}
       try { if (__ssTtsAudio){ __ssTtsAudio.pause(); __ssTtsAudio.src = ''; __ssTtsAudio = null; } } catch(_e) {}
       if (__ssTtsBtnActive){
         const ar = (typeof lang !== 'undefined' ? lang : 'ar') === 'ar';
@@ -7147,6 +7328,7 @@ function renderAssistant(){
           const chunkIsAr = /[\u0600-\u06FF]/.test(q) || useAr;
           const tl = chunkIsAr ? 'ar' : 'en';
           const urls = [
+            'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + encodeURIComponent(q),
             'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=' + tl + '&q=' + encodeURIComponent(q),
             'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + encodeURIComponent(q)
           ];
@@ -7172,76 +7354,81 @@ function renderAssistant(){
         nextAudio();
       };
 
-      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined'){
+      __ssLoadVoices();
+      const syncVoice = ssPickVoice(useAr);
+
+      // If no Arabic voice is installed on this device, play online Arabic TTS IMMEDIATELY inside user gesture
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined' || (useAr && !syncVoice)){
         playAudioChunks(0);
         return;
       }
 
-      const startWebSpeech = () => {
+      let idx = 0;
+      let triedNoVoice = false;
+      const speakNext = () => {
         if (myToken !== __ssTtsQueueToken) return;
-        const voice = ssPickVoice(useAr);
-        const langCode = (voice && voice.lang) ? voice.lang.replace('_', '-') : (useAr ? 'ar-SA' : 'en-US');
-
-        if (useAr && !voice){
-          playAudioChunks(0);
+        if (idx >= chunks.length){
+          window.ssStopReadAloud();
           return;
         }
-
-        let idx = 0;
-        let triedNoVoice = false;
-        const speakNext = () => {
+        const curIdx = idx;
+        const q = chunks[idx++];
+        const chunkIsAr = /[\u0600-\u06FF]/.test(q) || useAr;
+        const u = new SpeechSynthesisUtterance(q);
+        const vLang = (syncVoice && syncVoice.lang) ? syncVoice.lang.replace('_', '-') : (chunkIsAr ? 'ar-SA' : 'en-US');
+        u.lang = chunkIsAr ? (/^ar/i.test(vLang) ? vLang : 'ar-SA') : vLang;
+        if (syncVoice && !triedNoVoice && (!chunkIsAr || /^ar/i.test(syncVoice.lang || ''))) u.voice = syncVoice;
+        u.rate = chunkIsAr ? 0.96 : 1.0;
+        u.pitch = 1.0;
+        let started = false;
+        const startGuard = setTimeout(() => {
+          if (!started && myToken === __ssTtsQueueToken){
+            try { window.speechSynthesis.cancel(); } catch(_e) {}
+            playAudioChunks(curIdx);
+          }
+        }, 1800);
+        u.onstart = () => { started = true; clearTimeout(startGuard); };
+        u.onend = () => { clearTimeout(startGuard); if (myToken === __ssTtsQueueToken) speakNext(); };
+        u.onerror = (ev) => {
+          clearTimeout(startGuard);
           if (myToken !== __ssTtsQueueToken) return;
-          if (idx >= chunks.length){
-            window.ssStopReadAloud();
+          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+          if (!triedNoVoice && syncVoice){
+            triedNoVoice = true;
+            idx = curIdx;
+            speakNext();
             return;
           }
-          const curIdx = idx;
-          const q = chunks[idx++];
-          const chunkIsAr = /[\u0600-\u06FF]/.test(q) || useAr;
-          const u = new SpeechSynthesisUtterance(q);
-          u.lang = chunkIsAr ? (voice && /^ar/i.test(voice.lang || '') ? voice.lang.replace('_', '-') : 'ar-SA') : (voice ? voice.lang.replace('_', '-') : langCode);
-          if (voice && !triedNoVoice && (!chunkIsAr || /^ar/i.test(voice.lang || ''))) u.voice = voice;
-          u.rate = 1.0;
-          u.pitch = 1.0;
-          let started = false;
-          const startGuard = setTimeout(() => {
-            if (!started && myToken === __ssTtsQueueToken){
-              try { window.speechSynthesis.cancel(); } catch(_e) {}
-              playAudioChunks(curIdx);
-            }
-          }, 2600);
-          u.onstart = () => { started = true; clearTimeout(startGuard); };
-          u.onend = () => { clearTimeout(startGuard); if (myToken === __ssTtsQueueToken) speakNext(); };
-          u.onerror = (ev) => {
-            clearTimeout(startGuard);
-            if (myToken !== __ssTtsQueueToken) return;
-            if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
-            if (!triedNoVoice && voice){
-              triedNoVoice = true;
-              idx = curIdx;
-              setTimeout(speakNext, 60);
-              return;
-            }
-            playAudioChunks(curIdx);
-          };
-          try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch(_e) {}
-          try {
-            window.speechSynthesis.speak(u);
-          } catch(_e) {
-            clearTimeout(startGuard);
-            playAudioChunks(curIdx);
-          }
+          playAudioChunks(curIdx);
         };
-        setTimeout(speakNext, 80);
+        try { if (window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch(_e) {}
+        try {
+          window.speechSynthesis.speak(u);
+        } catch(_e) {
+          clearTimeout(startGuard);
+          playAudioChunks(curIdx);
+        }
       };
+      speakNext();
+    }
+    window.ssSpeakContainer = ssSpeakContainer;
 
-      // Give browser a brief moment to populate voices on first click
-      __ssLoadVoices();
-      if (__ssVoicesCache.length){
-        startWebSpeech();
-      } else {
-        setTimeout(startWebSpeech, 180);
-      }
+    // Global delegated handler for ALL [data-tts-btn] and [data-tts-target] buttons (works on Home & dynamic tabs!)
+    if (!window.__ssTtsGlobalDelegated){
+      window.__ssTtsGlobalDelegated = true;
+      document.addEventListener('click', e => {
+        const btn = e.target && e.target.closest ? e.target.closest('[data-tts-btn], [data-tts-target]') : null;
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const idAttr = btn.getAttribute('data-tts-btn');
+        const selAttr = btn.getAttribute('data-tts-target');
+        let tgt = null;
+        if (idAttr) tgt = document.getElementById(idAttr);
+        if (!tgt && selAttr) tgt = document.querySelector(selAttr);
+        if (!tgt) tgt = btn.closest('.fs-ds-topic, .fs-a11y-hero, article, section') || btn.parentElement;
+        if (tgt) ssSpeakContainer(btn, tgt);
+      });
     }
 
     window.ssBindReadAloud = function(route){
@@ -7258,18 +7445,7 @@ function renderAssistant(){
       const view = document.getElementById('view');
       if (!view) return;
 
-      // 0. Bind any explicit [data-tts-target] buttons
-      view.querySelectorAll('[data-tts-target]').forEach(btn => {
-        if (btn.dataset.ttsBound === '1') return;
-        btn.dataset.ttsBound = '1';
-        btn.addEventListener('click', e => {
-          e.preventDefault();
-          e.stopPropagation();
-          const sel = btn.getAttribute('data-tts-target');
-          const tgt = sel ? view.querySelector(sel) : btn.parentElement;
-          if (tgt) ssSpeakContainer(btn, tgt);
-        });
-      });
+      // 0. [data-tts-target] & [data-tts-btn] are handled globally via document delegation
 
       // 1. Add a top "Listen to Full Content" button on main reading containers (excluding .phead)
       const mainReader = view.querySelector('.kb-topic-full .prose, .kb-topic-full, .kb-main, .kb-article, .story-detail, .ss-age-full, .ss-priv-wrap, main .doc, main .section:not(.phead) .wrap');
@@ -8382,24 +8558,10 @@ function renderAssistant(){
         href: '#/knowledge'
       },
       {
-        ico: '🕌',
-        badge: ar ? 'موضوعات · فيديوهات · كتب' : 'Topics · Videos · Books',
-        title: ar ? 'الدين الإسلامي والدعم النفسي' : 'Islamic Faith & Mental Support',
-        desc: ar ? 'قسم يربط بين السكينة الإيمانية والدعم النفسي عبر موضوعات متخصصة، فيديوهات مختارة، وكتب موثوقة.' : 'Connecting Islamic tranquility with mental support across topics, videos, and books.',
-        href: '#/islamic-support'
-      },
-      {
-        ico: '⚡',
-        badge: ar ? 'تجربة سلسة وبسيطة' : 'Easy to Use',
-        title: ar ? 'منصة سهلة الاستخدام للجميع' : 'Simple & Effortless Experience',
-        desc: ar ? 'تصميم واضح ومريح يناسب كل الأعمار، يوصلك لأي خدمة أو جلسة أو أداة دعم في خطوات سريعة وبدون أي تعقيد.' : 'Clean, intuitive design built for all ages so you can reach any guide, session, or support tool effortlessly.',
-        href: '#/about'
-      },
-      {
         ico: '📖',
         badge: ar ? '100 قصة × 100 موضوع' : '100 Stories × 100 Topics',
         title: ar ? 'موسوعة المعرفة والقصص ودليل الأعمار' : 'Knowledge, Stories & Age Guide',
-        desc: ar ? '100 موضوع نفسي موثّق، و100 قصة واقعية، و3 مراحل عمرية كاملة مع 100 تحدٍ وحل عملي لكل مرحلة.' : '100 sourced psychological support topics, 100 real stories, and 3 full age stages with 50 practical solutions each.',
+        desc: ar ? '100 موضوع نفسي موثّق، و100 قصة واقعية، و3 مراحل عمرية كاملة مع 100 تحدٍ وحل عملي لكل مرحلة.' : '100 sourced psychological support topics, 100 real stories, and 3 full age stages with practical solutions each.',
         href: '#/stories'
       },
       {
@@ -8410,25 +8572,11 @@ function renderAssistant(){
         href: '#/knowledge'
       },
       {
-        ico: '💬',
-        badge: ar ? 'مزامنة لحظية' : 'Live Sync',
-        title: ar ? 'مجتمع Free Space في مساحتك' : 'Free Space Community Channel',
-        desc: ar ? 'قناة إعلانات وتوجيهات مباشرة من الأدمن (يظهر باسم «أدمن» فقط لحماية الخصوصية) تتحدث لحظيًا لدى الجميع.' : 'Direct announcements & guidance from Admin (shown strictly as "Admin") synced live across all users.',
-        href: getSession() ? '#/community' : '#/login'
-      },
-      {
-        ico: '🎙️',
-        badge: ar ? 'تغيير الصوت + إخفاء الهوية' : 'Voice Changer + Anonymity',
-        title: ar ? 'الخصوصية والحماية في الجلسات' : 'Session Privacy & Protection',
-        desc: ar ? 'تغيير نبرة الصوت في الغرف الصوتية، وضع «عضو مجهول»، عزل تذاكر الدعم، وحماية القاصرين.' : 'Real-time voice pitch changer in audio rooms, Anonymous Member mode, isolated support tickets & under-18 safety.',
-        href: getSession() ? '#/app-privacy' : '#/privacy'
-      },
-      {
-        ico: '🌌',
-        badge: ar ? '3 أوضاع + وميض أزرق' : '3 Themes + Blue Glow',
-        title: ar ? 'الأزرق والأبيض والداكن' : 'Blue, White & Dark Themes',
-        desc: ar ? 'خلفية شبكة عصبية زرقاء متحركة في الوضعين الأزرق والأبيض، مع وميض أزرق تفاعلي للأزرار والبلوكات.' : 'Animated blue neural network background in Blue & White modes with interactive blue shimmer on buttons & cards.',
-        href: '#/about'
+        ico: '🕌',
+        badge: ar ? 'موضوعات · فيديوهات · كتب' : 'Topics · Videos · Books',
+        title: ar ? 'الدين الإسلامي والدعم النفسي' : 'Islamic Faith & Mental Support',
+        desc: ar ? 'قسم يربط بين السكينة الإيمانية والدعم النفسي عبر موضوعات متخصصة، فيديوهات مختارة، وكتب موثوقة.' : 'Connecting Islamic tranquility with mental support across topics, videos, and books.',
+        href: '#/islamic-support'
       }
     ];
     return `
