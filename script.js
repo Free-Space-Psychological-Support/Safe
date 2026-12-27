@@ -977,8 +977,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       title_en: 'Physical & Mobility Support',
       short_ar: 'دعم نفسي عملي للاستقلالية، التكيّف مع الحركة، وبناء ثقة راسخة في الحياة اليومية.',
       short_en: 'Practical psychological support for independence, mobility adaptation, and daily confidence.',
-      tag_ar: '8 موضوعات متخصصة',
-      tag_en: '8 Specialized Topics',
+      tag_ar: '20 موضوعًا متخصصًا',
+      tag_en: '20 Specialized Topics',
       intro_ar: 'مساحة متكاملة تركز على صحتك النفسية، إدارة الإجهاد الجسدي، التعامل مع نظرة المجتمع، وتعزيز استقلاليتك في البيت والعمل والدراسة بخطوات واقعية ومُحفّزة.',
       intro_en: 'A comprehensive space focused on mental well-being, physical fatigue management, navigating social attitudes, and strengthening your independence at home, work, and study.',
       topics: [
@@ -1061,6 +1061,126 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           steps_en: ['Join hobby clubs or support communities aligned with your real interests.', 'Propose meetups in accessible, comfortable spaces for everyone.', 'Express your emotional needs openly and welcome healthy closeness.'],
           tip_ar: 'العلاقات الحقيقية تُبنى بالحضور والمودة لا بالكمال الجسدي.',
           tip_en: 'True bonds are built on warmth and presence, not physical perfection.'
+        },
+        {
+          t_ar: "التخطيط الذكي للخروج والمواصلات دون قلق",
+          t_en: "Smart Outing and Transport Planning Without Anxiety",
+          p_ar: "معرفة تفاصيل الطريق والمداخل قبل الخروج تخفض القلق الاستباقي وتمنحك سيطرة أكبر على يومك وتنقلك.",
+          p_en: "Knowing route and entrance details ahead of time lowers anticipatory anxiety and gives you stronger control over your day.",
+          steps_ar: ["احفظ قائمة بأماكنك المفضلة المهيأة مع ملاحظات عن المداخل والمصاعد.", "اترك هامش وقت إضافي 15 دقيقة لتفادي التوتر عند أي تأخير.", "احتفظ برقم جهة تواصل أو بديل نقل موثوق في هاتفك."],
+          steps_en: ["Keep a saved list of accessible spots with entrance and elevator notes.", "Leave a 15-minute buffer to avoid stress during unexpected delays.", "Save a reliable backup transport option or contact on your phone."],
+          tip_ar: "التخطيط الهادئ يحوّل الخروج من مصدر قلق إلى تجربة مرنة وآمنة.",
+          tip_en: "Calm planning turns outings from a source of stress into a flexible, safe experience."
+        },
+        {
+          t_ar: "إدارة الإرهاق اليومي ومبدأ توزيع الطاقة",
+          t_en: "Managing Daily Fatigue and Energy Pacing",
+          p_ar: "المهام اليومية قد تتطلب مجهودًا جسديًا وذهنيًا مضاعفًا. توزيع طاقتك بوعي يحميك من الاحتراق والانهيار المفاجئ.",
+          p_en: "Daily tasks can require extra physical and mental effort. Conscious energy pacing protects you from burnout and crashes.",
+          steps_ar: ["رتّب مهامك حسب الطاقة: مهمة ثقيلة واحدة فقط في الصباح.", "جدول فترات راحة قصيرة 10 دقائق قبل أن تصل للإنهاك الكامل.", "استخدم الأدوات المساعدة لتوفير الجهد في التفاصيل المتكررة."],
+          steps_en: ["Rank tasks by energy cost: only one heavy task per morning.", "Schedule 10-minute rests before reaching full exhaustion.", "Use assistive tools to save effort on repetitive details."],
+          tip_ar: "الراحة المسبقة استثمار ذكي في يومك وليست تراجعًا أو كسلًا.",
+          tip_en: "Preventive rest is a smart investment in your day, not laziness."
+        },
+        {
+          t_ar: "التعامل مع الأطباء والمواعيد الطبية بثقة",
+          t_en: "Navigating Medical Appointments With Confidence",
+          p_ar: "تكرار الزيارات الطبية قد يسبب إرهاقًا نفسيًا أو شعورًا بعدم الاستماع لك. تحضير أسئلتك يعيد لك صوتك في القرار الصحي.",
+          p_en: "Frequent medical visits can feel exhausting or dismissive. Preparing your questions puts your voice back in the care plan.",
+          steps_ar: ["اكتب أهم 3 أعراض أو أسئلة في ورقة أو هاتفك قبل الزيارة.", "اطلب شرحًا مبسطًا لأي خطة علاجية أو بدائل متاحة.", "دوّن التوصيات فور انتهاء الجلسة أو اصطحب شخصًا داعمًا عند الحاجة."],
+          steps_en: ["Write your top 3 symptoms or questions before each visit.", "Ask for plain-language explanations of treatment options.", "Record recommendations immediately or bring a supportive person if helpful."],
+          tip_ar: "أنت الشريك الأساسي في قراراتك الصحية ولك الحق الكامل في الفهم والاحترام.",
+          tip_en: "You are the central partner in your health decisions and deserve clarity and respect."
+        },
+        {
+          t_ar: "حماية صورة الجسد وتقبّل الأدوات المساعدة",
+          t_en: "Protecting Body Image and Embracing Assistive Devices",
+          p_ar: "العكاز أو الكرسي المتحرك أو الجبيرة هي أدوات حرية واستقلالية وليست علامات ضعف. تغيير نظرتك لها يخفف العبء النفسي.",
+          p_en: "A cane, wheelchair, or brace is a tool of freedom and independence, not weakness. Reframing it eases emotional burden.",
+          steps_ar: ["ذكّر نفسك بالفرص والأماكن التي تصبح ممكنة بفضل الأداة المساعدة.", "خصّص الأداة بذوقك الشخصي (ألوان أو إكسسوارات مريحة) لتشعر أنها جزء من أسلوبك.", "تدرّب على الردود المختصرة والواثقة عند أي سؤال فضولي."],
+          steps_en: ["Remind yourself of the places and goals your device makes possible.", "Personalize your device so it feels like part of your style.", "Practice brief, calm responses to curious questions."],
+          tip_ar: "الأداة المساعدة تمدّك بالحرية كما تفعل النظارة الطبية لمن يقرأ بها.",
+          tip_en: "An assistive device gives you freedom just as eyeglasses help someone read."
+        },
+        {
+          t_ar: "مواجهة المقارنات مع الماضي أو الآخرين",
+          t_en: "Overcoming Comparisons With the Past or Others",
+          p_ar: "مقارنة قدرتك الحالية بفترة سابقة أو بشخص آخر تستهلك سلامك النفسي وتُخفي حجم إنجازاتك اليومية الحقيقية.",
+          p_en: "Comparing your current pace with the past or with others drains peace and hides your genuine daily achievements.",
+          steps_ar: ["قِس تقدّمك بما يمكنك فعله هذا الأسبوع مقارنة بالشهر الماضي فقط.", "قلّل متابعة الحسابات التي تروّج لمعايير جسدية غير واقعية.", "اكتب إنجازًا واحدًا صغيرًا حققته كل يوم مهما بدا بسيطًا."],
+          steps_en: ["Measure progress against your own baseline from last month.", "Mute feeds that promote unrealistic physical standards.", "Write down one small win you achieved each day."],
+          tip_ar: "لكل جسم إيقاعه الخاص، والنجاح هو أن تنسجم مع إيقاعك بوعي.",
+          tip_en: "Every body has its own rhythm; success is moving steadily with yours."
+        },
+        {
+          t_ar: "حقوقك في بيئة العمل والعمل المرن عن بُعد",
+          t_en: "Workplace Rights and Flexible Remote Options",
+          p_ar: "طلب تيسيرات معقولة في العمل مثل كرسي مريح أو مرونة الدوام هو حق مهني يعزّز إنتاجيتك ويحفظ طاقتك.",
+          p_en: "Requesting reasonable workplace accommodations like ergonomic seating or flexible hours is a professional right that boosts productivity.",
+          steps_ar: ["حدد التيسيرات العملية التي تجعل عملك أسهل وأكثر إنتاجية.", "اطرح طلبك بتركيز على الحلول وكيف يخدم جودة العمل.", "وثّق الاتفاقات المهمة عبر البريد الإلكتروني الرسمي."],
+          steps_en: ["List the specific accommodations that unlock your best work.", "Frame requests around practical solutions and work output.", "Keep key agreements documented via email."],
+          tip_ar: "الكفاءة تُقاس بجودة النتائج والإبداع لا بطريقة الجلوس أو التنقّل.",
+          tip_en: "Competence is measured by results and creativity, not by how you move."
+        },
+        {
+          t_ar: "التعامل مع القلق المالي وتكاليف الرعاية",
+          t_en: "Coping With Financial Stress and Care Costs",
+          p_ar: "تكاليف العلاج أو التجهيزات قد تضيف ضغطًا نفسيًا كبيرًا. تقسيم التخطيط المالي يخفف الشعور بالعجز ويعيد الوضوح.",
+          p_en: "Therapy and equipment costs can add heavy emotional strain. Structured planning eases helplessness and restores clarity.",
+          steps_ar: ["قسّم النفقات إلى أساسية شهرية وطارئة يمكن تأجيلها أو البحث عن بديل لها.", "ابحث عن الجمعيات أو برامج التأمين والدعم الحكومي المتاحة في منطقتك.", "خصّص وقتًا أسبوعيًا محددًا لمراجعة الحسابات بدل التفكير فيها طوال اليوم."],
+          steps_en: ["Split expenses into monthly essentials and items that can be staged or subsidized.", "Research local nonprofits, insurance coverage, and public support programs.", "Set one weekly review slot instead of worrying all day."],
+          tip_ar: "التحرك بخطوة واحدة منظمة في الملف المالي يخفض القلق أسرع من التفكير المستمر.",
+          tip_en: "One organized financial step lowers anxiety faster than constant worry."
+        },
+        {
+          t_ar: "تنظيم المنزل ليصبح أكثر أمانًا وسهولة",
+          t_en: "Organizing Home Spaces for Safety and Ease",
+          p_ar: "ترتيب محيطك الشخصي بذكاء يوفر عليك الجهد اليومي ويقلل احتمالات التعثر أو الشعور بالتعب المستمر.",
+          p_en: "Smart home organization saves daily effort and lowers the risk of strain, falls, or unnecessary fatigue.",
+          steps_ar: ["ضع الأشياء اليومية الأكثر استخدامًا في متناول اليد دون انحناء أو مجهود.", "أزل العوائق الأرضية والكوابل من الممرات الرئيسية.", "استخدم إضاءة ليلية واضحة ومقابض تثبيت عند الحاجة."],
+          steps_en: ["Place frequently used items within easy reach.", "Keep main walkways free of rugs, cords, and clutter.", "Use clear night lighting and stability handles where needed."],
+          tip_ar: "المنزل المهيأ لك يعطيك طاقة إضافية لكل ما تحبه خارج الجدران.",
+          tip_en: "A home designed around you frees up energy for everything you love."
+        },
+        {
+          t_ar: "إدارة نوبات الحزن والغضب من القيود المفروضة",
+          t_en: "Processing Grief and Anger Over Physical Limits",
+          p_ar: "من الطبيعي جدًا أن تشعر بالحزن أو الغضب أحيانًا عند فقدان قدرة اعتدت عليها. تقبّل المشاعر هو بداية التوازن الحقيقي.",
+          p_en: "Feeling sad or angry over lost abilities is completely human. Acknowledging those feelings opens the door to balance.",
+          steps_ar: ["اسمح لنفسك بتسمية الشعور بصراحة دون أن تجبر نفسك على الإيجابية المصطنعة.", "فرّغ التوتر بالكتابة أو الحديث مع شخص أمين أو مختص نفسي.", "بعد الهدوء، اسأل نفسك: ما الخيار الصغير المتاح أمامي اليوم؟"],
+          steps_en: ["Name the emotion honestly without forcing fake positivity.", "Release tension through journaling or talking with a trusted person.", "Once calm, ask: what small option is still available to me today?"],
+          tip_ar: "مشاعرك صادقة ومشروعة، وتقبّلها هو ما يمنحك القوة لتجاوزها.",
+          tip_en: "Your feelings are valid, and accepting them builds the strength to move through them."
+        },
+        {
+          t_ar: "تفعيل الهوايات والإبداع دون عوائق جسدية",
+          t_en: "Unlocking Hobbies and Creativity Without Barriers",
+          p_ar: "الإبداع والهوايات تغذّي الصحة النفسية وترفع الدوبامين الطبيعي. يمكنك دائمًا تكييف الهواية بما يناسب راحتك الجسدية.",
+          p_en: "Creativity and hobbies nourish mental health. You can always adapt an activity to match your physical comfort.",
+          steps_ar: ["جرّب هوايات غنية ذهنيًا مثل الكتابة، التصميم الرقمي، البودكاست، أو الشطرنج.", "كيّف وضعيتك وأدواتك لتستمتع لأطول وقت دون ألم.", "شارك أعمالك في مجتمعات رقمية داعمة لتبادل الإلهام."],
+          steps_en: ["Explore mentally rich hobbies like writing, digital design, podcasting, or chess.", "Adjust seating and tools so you can enjoy sessions pain-free.", "Share your work in supportive online communities for inspiration."],
+          tip_ar: "الإبداع لا يعرف قيودًا جسدية؛ هو مساحة حريتك الخاصة.",
+          tip_en: "Creativity knows no physical boundary; it is your personal space of freedom."
+        },
+        {
+          t_ar: "الاستعداد النفسي للسفر والمناسبات العائلية",
+          t_en: "Emotional Prep for Travel and Family Gatherings",
+          p_ar: "التجمعات الكبيرة والسفر قد تجلب ضوضاء وتعليقات وازدحامًا. التحضير المسبق يحفظ طاقتك ويجعل المشاركة ممتعة.",
+          p_en: "Large gatherings and travel can bring crowds, noise, and intrusive remarks. Preparing ahead preserves your energy.",
+          steps_ar: ["حدد مدة مناسبة لحضورك مسبقًا ولا تتردد في المغادرة حين تتعب.", "تأكد من وجود مقعد مريح ودورات مياه مهيأة قبل السفر أو الزيارة.", "اتفق مع مرافق موثوق على إشارة بسيطة لو احتجت استراحة هادئة."],
+          steps_en: ["Decide your comfortable stay length ahead of time.", "Confirm comfortable seating and accessible restrooms beforehand.", "Agree on a simple cue with a trusted companion if you need a quiet break."],
+          tip_ar: "مشاركتك الهادئة لساعتين أفضل بكثير من إرهاق نفسك ليوم كامل.",
+          tip_en: "Two calm, enjoyable hours beat exhausting yourself for a whole day."
+        },
+        {
+          t_ar: "بناء روتين صباحي يمنحك انطلاقة قوية",
+          t_en: "Building a Morning Routine for a Strong Start",
+          p_ar: "أول 30 دقيقة في يومك تشكّل مزاجك العام. روتين صباحي لطيف وواقعي يقلل التوتر ويثبّت إحساسك بالتحكم.",
+          p_en: "Your first 30 minutes set the tone for the whole day. A gentle, realistic morning routine lowers stress and anchors control.",
+          steps_ar: ["ابدأ بكوب ماء وتمارين تنفس عميق أو إطالة لطيفة تناسب قدرتك.", "عرّض نفسك لضوء الشمس الطبيعي عند النافذة لمدة 10 دقائق.", "اختر هدفًا واقعيًا واحدًا يكون مقياس نجاح يومك."],
+          steps_en: ["Start with water and gentle breathing or seated stretching.", "Get 10 minutes of natural window sunlight to wake your rhythm.", "Choose one realistic priority as your anchor for the day."],
+          tip_ar: "البداية الهادئة تصنع يومًا أكثر توازنًا وثقة مهما كانت التحديات.",
+          tip_en: "A calm start creates a steadier, more confident day regardless of challenges."
         }
       ]
     },
@@ -1070,8 +1190,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       title_en: 'Visual Impairment Support',
       short_ar: 'تمكين القراءة الصوتية، تخفيف قلق التنقل، وتعزيز الثقة والاستقلالية في كل مكان.',
       short_en: 'Audio-first access, calmer navigation confidence, and strong emotional empowerment.',
-      tag_ar: '8 موضوعات متخصصة',
-      tag_en: '8 Specialized Topics',
+      tag_ar: '20 موضوعًا متخصصًا',
+      tag_en: '20 Specialized Topics',
       intro_ar: 'دليل نفسي وعملي يركز على الراحة البصرية والصوتية، إدارة القلق عند فقدان أو ضعف البصر، بناء الذاكرة المكانية، والاستفادة من التقنية المساعدة لتبقى متصلًا ومنتجًا.',
       intro_en: 'A psychological and practical guide covering visual/audio comfort, coping with vision loss anxiety, spatial confidence, and assistive technology.',
       topics: [
@@ -1154,6 +1274,126 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           steps_en: ['Notice moments of misplaced pity and gently redirect with confidence.', 'Acknowledge real daily wins to keep your self-image grounded.', 'Surround yourself with people who value your character and strengths.'],
           tip_ar: 'أنت تستحق الاحترام والتقدير المتكافئ في كل مساحة تدخلها.',
           tip_en: 'You deserve equal respect and recognition in every space you enter.'
+        },
+        {
+          t_ar: "تنظيم البيت بذاكرة المكان واللمس المريح",
+          t_en: "Organizing Home With Spatial Memory and Tactile Cues",
+          p_ar: "ثبات أماكن الأشياء واستخدام علامات لمسية بسيطة يمنحانك سرعة واستقلالية كبيرة داخل منزلك دون أي توتر.",
+          p_en: "Consistent object placement and tactile markers give you effortless speed and independence throughout your home.",
+          steps_ar: ["ثبّت مكانًا واحدًا لا يتغير للمفاتيح والأدوية والأغراض الأساسية.", "استخدم ملصقات بارزة أو أربطة مختلفة للتمييز بين العبوات المتشابهة.", "اتفق مع أفراد الأسرة على إرجاع الأشياء لمكانها الدائم دائمًا."],
+          steps_en: ["Keep one permanent spot for keys, medications, and daily essentials.", "Use raised stickers or bands to tell similar bottles apart.", "Agree with family members to always return items to their home spot."],
+          tip_ar: "النظام اللمسي الثابت يحوّل منزلك إلى مساحة واضحة وسلسة تمامًا.",
+          tip_en: "Consistent tactile organization turns your home into an effortless space."
+        },
+        {
+          t_ar: "تعزيز الحواس البديلة وتنمية الذاكرة السمعية",
+          t_en: "Strengthening Alternative Senses and Auditory Memory",
+          p_ar: "السمع واللمس والحدس المكاني قدرات هائلة يمكن تنميتها بالممارسة اليومية لتعزيز فهمك للعالم من حولك.",
+          p_en: "Hearing, touch, and spatial awareness are powerful skills that grow stronger with mindful daily practice.",
+          steps_ar: ["استخدم الملاحظات الصوتية المختصرة لتسجيل أفكارك ومهامك فورًا.", "درّب نفسك على تمييز تفاصيل الأصوات المحيطة كأداة توجيه آمنة.", "استعن بالكتب الصوتية والبودكاست لتوسيع ثقافتك بمتعة."],
+          steps_en: ["Use quick voice memos to capture ideas and tasks immediately.", "Notice ambient sound cues as helpful spatial anchors.", "Lean into audiobooks and podcasts for effortless learning."],
+          tip_ar: "الرؤية لا تقتصر على العين وحدها؛ وعيك السمعي والمكاني قوة حقيقية.",
+          tip_en: "Seeing is not limited to the eyes; your auditory and spatial awareness are real strengths."
+        },
+        {
+          t_ar: "اختيار التباين والإضاءة المريحة لضعاف البصر",
+          t_en: "Choosing High Contrast and Comfortable Lighting",
+          p_ar: "الإضاءة غير المناسبة أو الألوان الباهتة تزيد إجهاد العين والصداع. ضبط التباين يحسّن راحتك البصرية بشكل فوري.",
+          p_en: "Poor lighting or low-contrast colors increase eye strain and headaches. Optimizing contrast gives immediate comfort.",
+          steps_ar: ["فعّل وضع التباين العالي وحجم الخط المناسب في هاتفك والمنصة.", "استخدم إضاءة موجّهة دافئة للقراءة بعيدًا عن الوهج المباشر.", "ميّز درجات السلالم والحواف بشريط عالي التباين في المنزل."],
+          steps_en: ["Turn on high contrast and comfortable text sizing on your devices.", "Use warm task lighting without harsh glare.", "Mark stair edges and thresholds with high-contrast tape."],
+          tip_ar: "تعديل بسيط في الإضاءة والتباين يضاعف راحتك ويحفظ طاقتك البصرية.",
+          tip_en: "Small lighting and contrast tweaks multiply visual comfort and save energy."
+        },
+        {
+          t_ar: "التعامل مع صدمة فقدان البصر المفاجئ",
+          t_en: "Coping With the Shock of Sudden Vision Loss",
+          p_ar: "التغيّر المفاجئ في الرؤية تجربة صادمة قد تسبب خوفًا وحزنًا عميقًا. لست مضطرًا لتجاوزها وحدك أو بسرعة.",
+          p_en: "Sudden vision loss is a profound shock that can bring deep fear and grief. You do not have to process it alone or quickly.",
+          steps_ar: ["اسمح لنفسك بفترة حداد طبيعية وتحدث بصراحة مع مختص نفسي.", "ابدأ بتعلّم مهارة استقلالية واحدة بسيطة كل أسبوع لبناء الثقة.", "تواصل مع مجموعات دعم لأشخاص مرّوا بالتجربة نفسها ونجحوا فيها."],
+          steps_en: ["Allow yourself honest grief and speak with a mental health professional.", "Learn one small independence skill each week to rebuild confidence.", "Connect with peer support groups who have walked this path."],
+          tip_ar: "بعد الصدمة الأولى، تبدأ مرحلة جديدة تثبت فيها قدرتك على التكيّف والازدهار.",
+          tip_en: "After the initial shock, a new chapter of resilience and adaptation opens."
+        },
+        {
+          t_ar: "حقوقك في الدراسة والامتحانات الصوتية أو بطريقة برايل",
+          t_en: "Academic Rights: Audio Exams and Braille Access",
+          p_ar: "توفير وقت إضافي أو كاتب أو نسخ صوتية أو برايل ليس امتيازًا بل ضمانة عادلة لإظهار معرفتك الحقيقية.",
+          p_en: "Extra time, scribes, audio formats, or Braille are not special favors — they are fair ways to show what you truly know.",
+          steps_ar: ["اطلب من إدارة المدرسة أو الجامعة اعتماد التيسيرات رسميًا بداية الفصل.", "اختبر أدوات قراءة الامتحان مسبقًا قبل اليوم الفعلي لتجنب أي ارتباك.", "استعن بتسجيل المحاضرات أو الملخصات الصوتية للمراجعة السريعة."],
+          steps_en: ["Request official exam accommodations at the start of the term.", "Test your exam reader or tools beforehand to avoid surprises.", "Use audio lecture recordings and summaries for quick revision."],
+          tip_ar: "تيسير شكل الامتحان يكشف ذكاءك الحقيقي دون حواجز فنية.",
+          tip_en: "Accessible exams let your real intelligence shine without technical barriers."
+        },
+        {
+          t_ar: "إدارة القلق الاجتماعي وتوجيه الآخرين لك باحترام",
+          t_en: "Navigating Social Anxiety and Guiding Others Clearly",
+          p_ar: "كثير من الناس يريدون المساعدة لكن لا يعرفون الطريقة الصحيحة. توجيههم بجملة لطيفة وواضحة يجعلك تشعر بالسيطرة.",
+          p_en: "Many people want to help but do not know how. A brief, clear sentence puts you comfortably in charge.",
+          steps_ar: ["قل بوضوح ما يناسبك: «يمكنك أن تضع يدي على ذراعك بدل سحبي».", "اطلب من المتحدثين في الجلسة التعريف بأنفسهم بهدوء إن كان ذلك يريحك.", "ضع حدودًا مهذبة تجاه المساعدة المفروضة التي لم تطلبها."],
+          steps_en: ["State clearly: \"Please let me take your arm instead of pulling me.\"", "Invite group speakers to say their name if that helps you follow.", "Politely decline unsolicited help that you do not need."],
+          tip_ar: "توجيه الآخرين بهدوء يبني وعيًا مجتمعيًا ويعزّز راحتك في كل مكان.",
+          tip_en: "Calm guidance educates others and makes every social space easier."
+        },
+        {
+          t_ar: "تنظيم العمل الرقمي والبرمجة أو الكتابة الصوتية",
+          t_en: "Digital Work, Voice Typing, and Accessible Productivity",
+          p_ar: "التقنية الحديثة فتحت مجالات واسعة للعمل والإنتاج بكفاءة عالية عبر الإملاء الصوتي واختصارات لوحة المفاتيح.",
+          p_en: "Modern technology enables high productivity through voice dictation and keyboard shortcuts across countless careers.",
+          steps_ar: ["احفظ أهم 10 اختصارات لوحة مفاتيح لتسريع التنقّل اليومي.", "استخدم الإملاء الصوتي لإنجاز الرسائل والمسودات بسرعة وراحة.", "اختر منصات وتطبيقات تدعم قارئات الشاشة والتباين العالي."],
+          steps_en: ["Master 10 core keyboard shortcuts to navigate quickly.", "Use voice dictation for fast emails and first drafts.", "Choose apps that fully support screen readers and high contrast."],
+          tip_ar: "مهاراتك الرقمية والصوتية تضاعف فرصك المهنية واستقلاليتك.",
+          tip_en: "Strong digital and voice workflows unlock huge career independence."
+        },
+        {
+          t_ar: "حماية العين المتبقية من الجفاف والإرهاق الرقمي",
+          t_en: "Protecting Remaining Vision From Dryness and Strain",
+          p_ar: "إذا كنت تعتمد على بقايا البصر، فالعناية اليومية بترطيب العين وفترات الراحة ضرورية لمنع الصداع والتعب.",
+          p_en: "If you rely on remaining vision, daily lubrication and rest breaks prevent headaches and visual exhaustion.",
+          steps_ar: ["اتبع قاعدة 20-20-20 لإراحة عضلة العين أثناء استخدام الشاشات.", "تجنّب التحديق في الشاشات وسط غرفة مظلمة تمامًا.", "راجع طبيب العيون دوريًا للاطمئنان على صحة العين وضبط الوسائل المساعدة."],
+          steps_en: ["Use the 20-20-20 rule during screen sessions.", "Avoid staring at bright screens in a pitch-dark room.", "Keep regular ophthalmology check-ups to protect remaining sight."],
+          tip_ar: "الوقاية الهادئة تمنحك ساعات أكثر من الوضوح والراحة اليومية.",
+          tip_en: "Gentle prevention gives you more hours of daily clarity and comfort."
+        },
+        {
+          t_ar: "الاستمتاع بالرياضة والحركة الآمنة لصحة النفس",
+          t_en: "Safe Exercise and Movement for Mental Well-Being",
+          p_ar: "الحركة المنتظمة ترفع السيروتونين وتخفف القلق وتحسّن النوم. هناك رياضات وتمارين رائعة وآمنة تمامًا لك.",
+          p_en: "Regular movement boosts mood, lowers anxiety, and improves sleep. Many wonderful workouts are fully safe and accessible.",
+          steps_ar: ["ابدأ بتمارين التوازن، اليوغا الصوتية، أو المشي مع مرافق أو على جهاز المشي.", "استخدم إرشادات صوتية واضحة لتوجيه الحركات والتنفس.", "ركّز على الاستمرارية 20 دقيقة يوميًا أكثر من الشدة العالية."],
+          steps_en: ["Try audio-guided yoga, balance drills, or walking on a treadmill or with a partner.", "Follow clear voice cues for posture and breathing.", "Focus on 20 consistent minutes rather than intensity."],
+          tip_ar: "جسمك يستحق الحركة المريحة التي تشعرك بالحيوية والاطمئنان.",
+          tip_en: "Your body deserves joyful movement that builds energy and calm."
+        },
+        {
+          t_ar: "بناء الثقة في المظهر الشخصي والذوق الخاص",
+          t_en: "Building Confidence in Personal Style and Self-Care",
+          p_ar: "الاهتمام بنفسك وبذوقك الشخصي يعزز احترام الذات والشعور بالحضور القوي في العمل والجامعة والمناسبات.",
+          p_en: "Caring for your personal style boosts self-esteem and reinforces a strong presence at work, school, and events.",
+          steps_ar: ["نظّم خزانتك حسب الألوان والملمس لتسهيل التنسيق اليومي.", "استخدم تطبيقات وصف الألوان أو استشر صديقًا ذو ذوق تثق به.", "اجعل العناية الشخصية طقسًا ممتعًا يعبر عن شخصيتك."],
+          steps_en: ["Group clothes by color or texture for effortless matching.", "Use color-description apps or a trusted friend when shopping.", "Make grooming a joyful ritual that reflects who you are."],
+          tip_ar: "حضورك الواثق يسبق كل شيء ويترك الأثر الأجمل دائمًا.",
+          tip_en: "A confident presence speaks before anything else."
+        },
+        {
+          t_ar: "التعامل مع شعور الاعتماد على الآخرين في مهام دقيقة",
+          t_en: "Coping With Relying on Others for Detailed Tasks",
+          p_ar: "قد يضيق صدرك أحيانًا عند طلب قراءة ورقة أو وصف صورة. تذكّر أن التعاون البشري طبيعي ولا ينتقص من كرامتك.",
+          p_en: "Needing help reading a form or describing a photo can feel frustrating. Remember that interdependence is deeply human.",
+          steps_ar: ["استخدم تطبيقات الذكاء الاصطناعي والوصف الصوتي لتعزيز استقلاليتك اليومية.", "حين تطلب مساعدة بشرية، تعامل معها كشراكة طبيعية متبادلة.", "استثمر نقاط قوتك لمساعدة الآخرين في مجالات تتقنها."],
+          steps_en: ["Use OCR and voice-description apps to handle quick checks independently.", "Frame human help as normal, mutual teamwork.", "Offer your own strengths to support others where you shine."],
+          tip_ar: "كل إنسان يعتمد على غيره في شيء ما؛ الاستقلال الحقيقي هو في إدارة حياتك.",
+          tip_en: "Everyone relies on others in some way; true independence is directing your own life."
+        },
+        {
+          t_ar: "تطوير مهارات الحوار والقيادة والتعبير الصوتي",
+          t_en: "Growing Public Speaking, Leadership, and Voice Skills",
+          p_ar: "نبرة الصوت، ترتيب الأفكار، والقدرة على الإقناع مهارات قيادية يمكنك التميّز فيها وإلهام الآخرين من خلالها.",
+          p_en: "Tone of voice, clear structure, and persuasion are leadership skills where you can truly stand out and inspire others.",
+          steps_ar: ["تدرّب على تسجيل عروض صوتية قصيرة لمدة دقيقتين ومراجعتها.", "اعتمد على نقاط ذهنية متسلسلة بدل القراءة الحرفية.", "شارك بمداخلاتك في الندوات والمبادرات المجتمعية بثقة."],
+          steps_en: ["Practice recording two-minute audio talks and reviewing them.", "Use structured mental anchors instead of memorizing scripts.", "Contribute your voice in workshops and community initiatives."],
+          tip_ar: "صوتك وفكرك قادران على قيادة النقاش وإلهام مئات المستمعين.",
+          tip_en: "Your voice and insight can lead conversations and inspire many."
         }
       ]
     },
@@ -1163,8 +1403,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       title_en: 'Deaf & Hard-of-Hearing Support',
       short_ar: 'دعم تواصلي وبصري يخفف الإجهاد السمعي، ويبني تواصلًا مريحًا وعلاقات صادقة.',
       short_en: 'Visual-first support that reduces listening fatigue and strengthens authentic connection.',
-      tag_ar: '8 موضوعات متخصصة',
-      tag_en: '8 Specialized Topics',
+      tag_ar: '20 موضوعًا متخصصًا',
+      tag_en: '20 Specialized Topics',
       intro_ar: 'مساحة مكتوبة بوضوح تام تركز على إجهاد التركيز السمعي، التواصل في المجموعات والعمل، حماية السلامة النفسية من العزلة، ودعم استخدام الوسائل البصرية والكتابية.',
       intro_en: 'A clear, text-first space covering listening fatigue, group and workplace communication, easing isolation, and celebrating visual communication.',
       topics: [
@@ -1247,6 +1487,126 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           steps_en: ['Encourage regular emotional expression via drawing, writing, or signing.', 'Share inspiring role models in fields the young person loves.', 'Coordinate seating and clear visual communication with teachers.'],
           tip_ar: 'الطفل الذي يشعر بأنه مفهوم ومسموع بقلبه ينمو بثقة استثنائية.',
           tip_en: 'A young person who feels truly understood grows with remarkable confidence.'
+        },
+        {
+          t_ar: "إدارة طنين الأذن والتوتر المرافق له",
+          t_en: "Managing Tinnitus and Its Related Stress",
+          p_ar: "الطنين المستمر قد يشتت التركيز ويقلق النوم. تهدئة الجهاز العصبي واستخدام أصوات خلفية لطيفة يخففان أثره بشكل كبير.",
+          p_en: "Persistent tinnitus can disrupt focus and sleep. Calming your nervous system and using gentle background sound helps significantly.",
+          steps_ar: ["استخدم أصوات خلفية هادئة (كمطر خفيف أو ضوضاء بيضاء) عند النوم.", "تجنّب الصمت المطبق الذي يزيد الانتباه للطنين.", "قلّل الكافيين والمنبهات وتدرّب على التنفس البطيء عند اشتداد التوتر."],
+          steps_en: ["Use soft background sounds (light rain or white noise) at bedtime.", "Avoid total silence, which amplifies awareness of ringing.", "Lower excess caffeine and practice slow breathing during spikes."],
+          tip_ar: "حين يهدأ الدماغ، يتراجع تركيزه على الطنين تدريجيًا.",
+          tip_en: "As the nervous system calms, the brain gradually tunes down tinnitus."
+        },
+        {
+          t_ar: "حقوقك في الأماكن العامة والمستشفيات والبنوك",
+          t_en: "Your Rights in Public Services, Clinics, and Banks",
+          p_ar: "لك الحق في فهم كل إجراء مالي أو طبي بوضوح كامل عبر الكتابة أو الترجمة المرئية دون أي تسرّع أو إحراج.",
+          p_en: "You have the full right to understand every medical or financial step clearly through writing or visual interpretation.",
+          steps_ar: ["اطلب توضيح المعلومات المهمة والمبالغ والمواعيد مكتوبة دائمًا.", "استخدم تطبيقات تحويل الكلام لنص مباشر خلال المواعيد المهمة.", "أخبر الموظف بوضوح أن ينظر إليك أثناء الحديث لتسهيل التواصل."],
+          steps_en: ["Always ask for key numbers, instructions, and dates in writing.", "Use live speech-to-text apps during important appointments.", "Politely ask staff to face you while speaking."],
+          tip_ar: "الوضوح المكتوب يحميك من سوء الفهم ويحفظ جميع حقوقك.",
+          tip_en: "Written clarity prevents misunderstandings and protects your rights."
+        },
+        {
+          t_ar: "التكيّف النفسي مع استخدام السماعة الطبية",
+          t_en: "Adjusting Emotionally to Using Hearing Aids",
+          p_ar: "بداية استخدام السماعة الطبية قد تحمل أصواتًا جديدة ومشاعر متضاربة. الصبر في الأسابيع الأولى يسهّل التأقلم كثيرًا.",
+          p_en: "Starting hearing aids brings unfamiliar sounds and mixed feelings. Patience during the first weeks makes adaptation smooth.",
+          steps_ar: ["ابدأ بارتدائها في بيئات هادئة ثم انتقل تدريجيًا للأماكن المزدحمة.", "سجّل ملاحظاتك حول الأصوات المزعجة ليعدّلها الأخصائي بدقة.", "تذكّر أن السماعة أداة راحة تمامًا كالنظارة الطبية."],
+          steps_en: ["Start in quiet rooms before moving to busy environments.", "Note any sharp or uncomfortable sounds so your audiologist can tune them.", "See your hearing aid as a simple comfort tool, just like glasses."],
+          tip_ar: "دماغك يحتاج أسابيع قليلة ليعيد ترتيب الأصوات؛ أمنحه الوقت بلطف.",
+          tip_en: "Your brain needs a few weeks to recalibrate sound; give it gentle time."
+        },
+        {
+          t_ar: "التواصل البصري والتعبيري في العلاقات العاطفية",
+          t_en: "Visual and Expressive Connection in Close Relationships",
+          p_ar: "العلاقات الناجحة تقوم على الفهم والصدق والانتباه لا على سرعة السمع. الاتفاق على أسلوب تواصل مريح يقرّب القلوب.",
+          p_en: "Thriving relationships rely on empathy, honesty, and presence — not hearing speed. Clear communication habits deepen closeness.",
+          steps_ar: ["اتفق مع شريكك على لمسة لطيفة أو إشارة يد قبل بدء الحديث المهم.", "تحدثا في إضاءة جيدة ومواجهة مباشرة دون تشتيت بالهاتف.", "استخدما الرسائل النصية للمناقشات التفصيلية عند الشعور بالتعب."],
+          steps_en: ["Agree on a gentle tap or wave before starting an important talk.", "Speak in good lighting facing each other without phone distractions.", "Use text messages for detailed topics when feeling tired."],
+          tip_ar: "المودة الحقيقية تتحدث بلغة العين والاهتمام أكثر من حجم الصوت.",
+          tip_en: "Genuine warmth speaks through eye contact and presence more than volume."
+        },
+        {
+          t_ar: "استخدام التنبيهات الضوئية والاهتزازية للأمان اليومي",
+          t_en: "Using Visual and Vibrating Alerts for Daily Safety",
+          p_ar: "التنبيهات بالضوء والاهتزاز تزيل قلق تفويت المكالمات أو المنبّه أو جرس الباب وتمنحك راحة بال طوال اليوم.",
+          p_en: "Light and vibration alerts remove the worry of missing calls, alarms, or doorbells, bringing steady peace of mind.",
+          steps_ar: ["فعّل وميض الكاميرا واهتزازات الساعة الذكية للمكالمات والرسائل.", "استخدم منبّهًا هزازًا مريحًا للاستيقاظ دون توتر.", "ثبّت تنبيهات ضوئية ذكية في المطبخ أو عند جرس الباب عند الإمكان."],
+          steps_en: ["Enable flash alerts and smartwatch vibrations for calls and texts.", "Use a vibrating pillow alarm for calm mornings.", "Add smart visual alerts for doorbells or kitchen timers when possible."],
+          tip_ar: "البيئة البصرية الذكية تعطيك أمانًا هادئًا واستقلالية كاملة.",
+          tip_en: "Smart visual alerts bring quiet safety and complete independence."
+        },
+        {
+          t_ar: "حماية نفسك من سوء الفهم والتنمر أو السخرية",
+          t_en: "Protecting Yourself From Misunderstanding or Teasing",
+          p_ar: "عندما يسيء أحد فهمك أو يسخر بسبب طلب إعادة الكلام، تذكّر أن ذلك يعكس ضعف وعيه هو لا أي نقص فيك.",
+          p_en: "When someone gets impatient or teases you for asking them to repeat, it reflects their lack of awareness — never a flaw in you.",
+          steps_ar: ["استخدم ردًا قصيرًا وواثقًا: «أفضّل أن تتحدث بوضوح لأفهمك بشكل صحيح».", "انسحب بهدوء من أي حوار يفتقر للاحترام الأساسي.", "اقضِ وقتك مع من يقدّرون التواصل الصادق والمريح."],
+          steps_en: ["Use a firm, calm reply: \"Please speak clearly so I catch your point.\"", "Step away calmly from conversations lacking basic respect.", "Invest time in people who value honest, patient connection."],
+          tip_ar: "احترامك لنفسك وهدوءك هما أقوى رد على أي استهتار.",
+          tip_en: "Self-respect and calm boundaries are the strongest answer to disrespect."
+        },
+        {
+          t_ar: "إدارة الإرهاق بعد الاجتماعات أو الدراسة الطويلة",
+          t_en: "Recovering After Long Meetings or Study Sessions",
+          p_ar: "قراءة الشفاه ومتابعة الترجمة النصية لساعات تتطلب تركيزًا بصريًا مضاعفًا. فترات الصمت الهادئة ضرورية لاستعادة طاقتك.",
+          p_en: "Lip-reading and following captions for hours demands intense visual focus. Quiet recovery breaks restore your energy.",
+          steps_ar: ["احصل على 15 دقيقة من الهدوء الكامل بعيدًا عن الشاشات بعد أي اجتماع طويل.", "أغمض عينيك وتنفّس ببطء لتخفيف إجهاد التركيز البصري.", "اطلب إرسال ملخص مكتوب للاجتماع لتقليل ضغط التدوين اللحظي."],
+          steps_en: ["Take 15 screen-free quiet minutes after long meetings.", "Rest your eyes with slow breathing to ease visual fatigue.", "Ask for a brief written summary to lighten real-time note pressure."],
+          tip_ar: "العقل الذي يركّز بصريًا لساعات يستحق استراحة صامتة ومنعشة.",
+          tip_en: "A mind working visually for hours deserves calm, quiet recovery."
+        },
+        {
+          t_ar: "التخطيط للتعليم الجامعي والتدريب المهني",
+          t_en: "Planning University Study and Career Training",
+          p_ar: "مشاركتك الفعالة في الجامعة والتدريب حق كامل، وتنظيم الأدوات البصرية والنصية يفتح أمامك أبواب التميّز.",
+          p_en: "Thriving in university and training is your right; visual and text tools open wide doors to excellence.",
+          steps_ar: ["اجلس في الصف الأول بزاوية واضحة تتيح رؤية المحاضر والسبورة.", "اطلب الشرائح والمادة المكتوبة قبل المحاضرة لتسهيل المتابعة.", "استفد من الدورات الرقمية التي تتضمن ترجمة نصية واضحة."],
+          steps_en: ["Sit in the front row with a clear angle to see the speaker and board.", "Request slides and reading notes ahead of each class.", "Choose online courses with accurate closed captions."],
+          tip_ar: "المتابعة البصرية المسبقة تجعل استيعاب المحاضرات أكثر سلاسة ومتعة.",
+          tip_en: "Previewing materials visually makes lectures smoother and more engaging."
+        },
+        {
+          t_ar: "بناء صداقات حقيقية داخل وخارج مجتمع الصم",
+          t_en: "Building Authentic Friendships Across Communities",
+          p_ar: "التنوع في دائرة أصدقائك يمنحك دعمًا مزدوجًا: من يفهم تجربتك مباشرة، ومن يشاركك هواياتك واهتماماتك العامة.",
+          p_en: "A diverse circle gives you double support: peers who share your lived experience and friends who share your everyday interests.",
+          steps_ar: ["انضم لمبادرات أو نوادٍ تهتم بالرياضة، الفن، القراءة، أو التقنية.", "اختبر الأنشطة الجماعية الأقل ضجيجًا لسهولة التواصل.", "تواصل بانتظام مع من يمنحونك الأمان والاحترام المتبادل."],
+          steps_en: ["Join clubs centered on sports, art, books, or technology.", "Pick lower-noise hangouts for easier conversation.", "Stay connected with people who offer mutual warmth and respect."],
+          tip_ar: "الصداقة الحقيقية لا تحتاج كثرة الكلام بل صدق الحضور والمشاركة.",
+          tip_en: "True friendship does not need endless talk — just honest presence."
+        },
+        {
+          t_ar: "تفعيل التواصل المكتوب والبدائل البصرية في الطوارئ",
+          t_en: "Setting Up Written and Visual Plans for Emergencies",
+          p_ar: "وجود خطة طوارئ مكتوبة ومخزّنة في هاتفك يمنحك أمانًا وثقة عالية في أي موقف مفاجئ أو خارج المنزل.",
+          p_en: "Having a concise written emergency card on your phone builds calm confidence in any unexpected situation.",
+          steps_ar: ["أعد بطاقة طوارئ رقمية تتضمن حالتك السمعية وأرقام التواصل.", "استخدم خدمات الرسائل النصية أو تطبيقات الطوارئ المعتمدة في بلدك.", "شارك خطة التنبيه مع شخص مقرب يطمئن عليك في الظروف الاستثنائية."],
+          steps_en: ["Save a digital emergency note stating your hearing needs and contacts.", "Keep local text-based emergency options handy.", "Share a simple check-in plan with someone close for rare events."],
+          tip_ar: "الاستعداد الهادئ يمنحك اطمئنانًا دائمًا دون قلق مسبق.",
+          tip_en: "Calm preparation creates steady safety without ongoing anxiety."
+        },
+        {
+          t_ar: "فهم قراءة الشفاه وحدودها دون ضغط على نفسك",
+          t_en: "Understanding Lip-Reading Limits Without Self-Pressure",
+          p_ar: "قراءة الشفاه مهارة رائعة لكنها لا تنقل سوى جزء محدود من الكلام. ليس خطأك أبدًا حين تفوتك كلمة أو جملة.",
+          p_en: "Lip-reading is an impressive skill, yet it captures only a fraction of speech. Missing a word is never your fault.",
+          steps_ar: ["تخلّ عن إجبار نفسك على تخمين كل كلمة وتظاهرك بالفهم.", "اطلب كتابة الكلمات المفتاحية أو الأرقام أو الأسماء فورًا.", "استعن بتطبيقات النسخ النصي المباشر كلما طالت المحادثة."],
+          steps_en: ["Let go of guessing every word or pretending you caught everything.", "Ask for key words, names, or numbers to be typed quickly.", "Use live captioning apps during longer conversations."],
+          tip_ar: "تخفيف الضغط عن نفسك يجعل التواصل أكثر راحة وصدقًا.",
+          tip_en: "Lowering the pressure makes every conversation calmer and more honest."
+        },
+        {
+          t_ar: "تنظيم بيئة النوم الهادئة والاطمئنان الليلي",
+          t_en: "Creating a Restful Sleep Space and Nighttime Calm",
+          p_ar: "القلق من عدم سماع أصوات الليل قد يفسد نومك. ترتيب أمان بصري بسيط يساعد عقلك على الاسترخاء العميق.",
+          p_en: "Worrying about missing nighttime sounds can interrupt sleep. Simple visual safeguards help your mind fully relax.",
+          steps_ar: ["استخدم منبّهًا هزازًا مضمونًا بجانب وسادتك.", "قلّل الإضاءة الزرقاء قبل النوم بساعة لتهيئة الدماغ.", "مارس تمرين تنفس بطيء لتصفية ذهنك من إجهاد اليوم."],
+          steps_en: ["Keep a reliable vibrating alarm under your pillow.", "Dim blue screens one hour before bed.", "Use slow breathing to release the visual effort of the day."],
+          tip_ar: "نومك الهادئ يعيد شحن عينيك وتركيزك لاستقبال يوم جديد بصفاء.",
+          tip_en: "Restful sleep recharges your eyes and focus for a clear new day."
         }
       ]
     },
@@ -1256,8 +1616,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       title_en: 'Learning Differences & Neurodiversity',
       short_ar: 'أدوات هادئة لتنظيم التركيز، تبسيط القراءة، وخفض التشتت أو الضغط الحسي والنفسي.',
       short_en: 'Calm tools for focus, smoother reading, lower sensory overload, and emotional clarity.',
-      tag_ar: '8 موضوعات متخصصة',
-      tag_en: '8 Specialized Topics',
+      tag_ar: '20 موضوعًا متخصصًا',
+      tag_en: '20 Specialized Topics',
       intro_ar: 'ركن مخصص لفهم صعوبات التعلّم (مثل عسر القراءة)، فرط الحركة وتشتت الانتباه، والتنوّع العصبي من زاوية إنسانية عملية تحترم طريقتك الفريدة في التفكير والتعلّم.',
       intro_en: 'A practical, compassionate space for dyslexia, ADHD, autism, and neurodivergent minds — honoring the unique ways you think, feel, and learn.',
       topics: [
@@ -1340,6 +1700,126 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           steps_en: ['Condense each lesson into 3 visual bullets or a quick sketch.', 'Teach the concept out loud in one minute as if helping a friend.', 'Rest well beforehand and take one slow breath before question one.'],
           tip_ar: 'أسلوبك البصري والعملي في الفهم هو مفتاح تفوّقك.',
           tip_en: 'Your visual and hands-on understanding is your true key to mastery.'
+        },
+        {
+          t_ar: "فهم عقلك المختلف والتصالح مع وتيرة تعلّمك",
+          t_en: "Understanding Your Mind and Embracing Your Learning Pace",
+          p_ar: "اختلاف طريقة معالجة المعلومات لا يعني نقصًا في الذكاء أبدًا؛ كثير من المبدعين يمتلكون أسلوبًا غير تقليدي في التفكير.",
+          p_en: "Processing information differently never means lower intelligence; countless creative minds think outside conventional molds.",
+          steps_ar: ["اكتب 3 طرق تفهم بها المعلومات بسهولة (صور، صوت، أمثلة عملية).", "توقّف عن مقارنة سرعتك بسرعة الآخرين في القراءة أو الحفظ.", "اختر بيئة دراسة تتوافق مع طبيعة دماغك لا مع قوالب الآخرين."],
+          steps_en: ["List 3 ways you grasp ideas best (visuals, audio, hands-on examples).", "Stop comparing your reading or memorization speed with others.", "Shape your study setup around your brain, not someone else’s rulebook."],
+          tip_ar: "دماغك ليس معطوبًا؛ هو فقط يعمل بنظام تشغيل مختلف ومميّز.",
+          tip_en: "Your brain is not broken — it simply runs on a different, powerful operating system."
+        },
+        {
+          t_ar: "إدارة فرط التركيز (Hyperfocus) لصالحك",
+          t_en: "Channeling Hyperfocus Without Burning Out",
+          p_ar: "الاندماج العميق قد ينتج إبداعًا رائعًا لكنه قد يُنسيك الطعام والراحة والنوم. تنظيمه يحميك من الانهيار اللاحق.",
+          p_en: "Deep hyperfocus can unlock remarkable creativity, yet it can make you forget food, water, and rest. Guiding it prevents crashes.",
+          steps_ar: ["ضع منبّهًا لطيفًا كل 60 دقيقة للتذكير بشرب الماء وإراحة عينيك.", "احتفظ بوجبة خفيفة وزجاجة ماء على مكتبك قبل البدء.", "حدّد وقت توقف واضح في نهاية اليوم لتحافظ على نومك."],
+          steps_en: ["Set a gentle 60-minute chime to sip water and stretch.", "Keep a snack and water bottle nearby before diving in.", "Set a firm daily stop time to protect your sleep."],
+          tip_ar: "توجيه التركيز العميق يمنحك إنتاجية عالية دون ثمن صحي ثقيل.",
+          tip_en: "Guided hyperfocus brings big results without the health crash."
+        },
+        {
+          t_ar: "تنظيم الوقت باستخدام المؤقّتات المرئية",
+          t_en: "Managing Time With Visual Timers and Anchors",
+          p_ar: "الشعور بتمدّد الوقت أو اختفائه شائع مع التنوع العصبي. رؤية الوقت أمامك تجعله ملموسًا وأسهل بكثير في الإدارة.",
+          p_en: "Time blindness is common with neurodiversity. Making time visible turns it into something concrete and easy to guide.",
+          steps_ar: ["استخدم مؤقتًا مرئيًا أو جلسات بومودورو 20 دقيقة عمل و5 راحة.", "ضع تذكيرًا مبكرًا قبل المواعيد بـ 30 دقيقة ثم 10 دقائق.", "اربط المهام اليومية بعادات ثابتة مثل ما بعد الفطور أو الصلاة."],
+          steps_en: ["Use a visual timer or 20/5 focus blocks.", "Set two alerts before appointments: 30 minutes and 10 minutes out.", "Anchor tasks to existing habits like right after breakfast."],
+          tip_ar: "حين ترى الوقت أمامك، يتراجع التوتر والتأخير تلقائيًا.",
+          tip_en: "When you can see time clearly, stress and lateness naturally shrink."
+        },
+        {
+          t_ar: "التغلّب على شلل البداية والخطوة الأولى الصغيرة",
+          t_en: "Breaking Task Paralysis With One Tiny First Step",
+          p_ar: "التحديق في مهمة ضخمة قد يجمد العقل تمامًا. سر الانطلاق هو تقليص الخطوة الأولى حتى تصبح سهلة للغاية.",
+          p_en: "Staring at a huge task can freeze the mind. The secret is shrinking the first step until it feels effortlessly small.",
+          steps_ar: ["اسأل نفسك: ما أصغر حركة مدتها دقيقتان فقط لأبدأ؟", "افتح الملف واكتب عنوانًا واحدًا فقط ثم قيّم إن كنت تريد الإكمال.", "اعمل بجوار صديق أو في مكالمة صامتة لتنشيط التركيز (Body Doubling)."],
+          steps_en: ["Ask: what tiny two-minute move starts this task?", "Open the file and write one single line before deciding to continue.", "Work alongside a quiet buddy (body doubling) to spark momentum."],
+          tip_ar: "الحركة الصغيرة تُذيب جمود البداية أسرع من انتظار الحماس.",
+          tip_en: "Small action melts task paralysis faster than waiting for motivation."
+        },
+        {
+          t_ar: "الحساسية المفرطة للنقد والرفض وتهدئتها",
+          t_en: "Calming Rejection Sensitivity and Fear of Criticism",
+          p_ar: "ملاحظة بسيطة قد تبدو أحيانًا كرفض قاسٍ وتُشعل ألمًا عاطفيًا فوريًا. فصل الحقيقة عن التفسير يحمي قلبك.",
+          p_en: "A mild comment can sometimes feel like harsh rejection. Separating facts from assumptions protects your peace.",
+          steps_ar: ["انتظر 20 دقيقة قبل الرد على أي رسالة أثارت غضبك أو حزنك.", "اسأل نفسك: هل هذا نقد لعملي فقط أم لحقيقتي كإنسان؟", "احتفظ بقائمة من كلمات التقدير والإنجازات لمراجعتها عند الحاجة."],
+          steps_en: ["Pause 20 minutes before replying to any triggering message.", "Ask: is this feedback on one detail, or on my worth as a person?", "Keep a small folder of kind feedback and wins to revisit."],
+          tip_ar: "ملاحظة عابرة لا تلغي قيمتك ولا تمحو مجهودك الحقيقي.",
+          tip_en: "One passing note never erases your value or your real effort."
+        },
+        {
+          t_ar: "استراتيجيات المذاكرة البصرية والخرائط الذهنية",
+          t_en: "Visual Studying, Mind Maps, and Color Coding",
+          p_ar: "الصفحات المزدحمة بالنص تُتعب الذاكرة العاملة. تحويل الأفكار إلى رسوم وألوان يجعل التذكّر أسرع وأمتع.",
+          p_en: "Dense walls of text tire working memory. Turning ideas into maps and colors makes recall faster and lighter.",
+          steps_ar: ["ارسم خريطة ذهنية بسيطة تلخّص كل فصل في صفحة واحدة.", "استخدم لونين أو ثلاثة فقط للتمييز بين التعريفات والأمثلة.", "اشرح الفكرة لنفسك بصوت مسموع كأنك تدرّسها لصديق."],
+          steps_en: ["Sketch a one-page mind map for each chapter.", "Use just two or three colors for definitions vs. examples.", "Explain the idea out loud as if teaching a friend."],
+          tip_ar: "كلما كانت المعلومة مرئية ومنظمة، ثبتت في ذهنك دون عناء الحفظ الآلي.",
+          tip_en: "Visual, structured ideas stick far better than rote cramming."
+        },
+        {
+          t_ar: "إدارة الفوضى البصرية وتبسيط مساحة العمل",
+          t_en: "Taming Visual Clutter and Simplifying Your Workspace",
+          p_ar: "ازدحام المكتب أو شاشة الهاتف يستهلك انتباهك في الخلفية دون أن تشعر. مساحة بسيطة تعيد صفاء ذهنك فورًا.",
+          p_en: "Desk or screen clutter quietly drains your focus in the background. A clean setup restores mental calm right away.",
+          steps_ar: ["أبقِ على مكتبك فقط أداة المهمة الحالية وزجاجة الماء.", "أغلق التبويبات غير الضرورية وكتم الإشعارات أثناء جلسات التركيز.", "خصّص 5 دقائق فقط نهاية اليوم لإرجاع الأشياء لصندوق واحد منظم."],
+          steps_en: ["Keep only the current task tool and water on your desk.", "Close extra tabs and mute notifications during focus blocks.", "Spend 5 minutes at day’s end resetting your space."],
+          tip_ar: "الهدوء حولك ينعكس مباشرة في وضوح أفكارك وسرعة إنجازك.",
+          tip_en: "Visual calm around you translates straight into mental clarity."
+        },
+        {
+          t_ar: "تعلّم استخدام التطبيقات الصوتية والتدقيق اللغوي",
+          t_en: "Using Audio Tools, Spell-Check, and Smart Organizers",
+          p_ar: "الاستعانة بأدوات التقنية لتبسيط الكتابة والإملاء والتذكير ليست غشًا، بل ذكاء عملي يفسح المجال لإبداعك.",
+          p_en: "Using dictation, spell-check, and smart reminders is not cheating — it frees your mind to focus on real ideas.",
+          steps_ar: ["فعّل تحويل النص لصوت عند قراءة المقالات والكتب الطويلة.", "استخدم الإملاء الصوتي لكتابة أفكارك الأولى قبل تنقيحها.", "اعتمد على تطبيق قوائم مهام بسيط بميزة التذكير اللطيف."],
+          steps_en: ["Use text-to-speech for long articles and chapters.", "Dictate first drafts out loud before editing.", "Keep one simple task app with gentle reminders."],
+          tip_ar: "الأدوات الذكية تمنحك عدالة في الأداء وتبرز قدراتك الحقيقية.",
+          tip_en: "Smart tools level the playing field and highlight your real strengths."
+        },
+        {
+          t_ar: "الحفاظ على جودة النوم مع نشاط الدماغ الليلي",
+          t_en: "Supporting Sleep With a Busy Nighttime Mind",
+          p_ar: "كثرة الأفكار عند إطفاء الضوء تؤخر النوم وتُنهك التركيز في الصباح. تفريغ الأفكار على الورق يهدّئ العقل سريعًا.",
+          p_en: "Racing thoughts at lights-out delay sleep and drain next-day focus. Offloading them onto paper calms the brain fast.",
+          steps_ar: ["اكتب كل الأفكار والمهام العالقة في «دفتر تفريغ» قبل النوم بعشر دقائق.", "استخدم قصة صوتية هادئة أو بودكاست خفيفًا لتهدئة سباق الأفكار.", "حافظ على موعد نوم واستيقاظ شبه ثابت حتى في العطلات."],
+          steps_en: ["Dump lingering thoughts onto paper 10 minutes before bed.", "Play a calm audio story or soft ambient track to ease racing thoughts.", "Keep a roughly steady wake and sleep time."],
+          tip_ar: "تفريغ ذهنك على الورق يخبر عقلك أن كل شيء محفوظ ويمكنك النوم بأمان.",
+          tip_en: "Writing thoughts down tells your brain they are safe to rest until morning."
+        },
+        {
+          t_ar: "تطوير المهارات الاجتماعية والحدود اللطيفة",
+          t_en: "Building Comfortable Social Habits and Kind Boundaries",
+          p_ar: "التعب من التجمعات أو صعوبة فهم التلميحات غير المباشرة أمور طبيعية. الصراحة اللطيفة تحميك من الإرهاق.",
+          p_en: "Getting drained in groups or missing subtle hints is completely normal. Kind directness protects your energy.",
+          steps_ar: ["اختر اللقاءات الفردية أو المجموعات الصغيرة حين تفضل الهدوء.", "لا تتردد في الاستفسار بلطف: «تقصد أن...؟» للتأكد من الفهم.", "خصّص وقتًا للاستراحة المنفردة بعد أي مناسبة اجتماعية."],
+          steps_en: ["Prefer one-on-one or small hangouts when you want calm.", "Clarify gently: \"Do you mean...?\" whenever hints feel unclear.", "Plan solo recharge time after social events."],
+          tip_ar: "تواصلك الصادق والمباشر ميزة حقيقية تبني علاقات واضحة ومريحة.",
+          tip_en: "Honest, direct communication builds clearer and calmer relationships."
+        },
+        {
+          t_ar: "اختيار بيئة عمل أو تخصص يناسب نقاط قوتك",
+          t_en: "Choosing Careers and Roles That Match Your Strengths",
+          p_ar: "كثير من أصحاب التنوع العصبي يتألقون في التفكير الإبداعي، حل المشكلات، التصميم، التحليل، والعمل المرن.",
+          p_en: "Many neurodivergent minds thrive in creative thinking, problem-solving, design, analysis, and flexible roles.",
+          steps_ar: ["راقب المهام التي تمر معك بسرعة وتشعرك بالحيوية والرضا.", "ابحث عن بيئات تقدّر المخرجات الفعلية أكثر من الجلوس الصارم.", "تدرّب على طلب توضيحات مكتوبة للمهام لضمان وضوح الأولويات."],
+          steps_en: ["Notice tasks that feel energizing and make time fly.", "Seek workplaces that value real outcomes over rigid seating.", "Ask for clear written priorities when starting new projects."],
+          tip_ar: "حين توضع قدراتك في بيئتها الصحيحة يتحول الاختلاف إلى تفوّق.",
+          tip_en: "In the right environment, thinking differently becomes a superpower."
+        },
+        {
+          t_ar: "الاحتفاء بالإنجازات الصغيرة وتهدئة الكمالية",
+          t_en: "Celebrating Small Wins and Letting Go of Perfectionism",
+          p_ar: "السعي للكمال التام يوقف البداية ويجلب الشعور الدائم بالتقصير. «جيد وكافٍ» هو أفضل محرّك للتقدّم الحقيقي.",
+          p_en: "All-or-nothing perfectionism blocks progress and fuels guilt. \"Good enough\" is the healthiest engine of real growth.",
+          steps_ar: ["اقسم العمل إلى مسودة أولى سريعة ثم تحسين بسيط عند الحاجة.", "احتفل بإنهاء 60% من المهمة بدل توبيخ نفسك على الـ 40% المتبقية.", "استبدل عبارة «لازم أكون مثالي» بعبارة «أتقدّم خطوة بخطوة»."],
+          steps_en: ["Split work into a messy first draft and one light polish.", "Celebrate completing 60% instead of scolding yourself for the rest.", "Swap \"I must be perfect\" with \"I am moving forward step by step.\""],
+          tip_ar: "الإنجاز غير المثالي ينتصر دائمًا على الكمال المؤجّل إلى الأبد.",
+          tip_en: "Imperfect progress always beats perfection stuck on hold."
         }
       ]
     }
@@ -1622,60 +2102,66 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </details>`;
   }
 
-  /* Dedicated Main Hub Page: #/disability-support */
-  function renderDisabilitySupportHubPage(){
-    const ar = lang === 'ar';
-    const totalTopics = Object.values(FS_A11Y_PILLARS).reduce((acc, p) => acc + p.topics.length, 0);
-    document.title = t('titlePrefix') + (ar ? 'دعم ذوي الإعاقة' : 'Disability Support');
-    const cards = Object.keys(FS_A11Y_PILLARS).map(key => {
+  
+  /* Helper: flatten all disability support topics */
+  function getAllDsTopics(){
+    const out = [];
+    Object.keys(FS_A11Y_PILLARS).forEach(key => {
       const p = FS_A11Y_PILLARS[key];
-      const preview = p.topics.slice(0, 3).map(tp => `<li>${escapeHtml(ar ? tp.t_ar : tp.t_en)}</li>`).join('');
-      return `<article class="fs-ds-hub-card">
-        <div class="fs-ds-hub-card-top">
-          <span class="fs-a11y-ico" aria-hidden="true">${p.ico}</span>
-          <span class="fs-ds-count-pill">${escapeHtml(ar ? p.tag_ar : p.tag_en)}</span>
-        </div>
-        <h2>${escapeHtml(ar ? p.title_ar : p.title_en)}</h2>
-        <p>${escapeHtml(ar ? p.short_ar : p.short_en)}</p>
-        <ul class="fs-ds-preview-list">${preview}</ul>
-        <a class="btn btn-primary btn-sm" href="#/disability-support/${key}">${ar ? `عرض جميع الموضوعات (${p.topics.length})` : `View All ${p.topics.length} Topics`} ${ar ? '←' : '→'}</a>
-      </article>`;
-    }).join('');
-    return `
-    <section class="sec fs-ds-page-sec">
-      <div class="wrap">
-        <div class="fs-a11y-hero fs-ds-page-hero" id="fsDsHubHero">
-          <span class="fs-a11y-orb fs-a11y-orb-1" aria-hidden="true"></span>
-          <span class="fs-a11y-orb fs-a11y-orb-2" aria-hidden="true"></span>
-          <div class="fs-a11y-inner">
-            <div class="fs-a11y-head">
-              <div>
-                <span class="fs-a11y-eyebrow">♿ ${ar ? `مكتبة شاملة • ${totalTopics} موضوعًا متخصصًا` : `Complete Library • ${totalTopics} Specialized Topics`}</span>
-                <h1 class="fs-a11y-title">${ar ? 'دعم ذوي الإعاقة وإتاحة الوصول' : 'Disability Support & Accessibility'}</h1>
-                <p class="fs-a11y-lead">${ar ? 'اختر القسم المناسب لتصفح موضوعات عملية مشروحة بخطوات واضحة وإمكانية الاستماع الصوتي لكل موضوع.' : 'Choose a category below to explore practical topics with step-by-step guidance and audio playback.'}</p>
-              </div>
-              <button type="button" class="btn btn-soft btn-sm fs-a11y-listen-btn" data-tts-btn="fsDsHubHero">🔊 ${ar ? 'استماع' : 'Listen'}</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="fs-ds-hub-grid">${cards}</div>
-
-        <div class="fs-ds-caregiver-box">
-          <h3>🤝 ${ar ? 'دليل مختصر للأهل ومقدّمي الرعاية' : 'Guide for Families & Caregivers'}</h3>
-          <p>${ar ? 'الدعم الحقيقي يبدأ بالاستماع دون استعجال، احترام الاستقلالية في القرارات اليومية، سؤال الشخص عمّا يريده قبل المساعدة، وتوفير فترات راحة نفسية لك أيضًا كمقدّم رعاية.' : 'Real support starts with patient listening, respecting daily autonomy, asking before stepping in, and protecting your own rest as a caregiver.'}</p>
-          <div class="fs-ds-care-tips">
-            <span>✓ ${ar ? 'اسأل قبل أن تساعد' : 'Ask before helping'}</span>
-            <span>✓ ${ar ? 'تحدّث مع الشخص مباشرةً' : 'Address the person directly'}</span>
-            <span>✓ ${ar ? 'احتفل بالاستقلالية والتقدّم الصغير' : 'Celebrate independence & small wins'}</span>
-            <span>✓ ${ar ? 'اعتنِ بصحتك النفسية كمرافق' : 'Care for your own well-being too'}</span>
-          </div>
-        </div>
-      </div>
-    </section>`;
+      p.topics.forEach((tp, idx) => {
+        out.push({ key, idx, pillar: p, tp });
+      });
+    });
+    return out;
   }
 
-  /* Dedicated Category Page: #/disability-support/<key> */
+  /* Dedicated Main Hub Page: #/disability-support — Knowledge-Hub-style Grid (4 tracks × 20 topics = 80 cards) */
+  function renderDisabilitySupportHubPage(){
+    const ar = lang === 'ar';
+    const allTopics = getAllDsTopics();
+    const totalTopics = allTopics.length;
+    document.title = t('titlePrefix') + (ar ? 'دعم ذوي الإعاقة' : 'Disability Support');
+    const cats = [
+      { k: 'all', label: ar ? `الكل (${totalTopics})` : `All (${totalTopics})`, ico: '♿' },
+      ...Object.keys(FS_A11Y_PILLARS).map(k => ({
+        k,
+        ico: FS_A11Y_PILLARS[k].ico,
+        label: (ar ? FS_A11Y_PILLARS[k].title_ar : FS_A11Y_PILLARS[k].title_en) + ` (${FS_A11Y_PILLARS[k].topics.length})`
+      }))
+    ];
+    const cardsHtml = allTopics.map(({ key, idx, pillar, tp }) => {
+      const title = ar ? tp.t_ar : tp.t_en;
+      const desc = ar ? tp.p_ar : tp.p_en;
+      const catLabel = ar ? pillar.title_ar : pillar.title_en;
+      return `<article class="card ds-kb-card" data-ds-cat="${key}" data-ds-text="${escapeHtml((title + ' ' + desc + ' ' + catLabel).toLowerCase())}">
+        <div class="k-meta">
+          <span class="k-cat">${pillar.ico} ${escapeHtml(catLabel)}</span>
+          <span class="ds-kb-num">#${String(idx + 1).padStart(2, '0')}</span>
+        </div>
+        <h3>${escapeHtml(title)}</h3>
+        <p>${escapeHtml(desc)}</p>
+        <a class="more" href="#/disability-support/${key}/${idx}">${ar ? 'اقرأ الموضوع كاملًا ←' : 'Read full topic →'}</a>
+      </article>`;
+    }).join('');
+    return `<main class="page-in">
+      <section class="phead"><div class="wrap">
+        <div class="crumb"><a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> / <span>${ar ? 'دعم ذوي الإعاقة' : 'Disability Support'}</span></div>
+        <h1>${ar ? 'مركز دعم ذوي الإعاقة وإتاحة الوصول' : 'Disability Support & Accessibility Hub'}</h1>
+        <p class="lead">${ar ? `مكتبة تفاعلية كاملة تضم ${totalTopics} موضوعًا متخصصًا موزّعة على 4 مسارات (20 موضوعًا في كل مسار) — بنفس عمق وأقسام مركز المعرفة مع إمكانية الاستماع الصوتي وتكبير الخط.` : `A complete interactive library of ${totalTopics} specialized topics across 4 tracks (20 per track) — with the same deep structure as the Knowledge Hub, audio playback, and text scaling.`}</p>
+      </div></section>
+      <section class="section"><div class="wrap">
+        <div class="filters">
+          <input class="search-in" id="dsHubSearch" type="search" placeholder="${ar ? 'ابحث في الـ 80 موضوعًا...' : 'Search all 80 topics...'}">
+          <div class="chip-row" id="dsHubChips">
+            ${cats.map((c, i) => `<button type="button" class="chip ${i===0?'on':''}" data-ds-filter="${c.k}">${c.ico} ${escapeHtml(c.label)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid g3" id="dsHubGrid">${cardsHtml}</div>
+      </div></section>
+    </main>`;
+  }
+
+  /* Dedicated Category Page: #/disability-support/<key> — 20 Topic Cards Grid */
   function renderDisabilityCategoryPage(key){
     const ar = lang === 'ar';
     const validKey = FS_A11Y_PILLARS[key] ? key : 'mobility';
@@ -1684,42 +2170,145 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
     const pills = Object.keys(FS_A11Y_PILLARS).map(k => {
       const it = FS_A11Y_PILLARS[k];
       const on = k === validKey;
-      return `<a href="#/disability-support/${k}" class="fs-ds-cat-pill ${on?'active':''}">${it.ico} ${escapeHtml(ar ? it.title_ar : it.title_en)}</a>`;
+      return `<a href="#/disability-support/${k}" class="chip ${on?'on':''}">${it.ico} ${escapeHtml(ar ? it.title_ar : it.title_en)} (${it.topics.length})</a>`;
     }).join('');
-    const topicsHtml = p.topics.map((tp, idx) => renderDsTopicCard(validKey, tp, idx, ar, idx < 2)).join('');
-    return `
-    <section class="sec fs-ds-page-sec">
-      <div class="wrap">
-        <div class="fs-ds-breadcrumb">
-          <a class="btn btn-soft btn-sm" href="#/disability-support">${ar ? '→ جميع أقسام ذوي الإعاقة' : '← All Disability Support'}</a>
+    const cardsHtml = p.topics.map((tp, idx) => {
+      const title = ar ? tp.t_ar : tp.t_en;
+      const desc = ar ? tp.p_ar : tp.p_en;
+      return `<article class="card ds-kb-card" data-ds-cat="${validKey}" data-ds-text="${escapeHtml((title + ' ' + desc).toLowerCase())}">
+        <div class="k-meta">
+          <span class="k-cat">${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)}</span>
+          <span class="ds-kb-num">#${String(idx + 1).padStart(2, '0')}</span>
         </div>
-
-        <div class="fs-a11y-hero fs-ds-page-hero" id="fsDsCatHero">
-          <span class="fs-a11y-orb fs-a11y-orb-1" aria-hidden="true"></span>
-          <span class="fs-a11y-orb fs-a11y-orb-2" aria-hidden="true"></span>
-          <div class="fs-a11y-inner">
-            <div class="fs-a11y-head">
-              <div>
-                <span class="fs-a11y-eyebrow">${p.ico} ${escapeHtml(ar ? p.tag_ar : p.tag_en)}</span>
-                <h1 class="fs-a11y-title">${escapeHtml(ar ? p.title_ar : p.title_en)}</h1>
-                <p class="fs-a11y-lead">${escapeHtml(ar ? p.intro_ar : p.intro_en)}</p>
-              </div>
-              <button type="button" class="btn btn-soft btn-sm fs-a11y-listen-btn" data-tts-btn="fsDsCatHero">🔊 ${ar ? 'استماع للوصف' : 'Listen'}</button>
-            </div>
+        <h3>${escapeHtml(title)}</h3>
+        <p>${escapeHtml(desc)}</p>
+        <a class="more" href="#/disability-support/${validKey}/${idx}">${ar ? 'اقرأ الموضوع كاملًا ←' : 'Read full topic →'}</a>
+      </article>`;
+    }).join('');
+    return `<main class="page-in">
+      <section class="phead"><div class="wrap">
+        <div class="crumb"><a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> / <a href="#/disability-support">${ar ? 'دعم ذوي الإعاقة' : 'Disability Support'}</a> / <span>${escapeHtml(ar ? p.title_ar : p.title_en)}</span></div>
+        <h1>${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)}</h1>
+        <p class="lead">${escapeHtml(ar ? p.intro_ar : p.intro_en)}</p>
+      </div></section>
+      <section class="section"><div class="wrap">
+        <div class="filters">
+          <input class="search-in" id="dsHubSearch" type="search" placeholder="${ar ? 'ابحث داخل موضوعات هذا المسار...' : 'Search topics in this track...'}">
+          <div class="chip-row">
+            <a href="#/disability-support" class="chip">♿ ${ar ? 'كل المسارات (80)' : 'All Tracks (80)'}</a>
+            ${pills}
           </div>
         </div>
-
-        <div class="fs-ds-cat-nav" aria-label="${ar?'التنقل بين الأقسام':'Switch category'}">${pills}</div>
-
-        <div class="fs-ds-search-bar">
-          <input type="search" id="fsDsSearchInput" class="fs-ds-search-inp" placeholder="${ar ? 'ابحث داخل موضوعات هذا القسم...' : 'Search topics in this category...'}" aria-label="${ar ? 'ابحث في الموضوعات' : 'Search topics'}">
-          <span class="fs-ds-search-count" id="fsDsSearchCount">${ar ? `${p.topics.length} موضوعات` : `${p.topics.length} topics`}</span>
-        </div>
-
-        <div class="fs-ds-topics-list" id="fsDsTopicsList">${topicsHtml}</div>
-      </div>
-    </section>`;
+        <div class="grid g3" id="dsHubGrid">${cardsHtml}</div>
+      </div></section>
+    </main>`;
   }
+
+  /* Dedicated Full Topic Detail Page: #/disability-support/<key>/<idx> — EXACT SAME RICH DEPTH AS KNOWLEDGE HUB */
+  function renderDisabilityTopicPage(key, rawIdx){
+    const ar = lang === 'ar';
+    const validKey = FS_A11Y_PILLARS[key] ? key : 'mobility';
+    const p = FS_A11Y_PILLARS[validKey];
+    let idx = parseInt(rawIdx, 10);
+    if (isNaN(idx) || idx < 0 || idx >= p.topics.length) idx = 0;
+    const tp = p.topics[idx];
+    const title = ar ? tp.t_ar : tp.t_en;
+    const desc = ar ? tp.p_ar : tp.p_en;
+    const steps = ar ? (tp.steps_ar || []) : (tp.steps_en || []);
+    const tip = ar ? (tp.tip_ar || '') : (tp.tip_en || '');
+    const catLabel = ar ? p.title_ar : p.title_en;
+    document.title = t('titlePrefix') + title;
+
+    const topicScale = window.ssGetTopicFontScale ? window.ssGetTopicFontScale() : 1;
+    const deep = (typeof getAgeItemDeepContent === 'function')
+      ? getAgeItemDeepContent('adult', 'challenges', { t_ar: tp.t_ar, t_en: tp.t_en, d_ar: tp.p_ar, d_en: tp.p_en }, ar)
+      : '';
+    const extraToc = ar
+      ? [['sec-ds-def','نظرة شاملة ومفهوم الموضوع'],['sec-ds-steps','الخطوات العملية الفورية'],['sec-ds-tip','رسالة طمأنة ومبدأ أساسي'],['sec-deep-bio','الشرح العلمي والنفسي الموسّع'],['sec-scenario','السيناريو الواقعي اليومي'],['sec-real-steps','10 خطوات مواجهة في الواقع'],['sec-scripts','جمل ونصوص جاهزة'],['sec-week-plan','خطة الـ 7 أيام العملية'],['sec-contrast','أخطاء شائعة × التصرف الصح'],['sec-self-check','اختبر وضعك (8 مؤشرات)'],['sec-day-sched','جدول اليوم بالساعة'],['sec-cases','قصص ونماذج واقعية'],['sec-labs','التحاليل الطبية والعوامل الجسدية'],['sec-family','دليل التعامل للمحيطين بك']]
+      : [['sec-ds-def','Overview & Core Concept'],['sec-ds-steps','Immediate Practical Steps'],['sec-ds-tip','Grounding Reminder'],['sec-deep-bio','Deep Science & Brain Mechanics'],['sec-scenario','Real-Day Scenario'],['sec-real-steps','10 Real-World Action Steps'],['sec-scripts','Word-for-Word Scripts'],['sec-week-plan','7-Day Execution Plan'],['sec-contrast','Common Traps vs. Reality'],['sec-self-check','8-Point Self-Check'],['sec-day-sched','Hour-by-Hour Day Schedule'],['sec-cases','Real-Life Case Studies'],['sec-labs','Medical Labs & Body Factors'],['sec-family','Guide for Family & Partners']];
+
+    const related = p.topics
+      .map((it, i) => ({ it, i }))
+      .filter(x => x.i !== idx)
+      .slice(idx % 3, (idx % 3) + 3);
+    const prevIdx = idx > 0 ? idx - 1 : null;
+    const nextIdx = idx < p.topics.length - 1 ? idx + 1 : null;
+
+    return `<main class="page-in">
+      <section class="phead"><div class="wrap">
+        <div class="crumb">
+          <a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> /
+          <a href="#/disability-support">${ar ? 'دعم ذوي الإعاقة' : 'Disability Support'}</a> /
+          <a href="#/disability-support/${validKey}">${escapeHtml(catLabel)}</a> /
+          <span>${escapeHtml(title)}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <span class="k-cat" style="margin-bottom:10px">${p.ico} ${escapeHtml(catLabel)} • #${String(idx + 1).padStart(2, '0')}</span>
+            <h1>${escapeHtml(title)}</h1>
+            <p class="lead">${escapeHtml(desc)}</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button type="button" class="ss-tts-btn" data-tts-target=".kb-topic-full .prose">${ar ? '🔊 استماع للمحتوى' : '🔊 Listen'}</button>
+            <a class="btn btn-soft btn-sm" href="#/disability-support/${validKey}">${ar ? '→ كل موضوعات المسار (20)' : '← All 20 Track Topics'}</a>
+          </div>
+        </div>
+      </div></section>
+      <section class="section" style="padding-top:34px"><div class="wrap kb-topic-full">
+        <details class="kb-toc-drawer" id="dsTocDrawer">
+          <summary class="kb-toc-summary">
+            <span>📑 ${ar ? `فهرس أقسام الموضوع (${extraToc.length} قسمًا) — اضغط للوصول السريع` : `Topic Sections Index (${extraToc.length} sections) — Quick Jump`}</span>
+            <span class="kb-toc-chev">▾</span>
+          </summary>
+          <div class="kb-toc-pills">
+            ${extraToc.map(et => `<a href="#${et[0]}" data-scroll="${et[0]}" onclick="const d=document.getElementById('dsTocDrawer');if(d)d.open=false;">${et[1]}</a>`).join('')}
+          </div>
+        </details>
+        <div style="display:flex;align-items:center;justify-content:flex-start;margin:0 0 14px">
+          <div class="ss-topic-zoom" role="group" aria-label="${ar ? 'حجم خط الموضوع' : 'Topic text size'}">
+            <button type="button" class="ss-zoom-btn ss-zoom-out" id="ssTopicZoomOut" onclick="window.ssAdjustTopicFont(-0.1)" title="${ar ? 'تصغير الخط' : 'Decrease text size'}" aria-label="${ar ? 'تصغير الخط' : 'Decrease text size'}" ${topicScale <= 0.8 ? 'disabled' : ''}>A-</button>
+            <span class="ss-zoom-pct" id="ssTopicZoomPct">${Math.round(topicScale * 100)}%</span>
+            <button type="button" class="ss-zoom-btn ss-zoom-in" id="ssTopicZoomIn" onclick="window.ssAdjustTopicFont(0.1)" title="${ar ? 'تكبير الخط' : 'Increase text size'}" aria-label="${ar ? 'تكبير الخط' : 'Increase text size'}" ${topicScale >= 1.6 ? 'disabled' : ''}>A+</button>
+          </div>
+        </div>
+        <div class="prose" style="font-size:${(topicScale * 100).toFixed(0)}%">
+          <section class="tsec" id="sec-ds-def">
+            <h2>${ar ? 'نظرة شاملة ومفهوم الموضوع' : 'Overview & Core Concept'}</h2>
+            <p>${escapeHtml(desc)}</p>
+            <p>${escapeHtml(ar ? p.intro_ar : p.intro_en)}</p>
+          </section>
+          <section class="tsec" id="sec-ds-steps">
+            <h2>${ar ? 'الخطوات العملية الفورية' : 'Immediate Practical Steps'}</h2>
+            <ul class="fs-ds-steps">${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+          </section>
+          ${tip ? `<section class="tsec" id="sec-ds-tip">
+            <div class="callout">
+              <h3>💡 ${ar ? 'رسالة طمأنة ومبدأ أساسي' : 'Key Grounding Reminder'}</h3>
+              <p>${escapeHtml(tip)}</p>
+            </div>
+          </section>` : ''}
+          ${deep}
+        </div>
+        <div class="ds-topic-nav-row">
+          ${prevIdx !== null ? `<a class="btn btn-soft btn-sm" href="#/disability-support/${validKey}/${prevIdx}">${ar ? '→ الموضوع السابق' : '← Previous Topic'}</a>` : '<span></span>'}
+          ${nextIdx !== null ? `<a class="btn btn-primary btn-sm" href="#/disability-support/${validKey}/${nextIdx}">${ar ? 'الموضوع التالي ←' : 'Next Topic →'}</a>` : ''}
+        </div>
+        <div class="ds-related-wrap">
+          <h3>${ar ? 'موضوعات مرتبطة في نفس المسار' : 'Related Topics in This Track'}</h3>
+          <div class="grid g3">
+            ${related.map(r => `<article class="card ds-kb-card">
+              <div class="k-meta"><span class="k-cat">${p.ico} ${escapeHtml(catLabel)}</span><span class="ds-kb-num">#${String(r.i+1).padStart(2,'0')}</span></div>
+              <h3>${escapeHtml(ar ? r.it.t_ar : r.it.t_en)}</h3>
+              <p>${escapeHtml(ar ? r.it.p_ar : r.it.p_en)}</p>
+              <a class="more" href="#/disability-support/${validKey}/${r.i}">${ar ? 'اقرأ الموضوع ←' : 'Read topic →'}</a>
+            </article>`).join('')}
+          </div>
+        </div>
+      </div></section>
+    </main>`;
+  }
+
+
 
   if (!window.__fsA11yBound){
     window.__fsA11yBound = true;
@@ -15758,8 +16347,13 @@ function kbStartBreathing() {
       html = headerHtml('/disability-support') + renderDisabilitySupportHubPage() + footerHtml();
     }
     else if (route.startsWith('/disability-support/')) {
-      const dsKey = route.replace('/disability-support/', '').split('?')[0].split('/')[0] || 'mobility';
-      html = headerHtml('/disability-support/' + dsKey) + renderDisabilityCategoryPage(dsKey) + footerHtml();
+      const dsParts = route.replace('/disability-support/', '').split('?')[0].split('/').filter(Boolean);
+      const dsKey = dsParts[0] || 'mobility';
+      if (dsParts.length >= 2) {
+        html = headerHtml('/disability-support/' + dsKey) + renderDisabilityTopicPage(dsKey, dsParts[1]) + footerHtml();
+      } else {
+        html = headerHtml('/disability-support/' + dsKey) + renderDisabilityCategoryPage(dsKey) + footerHtml();
+      }
     }
     else if (route.startsWith('/age-guide/')) {
       const parts = route.replace('/age-guide/', '').split('?')[0].split('/').filter(Boolean);
@@ -17571,13 +18165,13 @@ if (!silent) initNeural(); else initHomeNeuralBg();
   var busy=false;
   function progress(){busy=false;var max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';}
   addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(progress);}},{passive:true});
-  var seen=window.IntersectionObserver?new IntersectionObserver(function(list){list.forEach(function(e){e.target.classList.toggle('fsfx-off',!e.isIntersecting);});}):null;
+  var seen=window.IntersectionObserver?new IntersectionObserver(function(list){list.forEach(function(e){e.target.classList.remove('fsfx-off');});}):null;
   var wave='<svg viewBox="0 0 2400 60" preserveAspectRatio="none"><path fill="rgba(56,189,248,.16)" d="M0 30Q300 0 600 30T1200 30T1800 30T2400 30V60H0Z"/><path fill="rgba(129,140,248,.14)" d="M0 40Q300 65 600 40T1200 40T1800 40T2400 40V60H0Z"/></svg>';
   function decorate(){
     document.querySelectorAll('.hero,.phead,.page-hero').forEach(function(h){
       if(h.querySelector(':scope > .fsfx-wave'))return;
       var w=document.createElement('div');w.className='fsfx-wave';w.setAttribute('aria-hidden','true');w.innerHTML=wave;h.appendChild(w);
-      var g=document.createElement('div');g.className='fsfx-glow';g.setAttribute('aria-hidden','true');h.appendChild(g);
+      var fl=document.createElement('div');fl.className='fsfx-autolines';fl.setAttribute('aria-hidden','true');fl.innerHTML='<i></i><i></i><i></i><i></i>';h.appendChild(fl);var g=document.createElement('div');g.className='fsfx-glow';g.setAttribute('aria-hidden','true');h.appendChild(g);
       var x=0,y=0,q=false;
       h.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=h.getBoundingClientRect();x=e.clientX-r.left;y=e.clientY-r.top;if(!q){q=true;requestAnimationFrame(function(){q=false;g.style.opacity=1;g.style.transform='translate3d('+x+'px,'+y+'px,0)';});}},{passive:true});
       h.addEventListener('pointerleave',function(){g.style.opacity=0;});
@@ -17591,4 +18185,35 @@ if (!silent) initNeural(); else initHomeNeuralBg();
   var pending=false;
   new MutationObserver(function(){if(!pending){pending=true;requestAnimationFrame(function(){pending=false;decorate();});}}).observe(document.body,{childList:true,subtree:true});
   decorate();progress();
+})();
+
+
+/* === Disability Hub Knowledge-Style Filter & Search === */
+(function(){
+  function applyDsFilter(){
+    const grid = document.getElementById('dsHubGrid');
+    if (!grid) return;
+    const inp = document.getElementById('dsHubSearch');
+    const q = (inp ? inp.value : '').trim().toLowerCase();
+    const activeChip = document.querySelector('#dsHubChips .chip.on');
+    const cat = activeChip ? activeChip.getAttribute('data-ds-filter') : 'all';
+    grid.querySelectorAll('.ds-kb-card').forEach(card => {
+      const cCat = card.getAttribute('data-ds-cat') || '';
+      const txt = card.getAttribute('data-ds-text') || '';
+      const okCat = (!cat || cat === 'all' || cCat === cat);
+      const okQ = (!q || txt.includes(q));
+      card.style.display = (okCat && okQ) ? '' : 'none';
+    });
+  }
+  document.addEventListener('click', function(e){
+    const chip = e.target.closest('[data-ds-filter]');
+    if (!chip) return;
+    const wrap = document.getElementById('dsHubChips');
+    if (wrap) wrap.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+    chip.classList.add('on');
+    applyDsFilter();
+  });
+  document.addEventListener('input', function(e){
+    if (e.target && e.target.id === 'dsHubSearch') applyDsFilter();
+  });
 })();

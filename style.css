@@ -3510,3 +3510,83 @@ html.dark .fs-ds-myth {
     padding: 0.95rem 0.9rem 1.1rem !important;
   }
 }
+
+
+/* === Disability Support Knowledge-Hub Cards & Auto Animated Lines === */
+.ds-kb-card{display:flex;flex-direction:column;gap:8px}
+.ds-kb-card .k-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ds-kb-num{font-size:.78rem;font-weight:800;opacity:.68;font-variant-numeric:tabular-nums}
+.ds-topic-nav-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 20px;flex-wrap:wrap}
+.ds-related-wrap{margin-top:34px;padding-top:24px;border-top:1px solid rgba(148,163,184,.28)}
+.ds-related-wrap h3{margin:0 0 16px;font-size:1.2rem}
+.fs-ds-steps{margin:0;padding-inline-start:20px;display:grid;gap:10px}
+.fs-ds-steps li{line-height:1.8}
+
+/* Force animated lines, waves, orbs, and ambient glow to RUN AUTOMATICALLY on open */
+html:not(.fs-a11y-motion) .fsfx-breath i,
+html:not(.fs-a11y-motion) .fsfx-wave svg,
+html:not(.fs-a11y-motion) .fs-a11y-orb,
+html:not(.fs-a11y-motion) .fsfx-autolines i,
+html:not(.fs-a11y-motion) .fsfx-glow{
+  animation-play-state:running!important;
+}
+html:not(.fs-a11y-motion) .fsfx-off *{
+  animation-play-state:running!important;
+}
+@media (prefers-reduced-motion:reduce){
+  html:not(.fs-a11y-motion) .fsfx-breath i{
+    animation:fsfx-breathe 10s ease-in-out infinite!important;
+    animation-duration:10s!important;
+    animation-iteration-count:infinite!important;
+  }
+  html:not(.fs-a11y-motion) .fsfx-wave svg{
+    animation:fsfx-drift 18s linear infinite!important;
+    animation-duration:18s!important;
+    animation-iteration-count:infinite!important;
+  }
+  html:not(.fs-a11y-motion) .fsfx-autolines i{
+    animation:fsfx-beam 7s linear infinite!important;
+    animation-duration:7s!important;
+    animation-iteration-count:infinite!important;
+  }
+  html:not(.fs-a11y-motion) .fs-a11y-orb{
+    animation-duration:9s!important;
+    animation-iteration-count:infinite!important;
+  }
+  html:not(.fs-a11y-motion) .fsfx-glow{
+    display:block!important;
+    animation:fsfx-auto-glow 9s ease-in-out infinite!important;
+    animation-duration:9s!important;
+    animation-iteration-count:infinite!important;
+  }
+}
+
+.fsfx-autolines{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fsfx-autolines i{
+  position:absolute;left:-40%;width:65%;height:2px;border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(56,189,248,.65),rgba(167,139,250,.55),transparent);
+  opacity:.72;animation:fsfx-beam 7s linear infinite;will-change:transform,opacity;
+}
+.fsfx-autolines i:nth-child(1){top:18%;animation-duration:6.5s;animation-delay:0s}
+.fsfx-autolines i:nth-child(2){top:42%;animation-duration:8.5s;animation-delay:-2.5s;opacity:.55}
+.fsfx-autolines i:nth-child(3){top:68%;animation-duration:7.2s;animation-delay:-4.2s;opacity:.6}
+.fsfx-autolines i:nth-child(4){top:84%;animation-duration:9.5s;animation-delay:-1.2s;opacity:.48}
+@keyframes fsfx-beam{
+  0%{transform:translateX(0);opacity:0}
+  15%{opacity:.78}
+  85%{opacity:.78}
+  100%{transform:translateX(260%);opacity:0}
+}
+@keyframes fsfx-auto-glow{
+  0%,100%{opacity:.45;transform:translate3d(20%,25%,0) scale(1)}
+  50%{opacity:.85;transform:translate3d(70%,55%,0) scale(1.18)}
+}
+html:not(.fs-a11y-motion) .fsfx-glow{
+  opacity:.55;animation:fsfx-auto-glow 11s ease-in-out infinite;
+}
+html.fs-a11y-motion .fsfx-autolines,
+html.fs-a11y-motion .fsfx-breath i,
+html.fs-a11y-motion .fsfx-wave svg,
+html.fs-a11y-motion .fsfx-glow{
+  animation:none!important;
+}
