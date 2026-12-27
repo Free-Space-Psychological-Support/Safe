@@ -1844,17 +1844,50 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
   }
 
   /* Home Page: INTRO / OVERVIEW ONLY (تعريف فقط) + direct links into the full section */
+  function fsRenderA11yTopicsPanel(key){
+    const ar = lang === 'ar';
+    const p = FS_A11Y_PILLARS[key];
+    if(!p) return '';
+    const items = p.topics.map((tp, idx) => {
+      const title = ar ? tp.t_ar : tp.t_en;
+      const desc = ar ? tp.p_ar : tp.p_en;
+      return `<a href="#/disability-support/${key}/${idx}" class="fs-a11y-topic-card">
+        <div class="fs-a11y-topic-top">
+          <span class="fs-a11y-topic-num">#${String(idx + 1).padStart(2, '0')}</span>
+          <span class="fs-a11y-topic-arr" aria-hidden="true">${ar ? '←' : '→'}</span>
+        </div>
+        <h4>${escapeHtml(title)}</h4>
+        <p>${escapeHtml(desc)}</p>
+      </a>`;
+    }).join('');
+    return `
+      <div class="fs-a11y-topics-head">
+        <div>
+          <span class="fs-a11y-topics-eyebrow">${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)} • ${escapeHtml(ar ? p.tag_ar : p.tag_en)}</span>
+          <h3 class="fs-a11y-topics-title">${escapeHtml(ar ? `مواضيع ${p.title_ar}` : `${p.title_en} Topics`)}</h3>
+          <p class="fs-a11y-topics-intro">${escapeHtml(ar ? p.intro_ar : p.intro_en)}</p>
+        </div>
+        <div class="fs-a11y-topics-actions">
+          <button type="button" class="btn btn-soft btn-sm" data-tts-btn="fsA11yTopicsPanel">🔊 ${ar ? 'استماع' : 'Listen'}</button>
+          <a href="#/disability-support/${key}" class="btn btn-primary btn-sm">${ar ? 'فتح الصفحة الكاملة' : 'Open Full Track'} ${ar ? '←' : '→'}</a>
+          <button type="button" class="fs-a11y-topics-close" id="fsA11yTopicsClose" aria-label="${ar ? 'إغلاق المواضيع' : 'Close topics'}">✕</button>
+        </div>
+      </div>
+      <div class="fs-a11y-topics-grid">${items}</div>
+    `;
+  }
+
   function renderHomeDisabilitySection(){
     const ar = lang === 'ar';
     const totalTopics = Object.values(FS_A11Y_PILLARS).reduce((acc, p) => acc + p.topics.length, 0);
     const cards = Object.keys(FS_A11Y_PILLARS).map(key => {
       const p = FS_A11Y_PILLARS[key];
-      return `<a href="#/disability-support/${key}" class="fs-a11y-card fs-a11y-card-link">
+      return `<button type="button" class="fs-a11y-card fs-a11y-box-btn" data-a11y-cat="${key}" aria-expanded="false" aria-controls="fsA11yTopicsPanel">
         <span class="fs-a11y-ico" aria-hidden="true">${p.ico}</span>
         <h3>${escapeHtml(ar ? p.title_ar : p.title_en)}</h3>
         <p>${escapeHtml(ar ? p.short_ar : p.short_en)}</p>
-        <span class="fs-a11y-card-tag">${escapeHtml(ar ? p.tag_ar : p.tag_en)} ${ar ? '←' : '→'}</span>
-      </a>`;
+        <span class="fs-a11y-card-tag">${escapeHtml(ar ? p.tag_ar : p.tag_en)} <span class="fs-a11y-box-caret" aria-hidden="true">⌄</span></span>
+      </button>`;
     }).join('');
     return `
     <section class="sec fs-a11y-sec" id="accessibility-hub" aria-label="${ar?'دعم ذوي الإعاقة وإتاحة الوصول':'Disability Support & Accessibility'}">
@@ -1867,19 +1900,60 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
               <div>
                 <span class="fs-a11y-eyebrow">♿ ${ar ? 'شمولية وإتاحة وصول • دعم نفسي للجميع' : 'Inclusion & Accessibility • Support for Everyone'}</span>
                 <h2 class="fs-a11y-title">${ar ? 'قسم دعم ذوي الإعاقة وإتاحة الوصول' : 'Disability Support & Accessibility Hub'}</h2>
-                <p class="fs-a11y-lead">${ar ? `لأن الصحة النفسية حق كامل لكل إنسان، خصّصنا قسمًا متكاملًا يضم ${totalTopics} موضوعًا عمليًا موزّعة على 4 محاور أساسية — مع أدوات إتاحة وصول فورية وقراءة صوتية ودليل داعم للأهل.` : `Because mental well-being belongs to everyone, we built a dedicated hub featuring ${totalTopics} practical topics across 4 core pillars — with live accessibility tools, audio playback, and a caregiver guide.`}</p>
+                <p class="fs-a11y-lead">${ar ? `اضغط على أي تصنيف من المربعات الأربعة بالأسفل لعرض المواضيع العملية المتعلقة به مباشرة (${totalTopics} موضوعًا إجمالًا).` : `Click any of the four category boxes below to view its related practical topics instantly (${totalTopics} topics in total).`}</p>
               </div>
               <div class="fs-a11y-head-actions">
-                <a class="btn btn-primary fs-a11y-cta-btn" href="#/disability-support">${ar ? `استكشف القسم (${totalTopics} موضوعًا)` : `Explore All ${totalTopics} Topics`} ${ar ? '←' : '→'}</a>
+                <a class="btn btn-primary fs-a11y-cta-btn" href="#/disability-support">${ar ? `كل المواضيع (${totalTopics})` : `All ${totalTopics} Topics`} ${ar ? '←' : '→'}</a>
                 <button type="button" class="btn btn-soft btn-sm fs-a11y-listen-btn" data-tts-btn="fsA11ySection">🔊 ${ar ? 'استماع للتعريف' : 'Listen to Intro'}</button>
               </div>
             </div>
 
-            <div class="fs-a11y-grid">${cards}</div>
+            <div class="fs-a11y-grid" role="tablist" aria-label="${ar ? 'تصنيفات دعم ذوي الإعاقة' : 'Disability Support Categories'}">${cards}</div>
+
+            <div class="fs-a11y-topics-panel" id="fsA11yTopicsPanel" hidden aria-live="polite"></div>
           </div>
         </div>
       </div>
     </section>`;
+  }
+
+  if(!window.__fsA11yCatBound){
+    window.__fsA11yCatBound = true;
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-a11y-cat]');
+      const closeBtn = e.target.closest('#fsA11yTopicsClose');
+      if(closeBtn){
+        const panel = document.getElementById('fsA11yTopicsPanel');
+        if(panel){ panel.hidden = true; panel.innerHTML = ''; }
+        document.querySelectorAll('[data-a11y-cat]').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-expanded', 'false');
+        });
+        return;
+      }
+      if(!btn) return;
+      const key = btn.getAttribute('data-a11y-cat');
+      const panel = document.getElementById('fsA11yTopicsPanel');
+      if(!panel || !FS_A11Y_PILLARS[key]) return;
+      const wasActive = btn.classList.contains('active') && !panel.hidden;
+      document.querySelectorAll('[data-a11y-cat]').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-expanded', 'false');
+      });
+      if(wasActive){
+        panel.hidden = true;
+        panel.innerHTML = '';
+        return;
+      }
+      btn.classList.add('active');
+      btn.setAttribute('aria-expanded', 'true');
+      panel.innerHTML = fsRenderA11yTopicsPanel(key);
+      panel.hidden = false;
+      if(typeof window.ssBindReadAloud === 'function'){
+        try{ window.ssBindReadAloud('/'); }catch(_){}
+      }
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
   }
 
   const FS_DS_ENRICH = {
