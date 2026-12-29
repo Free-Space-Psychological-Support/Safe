@@ -345,8 +345,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           s:{t:'قصص ملهمة',p:'أشخاص وجدوا طريقهم نحو التعافي'}
         },
         title:'الرئيسية', eyebrow:'منصتك الشاملة للصحة النفسية والخصوصية',
-        h1:'لست وحدك. هنا مساحتك لتتنفّس وتفهم نفسك.',
-        lead:'شارك في جلسات صوتية بهوية مجهولة، واكتب يومياتك الخاصة، واستكشف 100 موضوع نفسي و100 قصة ملهمة، مع دليل لكل مرحلة عمرية ومساعد ذكي متاح في أي ساعة. وإن اشتدّ عليك الأمر، فخطة الأمان SOS على بُعد ضغطة.',
+        h1:'مساحة حرة تجمع المعرفة والدعم النفسي، وتهتم بخصوصيتك.',
+        lead:'اكتشف 100 موضوع في مركز المعرفة، 100 قصة ملهمة، دليل الأعمار، ركن الوالدين، مكتبة الكتب، وجلسات صوتية مباشرة بتغيير نبرة الصوت وهوية مجهولة، مع يوميات خاصة، خطة أمان SOS، مجتمع متزامن، وبحث ذكي AI.',
         cta1:'ابدأ مساحتك الحرة', cta2:'كيف تعمل',
         brainAlt:'دماغ مضيء شفاف تتخلله وصلات عصبية',
         chip1:'تغيير الصوت والهوية المجهولة', chip2:'100 قصة · 100 موضوع · بحث AI',
@@ -537,8 +537,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           s:{t:'Stories',p:'People who found their way through'}
         },
         title:'Home', eyebrow:'Your All-in-One Mental Wellness & Privacy Platform',
-        h1:'You are not alone. This is your space to breathe.',
-        lead:'Join anonymous voice sessions, keep a private journal, and explore 100 topics and 100 inspiring stories, with a guide for every age and a smart assistant at any hour. When things get heavy, your SOS safety plan is one tap away.',
+        h1:'A free, privacy-focused space uniting knowledge and live support.',
+        lead:'Explore 100 Knowledge topics, 100 inspiring stories, Age Guide, Parents Corner, Books library, and live audio sessions with voice pitch shifting & anonymity — plus Private Journal, SOS Safety Plan, Live Community, and AI Smart Search.',
         cta1:'Start your free space', cta2:'How it works',
         brainAlt:'Glowing transparent brain with neural connections',
         chip1:'Voice Changer & Anonymity', chip2:'100 Stories · 100 Topics · AI Search',
