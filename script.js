@@ -1,3 +1,4 @@
+
 /* === fsMySpaceV4Js === */
 (function(){var k='fs_nav_mini',r=document.documentElement;
 try{r.classList.toggle('fs-nav-mini',localStorage.getItem(k)==='1')}catch(e){}
@@ -344,13 +345,13 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           s:{t:'قصص ملهمة',p:'أشخاص وجدوا طريقهم نحو التعافي'}
         },
         title:'الرئيسية', eyebrow:'منصتك الشاملة للصحة النفسية والخصوصية',
-        h1:'مساحة حرة تجمع المعرفة والدعم النفسي، وتهتم بخصوصيتك.',
-        lead:'اكتشف 100 موضوع في مركز المعرفة، 100 قصة ملهمة، دليل الأعمار، ركن الوالدين، مكتبة الكتب، وجلسات صوتية مباشرة بتغيير نبرة الصوت وهوية مجهولة، مع يوميات خاصة، خطة أمان SOS، مجتمع متزامن، وبحث ذكي AI.',
+        h1:'لست وحدك. هنا مساحتك لتتنفّس وتفهم نفسك.',
+        lead:'شارك في جلسات صوتية بهوية مجهولة، واكتب يومياتك الخاصة، واستكشف 100 موضوع نفسي و100 قصة ملهمة، مع دليل لكل مرحلة عمرية ومساعد ذكي متاح في أي ساعة. وإن اشتدّ عليك الأمر، فخطة الأمان SOS على بُعد ضغطة.',
         cta1:'ابدأ مساحتك الحرة', cta2:'كيف تعمل',
         brainAlt:'دماغ مضيء شفاف تتخلله وصلات عصبية',
         chip1:'تغيير الصوت والهوية المجهولة', chip2:'100 قصة · 100 موضوع · بحث AI',
         whyEyebrow:'لماذا هذا مهم', whyH2:'الصحة النفسية حاجة إنسانية مشتركة.',
-        stat1Num:'1 in 8', stat1Text:'أشخاص حول العالم كانوا يعيشون مع اضطراب نفسي في 2019.',
+        stat1Num:'1 من كل 8', stat1Text:'أشخاص حول العالم كانوا يعيشون مع اضطراب نفسي في 2019.',
         stat2Word:'مليون', stat2Text:'شخص — حجم الحاجة إلى رعاية يسهل الوصول إليها.',
         cite:'المصدر: منظمة الصحة العالمية، صحيفة وقائع الاضطرابات النفسية (بيانات 2019، نُشرت 2022).',
         featH2:'كل ما يحتاجه عقلك في مكان هادئ واحد',
@@ -536,8 +537,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           s:{t:'Stories',p:'People who found their way through'}
         },
         title:'Home', eyebrow:'Your All-in-One Mental Wellness & Privacy Platform',
-        h1:'A free, privacy-focused space uniting knowledge and live support.',
-        lead:'Explore 100 Knowledge topics, 100 inspiring stories, Age Guide, Parents Corner, Books library, and live audio sessions with voice pitch shifting & anonymity — plus Private Journal, SOS Safety Plan, Live Community, and AI Smart Search.',
+        h1:'You are not alone. This is your space to breathe.',
+        lead:'Join anonymous voice sessions, keep a private journal, and explore 100 topics and 100 inspiring stories, with a guide for every age and a smart assistant at any hour. When things get heavy, your SOS safety plan is one tap away.',
         cta1:'Start your free space', cta2:'How it works',
         brainAlt:'Glowing transparent brain with neural connections',
         chip1:'Voice Changer & Anonymity', chip2:'100 Stories · 100 Topics · AI Search',
@@ -740,9 +741,10 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
     const cta = session
       ? `<a class="btn btn-primary btn-sm" href="#/dashboard">${isAdminUser(session) ? (lang==='ar'?'لوحة الإدارة':'Admin Console') : t('nav.myspace')}</a>`
       : `<a class="btn btn-ghost btn-sm" href="#/login">${t('nav.login')}</a><a class="btn btn-primary btn-sm" href="#/register">${t('nav.join')}</a>`;
-    const isSolid = ['/knowledge','/books','/relax','/stories','/foundations','/professional','/resources'].includes(activeRoute) || activeRoute.startsWith('/parents') || activeRoute.startsWith('/age-guide') || activeRoute.startsWith('/disability-support');
+    const isSolid = ['/knowledge','/books','/relax','/stories','/foundations','/professional','/resources'].includes(activeRoute) || activeRoute.startsWith('/parents') || activeRoute.startsWith('/age-guide') || activeRoute.startsWith('/disability-support') || activeRoute === '/ancient-egypt';
     return `<header class="nav${isSolid?' solid':''}" id="mainNav"><div class="wrap">
       <a class="logo" href="#/">${LOGO_SVG}Free Space</a>
+      <p class="nav-tagline" lang="${lang}" dir="${lang==='ar'?'rtl':'ltr'}"><span>${lang==='ar'?'مساحتك الحرة للدعم النفسي':'Your Free space for psychological support'}</span></p>
       <nav aria-label="Main" class="nav-links" id="navlinks">
         <a class="${activeRoute==='/'?'on':''}" href="#/">${t('nav.home')}</a>
         <a class="${activeRoute==='/knowledge'?'on':''}" href="#/knowledge">${t('nav.knowledge')}</a>
@@ -750,7 +752,9 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
         <a class="${activeRoute==='/stories'?'on':''}" href="#/stories">${t('nav.stories')}</a>
         <a class="${activeRoute.startsWith('/parents')?'on':''}" href="#/parents">${t('nav.parents')}</a>
         <a class="${activeRoute.startsWith('/islamic-support')?'on':''}" href="#/islamic-support">${lang==='ar'?'الدين والدعم النفسي':'Faith & Support'}</a>
-        <a class="${activeRoute.startsWith('/disability-support')?'on':''}" href="#/disability-support">${lang==='ar'?'دعم ذوي الإعاقة':'Disability Support'}</a>
+        <span class="nav-br" aria-hidden="true"></span>
+        <a class="${activeRoute==='/ancient-egypt'?'on':''}" href="#/ancient-egypt">${lang==='ar'?'مصر القديمة':'Ancient Egypt'}</a>
+        <a class="${activeRoute.startsWith('/disability-support')?'on':''}" href="#/disability-support">${lang==='ar'?'دعم ذوي الهمم':'Disability Support'}</a>
         <a class="${activeRoute.startsWith('/age-guide')?'on':''}" href="#/age-guide">${lang==='ar'?'دليل الأعمار':'Age Guide'}</a>
         <a class="${activeRoute==='/sessions-info'?'on':''}" href="#/sessions-info">${t('nav.sessions')}</a>
         <a class="${activeRoute==='/assistant'?'on':''}" href="#/assistant">${lang==='ar'?'المساعد الذكي':'Smart Assistant'}</a>
@@ -1479,7 +1483,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           tip_en: 'Seeking early medical and emotional support is wise and courageous.'
         },
         {
-          t_ar: 'دعم الأطفال واليافعين ذوي الإعاقة السمعية نفسيًا',
+          t_ar: 'دعم الأطفال واليافعين ذوي الهمم السمعية نفسيًا',
           t_en: 'Emotional Confidence for Deaf and HoH Youth',
           p_ar: 'الشعور بالاختلاف في المدرسة قد يسبّب خجلًا أو تجنّبًا. البيئة الداعمة تُنشئ ثقة عالية منذ الصغر.',
           p_en: 'Feeling different at school can spark shyness or avoidance. A supportive atmosphere nurtures strong confidence early.',
@@ -1843,10 +1847,54 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </div>`;
   }
 
-  /* Home Page: INTRO / OVERVIEW ONLY (تعريف فقط) + direct links into the full section */
+  /* Home Page V4: HUGE Auto-Animated Disability Support Hub with Verified Facts & Official Sources */
+  const FS_A11Y_EVIDENCE = {
+    mobility: {
+      stat_ar: 'يواجه الأشخاص ذوو الهمم عوائق في الوصول للمرافق الصحية تصل إلى 6 أضعاف أكثر، وعوائق في المواصلات غير المهيأة تصل إلى 15 ضعفًا أكثر.',
+      stat_en: 'Persons with disabilities find inaccessible health facilities up to 6 times more hindering and inaccessible transport up to 15 times more limiting.',
+      tech_ar: 'الأدوات المساندة: الكراسي الكهربائية، المنحدرات القياسية (التصميم الشامل)، مفاتيح التحكم البديلة، وتجهيزات السيارات المعفاة جمركيًا في مصر.',
+      tech_en: 'Assistive support: powered wheelchairs, universal-design ramps, alternative input switches, and adaptive vehicle controls.',
+      rights_ar: 'قانون 10 لسنة 2018 (مصر): تخفيض 50% على الأقل في جميع وسائل النقل العام للشخص ومرافقه، ونسبة توظيف لا تقل عن 5%.',
+      rights_en: 'UN CRPD Art. 26 & Egypt Law No. 10/2018: habilitation, assistive mobility devices, ≥50% public transit fare discount, and ≥5% employment quota.',
+      src_name: 'WHO Disability & Egypt NCPD',
+      src_url: 'https://www.who.int/health-topics/disability'
+    },
+    visual: {
+      stat_ar: 'يعيش عالميًا ما لا يقل عن 2.2 مليار شخص بضعف بصر للقريب أو البعيد، ويمكن الوقاية من مليار حالة أو علاجها، مع خسارة إنتاجية عالمية سنوية تُقدّر بـ 411 مليار دولار.',
+      stat_en: 'At least 2.2 billion people globally have near or distance vision impairment; 1+ billion cases could be prevented or remain unaddressed, costing ~$411B/year in productivity.',
+      tech_ar: 'التقنيات المساندة: قارئات الشاشة، طريقة برايل، المكبّرات الرقمية، أوضاع التباين العالي، وأدوات تكبير الخط الفورية (A+/A−) المدمجة هنا.',
+      tech_en: 'Assistive tech: screen readers, Braille displays, digital magnifiers, high-contrast UI, and live text scaling (A+/A−) built right here.',
+      rights_ar: 'المادة 24 من اتفاقية CRPD (الأمم المتحدة): حق تعلّم برايل والكتابة البديلة والوصول الرقمي المتكافئ وفق معايير W3C WCAG 2.2.',
+      rights_en: 'UN CRPD Art. 24: right to learn Braille and alternative scripts, plus digital access aligned with W3C WCAG 2.2 (POUR principles).',
+      src_name: 'WHO Blindness & Vision (2026)',
+      src_url: 'https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment'
+    },
+    hearing: {
+      stat_ar: 'أكثر من 1.5 مليار شخص عالميًا (نحو 20% من السكان) يعانون من ضعف سمع، منهم 430 مليون شخص بفقدان سمع مُعيق. ومن المتوقع وصول الرقم إلى 2.5 مليار بحلول 2050.',
+      stat_en: 'Over 1.5 billion people (~20% globally) live with hearing loss, including 430 million with disabling hearing loss — projected to reach 2.5 billion by 2050.',
+      tech_ar: 'التقنيات المساندة: لغة الإشارة، الترجمة النصية الفورية (Captions)، أجهزة التنبيه المرئية والاهتزازية، والسماعات/زراعة القوقعة.',
+      tech_en: 'Assistive tech: sign language, real-time captions, visual/vibrating alert systems, hearing aids, and cochlear implants.',
+      rights_ar: 'المادة 24 من CRPD وCDC: توفير لغة الإشارة في الخدمات التعليمية والصحية، والإنذارات المرئية والمسموعة معًا لضمان السلامة.',
+      rights_en: 'UN CRPD Art. 24 & CDC Inclusion: sign language access in education/health and combined visual + audio emergency alerts.',
+      src_name: 'WHO Hearing Loss (2026)',
+      src_url: 'https://www.who.int/health-topics/hearing-loss'
+    },
+    learning: {
+      stat_ar: 'بحسب بيانات CDC (2024)، نحو 7 ملايين طفل (11.7%) لديهم تشخيص حالي بـ ADHD، ويعاني نحو 78% منهم من حالة مصاحبة أخرى كالقلق (نحو 4 من كل 10) أو صعوبات التعلّم.',
+      stat_en: 'Per CDC (2024), ~7 million U.S. children (11.7%) have a current ADHD diagnosis; nearly 78% have a co-occurring condition such as anxiety (~4 in 10).',
+      tech_ar: 'التقنيات المساندة: تفعيل زر «تباعد القراءة» أعلاه لتسهيل القراءة لذوي عُسر القراءة (Dyslexia)، تقسيم المهام البصرية، والقراءة الصوتية للنص.',
+      tech_en: 'Assistive tech: toggle "Reading Spacing" above for dyslexia-friendly line/letter spacing, visual task chunking, and text-to-speech playback.',
+      rights_ar: 'تنصح CDC بطلب مساعدة مختص نفسي إذا أثّر الضغط على الحياة اليومية 14 يومًا فأكثر شهريًا، كما يضمن قانون 10/2018 الدمج التعليمي بنسبة قبول لا تقل عن 5%.',
+      rights_en: 'CDC advises consulting a clinician if distress disrupts daily life 14+ days/month. Egypt Law 10/2018 guarantees ≥5% inclusive education admission.',
+      src_name: 'CDC ADHD & Mental Health Data',
+      src_url: 'https://www.cdc.gov/adhd/data/index.html'
+    }
+  };
+
   function fsRenderA11yTopicsPanel(key){
     const ar = lang === 'ar';
     const p = FS_A11Y_PILLARS[key];
+    const ev = FS_A11Y_EVIDENCE[key];
     if(!p) return '';
     const items = p.topics.map((tp, idx) => {
       const title = ar ? tp.t_ar : tp.t_en;
@@ -1860,6 +1908,18 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
         <p>${escapeHtml(desc)}</p>
       </a>`;
     }).join('');
+    const evHtml = ev ? `
+      <div class="fs-a11y-evidence-box">
+        <div class="fs-a11y-ev-grid">
+          <div class="fs-a11y-ev-item"><b>${ar ? '📊 حقيقة موثّقة' : '📊 Verified Fact'}</b>${escapeHtml(ar ? ev.stat_ar : ev.stat_en)}</div>
+          <div class="fs-a11y-ev-item"><b>${ar ? '🛠️ تقنيات وأدوات مساندة' : '🛠️ Assistive Tools'}</b>${escapeHtml(ar ? ev.tech_ar : ev.tech_en)}</div>
+          <div class="fs-a11y-ev-item"><b>${ar ? '⚖️ حقوق وضمانات رسمية' : '⚖️ Rights & Standards'}</b>${escapeHtml(ar ? ev.rights_ar : ev.rights_en)}</div>
+        </div>
+        <div class="fs-a11y-ev-cite">
+          <span>${ar ? 'المصدر الرئيسي:' : 'Primary source:'}</span>
+          <a href="${ev.src_url}" target="_blank" rel="noopener noreferrer">${escapeHtml(ev.src_name)} ↗</a>
+        </div>
+      </div>` : '';
     return `
       <div class="fs-a11y-topics-head">
         <div>
@@ -1873,8 +1933,18 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
           <button type="button" class="fs-a11y-topics-close" id="fsA11yTopicsClose" aria-label="${ar ? 'إغلاق المواضيع' : 'Close topics'}">✕</button>
         </div>
       </div>
+      ${evHtml}
       <div class="fs-a11y-topics-grid">${items}</div>
     `;
+  }
+
+  function renderHomePromos(){
+    const ar = lang === 'ar';
+    const ad = (href, icon, title, text, btn, bg) => '<a href="' + href + '" style="position:relative;display:flex;flex-direction:column;gap:.6rem;padding:1.8rem;border-radius:22px;color:#fff;text-decoration:none;background:' + bg + ';box-shadow:0 18px 40px -20px rgba(7,20,51,.6)"><span style="font-size:2.6rem">' + icon + '</span><strong style="font-size:1.45rem">' + title + '</strong><span style="line-height:1.9">' + text + '</span><span style="align-self:flex-start;background:#fff;color:#0b2e59;border-radius:99px;padding:.45rem 1.1rem;font-weight:700">' + btn + '</span></a>';
+    return '<section class="section"><div class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px">'
+      + ad('#/disability-support', '♿', ar ? 'دعم ذوي الهمم' : 'Disability Support', ar ? '80 موضوعًا في 4 أقسام: الحركية والبصرية والسمعية وصعوبات التعلّم.' : '80 topics in 4 tracks.', ar ? 'ادخل القسم ←' : 'Explore →', 'linear-gradient(135deg,#0b2e59,#1d64b8)')
+      + ad('#/ancient-egypt', '🏛️', ar ? 'مصر القديمة' : 'Ancient Egypt', ar ? 'كيف فهم أجدادنا النفس؟ رحلة بين البرديات والتراث.' : 'How ancient Egyptians understood the mind (Arabic).', ar ? 'اكتشف الآن ←' : 'Discover →', 'linear-gradient(135deg,#5b3a0a,#b7791f)')
+      + '</div></section>';
   }
 
   function renderHomeDisabilitySection(){
@@ -1890,17 +1960,26 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </button>`;
     }).join('');
     return `
-    <section class="sec fs-a11y-sec" id="accessibility-hub" aria-label="${ar?'دعم ذوي الإعاقة وإتاحة الوصول':'Disability Support & Accessibility'}">
+    <section class="sec fs-a11y-sec" id="accessibility-hub" aria-label="${ar?'دعم ذوي الهمم وإتاحة الوصول':'Disability Support & Accessibility'}">
       <div class="wrap">
         <div class="fs-a11y-hero rv" id="fsA11ySection">
+          <div class="fs-a11y-anim-layer" aria-hidden="true">
+            <div class="fs-a11y-anim-grid"></div>
+            <span class="fs-a11y-line l1"></span>
+            <span class="fs-a11y-line l2"></span>
+            <span class="fs-a11y-line l3"></span>
+            <span class="fs-a11y-line l4"></span>
+            <span class="fs-a11y-vline v1"></span>
+            <span class="fs-a11y-vline v2"></span>
+          </div>
           <span class="fs-a11y-orb fs-a11y-orb-1" aria-hidden="true"></span>
           <span class="fs-a11y-orb fs-a11y-orb-2" aria-hidden="true"></span>
           <div class="fs-a11y-inner">
             <div class="fs-a11y-head">
               <div>
-                <span class="fs-a11y-eyebrow">♿ ${ar ? 'شمولية وإتاحة وصول • دعم نفسي للجميع' : 'Inclusion & Accessibility • Support for Everyone'}</span>
-                <h2 class="fs-a11y-title">${ar ? 'قسم دعم ذوي الإعاقة وإتاحة الوصول' : 'Disability Support & Accessibility Hub'}</h2>
-                <p class="fs-a11y-lead">${ar ? `اضغط على أي تصنيف من المربعات الأربعة بالأسفل لعرض المواضيع العملية المتعلقة به مباشرة (${totalTopics} موضوعًا إجمالًا).` : `Click any of the four category boxes below to view its related practical topics instantly (${totalTopics} topics in total).`}</p>
+                <span class="fs-a11y-eyebrow"><span class="fs-a11y-live-dot" aria-hidden="true"></span>♿ ${ar ? 'مركز الشمولية وإتاحة الوصول • بيانات عالمية ومصرية موثّقة' : 'Inclusion & Accessibility Hub • Verified Global & Egypt Data'}</span>
+                <h2 class="fs-a11y-title">${ar ? 'قسم دعم ذوي الهمم وإتاحة الوصول' : 'Disability Support & Accessibility Hub'}</h2>
+                <p class="fs-a11y-lead">${ar ? `مساحة شاملة مبنية على إحصاءات منظمة الصحة العالمية (WHO) ومركز CDC واتفاقية الأمم المتحدة (CRPD) وقانون حقوق الأشخاص ذوي الهمم المصري رقم 10 لسنة 2018. اضغط على أي محور لاستعراض الحقائق الموثّقة والحلول و${totalTopics} موضوعًا عمليًا.` : `Built on verified guidance from WHO, CDC, UN CRPD, W3C WCAG 2.2, and Egypt Law No. 10 of 2018. Click any pillar to explore facts, rights, assistive tools, and ${totalTopics} practical topics.`}</p>
               </div>
               <div class="fs-a11y-head-actions">
                 <a class="btn btn-primary fs-a11y-cta-btn" href="#/disability-support">${ar ? `كل المواضيع (${totalTopics})` : `All ${totalTopics} Topics`} ${ar ? '←' : '→'}</a>
@@ -1908,9 +1987,86 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
               </div>
             </div>
 
-            <div class="fs-a11y-grid" role="tablist" aria-label="${ar ? 'تصنيفات دعم ذوي الإعاقة' : 'Disability Support Categories'}">${cards}</div>
+            <div class="fs-a11y-kpis" role="region" aria-label="${ar ? 'إحصاءات موثّقة عن الإعاقة' : 'Verified Disability Statistics'}">
+              <div class="fs-a11y-kpi">
+                <span class="fs-a11y-kpi-num">${ar ? '1.3 مليار' : '1.3 Billion'}</span>
+                <span class="fs-a11y-kpi-lbl">${ar ? 'يعيشون بإعاقة مؤثّرة عالميًا (16% — شخص من كل 6)' : 'Live with significant disability globally (16% — 1 in 6)'}</span>
+                <a class="fs-a11y-kpi-src" href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" target="_blank" rel="noopener noreferrer">WHO (2026) ↗</a>
+              </div>
+              <div class="fs-a11y-kpi">
+                <span class="fs-a11y-kpi-num">10.64%</span>
+                <span class="fs-a11y-kpi-lbl">${ar ? 'نسبة الأشخاص ذوي الهمم في مصر (تعداد الجهاز المركزي)' : 'Persons with disabilities in Egypt (CAPMAS Census)'}</span>
+                <a class="fs-a11y-kpi-src" href="https://hrightsstudies.sis.gov.eg/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D9%88%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1/%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA/%D8%AD%D9%82%D9%88%D9%82-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D9%80%D9%80%D9%80%D8%A7%D9%82%D8%A9-%D9%81%D9%8A-%D9%85%D8%B5%D8%B1/" target="_blank" rel="noopener noreferrer">${ar ? 'الهيئة العامة للاستعلامات ↗' : 'Egypt SIS ↗'}</a>
+              </div>
+              <div class="fs-a11y-kpi">
+                <span class="fs-a11y-kpi-num">${ar ? '5 أضعاف' : '5×'}</span>
+                <span class="fs-a11y-kpi-lbl">${ar ? 'معدّل الضغوط النفسية المتكررة لدى البالغين ذوي الهمم' : 'More frequent mental distress reported by adults with disabilities'}</span>
+                <a class="fs-a11y-kpi-src" href="https://www.cdc.gov/disability-and-health/articles-documents/mental-health-of-people-with-disabilities.html" target="_blank" rel="noopener noreferrer">CDC ↗</a>
+              </div>
+              <div class="fs-a11y-kpi">
+                <span class="fs-a11y-kpi-num">5% / 50%</span>
+                <span class="fs-a11y-kpi-lbl">${ar ? 'نسبة توظيف وقبول تعليمي 5% • وخصم 50% على المواصلات' : '5% jobs & education quota • ≥50% transit fare discount'}</span>
+                <a class="fs-a11y-kpi-src" href="https://ncpd.gov.eg/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9/" target="_blank" rel="noopener noreferrer">${ar ? 'قانون 10 لسنة 2018 ↗' : 'Egypt Law 10/2018 ↗'}</a>
+              </div>
+            </div>
+
+            ${fsBuildA11yToolbar(ar)}
+
+            <div class="fs-a11y-grid" role="tablist" aria-label="${ar ? 'تصنيفات دعم ذوي الهمم' : 'Disability Support Categories'}">${cards}</div>
 
             <div class="fs-a11y-topics-panel" id="fsA11yTopicsPanel" hidden aria-live="polite"></div>
+
+            <div class="fs-a11y-rights-strip">
+              <h3>${ar ? '⚖️ حقوق عملية يكفلها قانون 10 لسنة 2018 (مصر) واتفاقية الأمم المتحدة (CRPD)' : '⚖️ Practical Rights Under Egypt Law No. 10/2018 & UN CRPD'}</h3>
+              <div class="fs-a11y-rights-list">
+                <div class="fs-a11y-right-pill">
+                  <b>${ar ? 'بطاقة الخدمات المتكاملة' : 'Integrated Services Card'}</b>
+                  ${ar ? 'الوثيقة الرسمية لإثبات الإعاقة ودرجتها بعد الكشف الطبي المميكن، وتُعتمد لدى الجهات الحكومية والقضائية دون إعادة الكشف.' : 'Official card recognizing disability type and degree for public services, health coverage, and legal accommodations.'}
+                </div>
+                <div class="fs-a11y-right-pill">
+                  <b>${ar ? 'التعليم والعمل والتأمين' : 'Education, Work & Care'}</b>
+                  ${ar ? 'قبول لا يقل عن 5% بالمؤسسات التعليمية، وتعيين لا يقل عن 5% مع حافز إعفاء ضريبي إضافي 5% لكل عامل فوق النسبة.' : 'Minimum 5% admission in education and 5% employment quota, with extra 5% personal tax exemption incentive for employers.'}
+                </div>
+                <div class="fs-a11y-right-pill">
+                  <b>${ar ? 'معايير الإتاحة الرقمية (WCAG 2.2)' : 'Digital Access (WCAG 2.2)'}</b>
+                  ${ar ? 'أربعة مبادئ عالمية لضمان سهولة المنصات للجميع: قابلة للإدراك، قابلة للتشغيل، مفهومة، ومتينة مع قارئات الشاشة.' : 'Four global W3C principles for accessible websites: Perceivable, Operable, Understandable, and Robust (POUR).'}
+                </div>
+              </div>
+            </div>
+
+            <div class="fs-a11y-sources">
+              <h3>${ar ? '📚 المصادر الرسمية والمراجع الموثّقة' : '📚 Verified Official Sources & References'}</h3>
+              <div class="fs-a11y-src-grid">
+                <a class="fs-a11y-src-link" href="https://www.who.int/news-room/fact-sheets/detail/disability-and-health" target="_blank" rel="noopener noreferrer">
+                  <b>WHO — Disability Fact Sheet ↗</b>
+                  <span>${ar ? 'منظمة الصحة العالمية (محدّث ديسمبر 2026) — 1.3 مليار شخص والفجوات الصحية.' : 'World Health Organization (Dec 2026) — 1.3B prevalence & health equity.'}</span>
+                </a>
+                <a class="fs-a11y-src-link" href="https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment" target="_blank" rel="noopener noreferrer">
+                  <b>WHO — Blindness &amp; Vision ↗</b>
+                  <span>${ar ? 'حقائق الإعاقة البصرية (فبراير 2026) — 2.2 مليار حالة وخسائر 411 مليار دولار.' : 'Global vision impairment data (Feb 2026) — 2.2B cases & $411B cost.'}</span>
+                </a>
+                <a class="fs-a11y-src-link" href="https://www.who.int/health-topics/hearing-loss" target="_blank" rel="noopener noreferrer">
+                  <b>WHO — Deafness &amp; Hearing Loss ↗</b>
+                  <span>${ar ? 'حقائق فقدان السمع (مارس 2026) — 1.5 مليار شخص و430 مليون حالة مُعيقة.' : 'Hearing loss statistics (Mar 2026) — 1.5B affected & 430M disabling.'}</span>
+                </a>
+                <a class="fs-a11y-src-link" href="https://www.cdc.gov/disability-and-health/articles-documents/mental-health-of-people-with-disabilities.html" target="_blank" rel="noopener noreferrer">
+                  <b>CDC — Mental Health &amp; ADHD ↗</b>
+                  <span>${ar ? 'مراكز السيطرة على الأمراض — الصحة النفسية لذوي الهمم والتوصية بمتابعة المختصين.' : 'Mental distress 5× risk, 14-day care threshold & disability inclusion.'}</span>
+                </a>
+                <a class="fs-a11y-src-link" href="https://www.ohchr.org/en/instruments-mechanisms/instruments/convention-rights-persons-disabilities" target="_blank" rel="noopener noreferrer">
+                  <b>UN OHCHR — CRPD Convention ↗</b>
+                  <span>${ar ? 'اتفاقية الأمم المتحدة لحقوق الأشخاص ذوي الهمم (المواد 3، 24، 25، 26).' : 'United Nations Convention on the Rights of Persons with Disabilities.'}</span>
+                </a>
+                <a class="fs-a11y-src-link" href="https://ncpd.gov.eg/%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D8%B0%D9%88%D9%8A-%D8%A7%D9%84%D8%A5%D8%B9%D8%A7%D9%82%D8%A9/" target="_blank" rel="noopener noreferrer">
+                  <b>${ar ? 'المجلس القومي — قانون 10/2018 ↗' : 'Egypt NCPD — Law 10/2018 ↗'}</b>
+                  <span>${ar ? 'النص الرسمي لقانون حقوق الأشخاص ذوي الهمم في مصر وبطاقة الخدمات المتكاملة.' : 'Official Egyptian Law No. 10 of 2018 text & rights provisions.'}</span>
+                </a>
+                <a class="fs-a11y-src-link" href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">
+                  <b>W3C — WCAG 2.2 Standard ↗</b>
+                  <span>${ar ? 'المعيار العالمي لإتاحة الوصول الرقمي ومبادئ الإدراك والتشغيل والفهم والمتانة.' : 'Global web accessibility guidelines (Perceivable, Operable, Understandable, Robust).'}</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -2123,7 +2279,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
         </summary>
         <div class="fs-ds-topic-body fs-ds-article-body">
           <div class="fs-ds-meta-row">
-            <span class="fs-ds-badge">📚 ${ar ? 'مقال موسوعي — مركز دعم ذوي الإعاقة' : 'Comprehensive Guide — Disability Support Hub'}</span>
+            <span class="fs-ds-badge">📚 ${ar ? 'مقال موسوعي — مركز دعم ذوي الهمم' : 'Comprehensive Guide — Disability Support Hub'}</span>
             <button type="button" class="btn btn-soft btn-sm fs-ds-listen-inline" data-tts-btn="${cardId}">🔊 ${ar ? 'استماع للموضوع بالكامل' : 'Listen to Full Topic'}</button>
           </div>
 
@@ -2190,11 +2346,37 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
   }
 
   /* Dedicated Main Hub Page: #/disability-support — Knowledge-Hub-style Grid (4 tracks × 20 topics = 80 cards) */
+  const FS_EGYPT_DOC = "<p><span dir=\"rtl\">الحضارات المصرية القديمة والتراث المصري في الدعم\nوالصحة النفسية<\/span><\/p>\n<p><span dir=\"rtl\">دراسة مرجعية تاريخية وأكاديمية موسعة تغطي الأصول\nالفرعونية والمصحات النفسية والتطبيقات المعاصرة (15 فصلاً\nكاملاً)<\/span><\/p>\n<table>\n<colgroup>\n<col style=\"width: 100%\" />\n<\/colgroup>\n<thead>\n<tr class=\"header\">\n<th><span dir=\"rtl\">📌 إطار البحث والمنهجية العلمية الشاملة<br />\nتُقدّم هذه الدراسة المرجعية الموسعة استعراضاً تحليلياً وتوثيقياً متعمقاً لدور\nمصر القديمة والتراث المصري في تأسيس مفاهيم الصحة النفسية والرعاية\nالوجدانية. تم كتابة هذا الملف ليغطي 15 فصلاً تفصيلياً تستند كلياً إلى\nالأوراق الأكاديمية والبرديات الطبية المعتمدة، وتقارير منظمة الصحة\nالعالمية، والدراسات النفسية والتراثية المعاصرة المتاحة في دفتر\nالبحث.<\/span><\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<\/tbody>\n<\/table>\n<h1 id=\"الفصل-الأول-الفلسفة-المصرية-القديمة-والنظرة-الشمولية-للنفس-والوجود\"><span dir=\"rtl\">الفصل الأول: الفلسفة المصرية القديمة والنظرة الشمولية للنفس\nوالوجود<\/span><\/h1>\n<p><span dir=\"rtl\">تُعتبر الحضارة المصرية القديمة سبّاقة بآلاف السنين في\nوضع اللبنات الأولى للفهم الشمولي للصحة الإنسانية؛ إذ لم تنظر الفلسفة\nالطبية الفرعونية إلى الإنسان ككيان بيولوجي مادي منفصل عن عواطفه وبصيرته\nوبيئته، بل صاغت منظومة متكاملة تربط بين الجسد المادي، والروح الوجدانية،\nوالعقل، والمجتمع، والنظام الكوني. وكان هذا الربط الشمولي يُشكل الجوهر\nالأساسي للطب المصري القديم الذي سبق النظريات التفاعلية الحديثة\n(Biopsychosocial Model) بقرابة ثلاثة آلاف عام.<\/span><\/p>\n<p><span dir=\"rtl\">إن التجربة المصرية القديمة في التعامل مع النفس البشري\nلم تكن مجرد طقوس بدائية، بل كانت ممارسة طبية وفلسفية رفيعة المستوى تعتمد\nعلى فهم عميق لديناميكيات النفس الباطنة، وتأثير البيئة الكونية والأخلاقية\nعلى الاتزان الوجداني للأفراد والجماعات.<\/span><\/p>\n<h2 id=\"البنية-الوجودية-للإنسان-ومكونات-النفس-الفرعونية\"><span dir=\"rtl\">1.1 البنية الوجودية للإنسان ومكونات النفس\nالفرعونية<\/span><\/h2>\n<p><span dir=\"rtl\">قسم المصريون القدماء الوجود الإنساني المركب إلى عناصر\nمتعددة متناغمة، اعتقدوا أن الاختلال في أي منها يؤدي مباشرة إلى مرض جسدي\nأو اضطراب نفسي ووجداني:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">الجسد المادي (خات - Khat): الغلاف الفيزيائي الذي\nيحتضن القوى الحيوية، وحمايتها بالطب والعناية أمر ضروري لاستمرار بقية\nالمكونات.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الذات الوجدانية أو الروح المتنقلة (با - Ba): تمثل\nالشخصية، النفس، المشاعر العليا، والضمير. وتُجسد على هيئة طائر برأس إنسان\nيحلق بين العوالم، وهي المسؤولة عن اختبار مشاعر الفرح، الاكتئاب، الحزن،\nوالأمل.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">القرين والقوة الحيوية (كا - Ka): الشعلة الحيوية\nالممنوحة من الآلهة للجسد، وتحتاج للتغذية الروحية والنفسية والمادية\nالمستمرة للحفاظ على الحياة.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">القلب والعقل (إب / حاتي - Ib / Haty): اعتبر\nالمصريون القدماء القلب هو المركز الحقيقي للوعي والإدراك والعاطفة\nوالبصيرة؛ فهو الذي يصعد ويهبط بمزاجه، وهو العضو الوحيد الذي يُوزن أمام\nريشة ماعت في محكمة الآخرة.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الظل (شوت - Sheut) والاسم (رين - Ren): المكونات\nالتعبيرية للهوية الإنسانية، وحمايتها من المحو جزء لا يتجزأ من الأمان\nالنفسي للشخص.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الروح النورانية الشافية (أخ - Akh): الكيان\nالمتسامي المكتمل الذي يصل إلى حالة الاتزان المطلق والاندماج مع\nالكون.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"مبدأ-ماعت-maat-كركيزة-للتوازن-النفسي-والوقاية-من-الضغوط\"><span dir=\"rtl\">1.2 مبدأ &#39;ماعت&#39; (Ma&#39;at) كركيزة للتوازن النفسي والوقاية من\nالضغوط<\/span><\/h2>\n<p><span dir=\"rtl\">شكلت عقيدة &#39;ماعت&#39; (Ma&#39;at) — وهي الرمز الكوني للحق،\nوالعدالة، والنظام، والتناغم — الركيزة الأخلاقية والنفسية الكبرى في\nالمجتمع الفرعوني. اعتقد المصري القديم أن السلوك الأخلاقي القائم على\nالعدل والصدق يمنح الإنسان السكينة والسلام الداخلي ويقيه من الاضطرابات\nالنفسية وضغوط الحياة. وفي المقابل، كان السلوك الفاسد أو &#39;إسفت&#39; (Isfet) —\nالذي يمثل الفوضى والظلم — يُعتبر السبب الرئيسي وراء اعتلال المزاج وضياع\nالأمان الداخلي.<\/span><\/p>\n<p><span dir=\"rtl\">إن الاعترافات الإنكارية الـ 42 المشهورة في كتاب\nالموتى لم تكن مجرد نصوص دينية، بل كانت بمثابة آلية للتطهير النفسي\nوالاعتراف بالذات لضمان عدم إلحاق الأذى بالنفس أو بالآخرين، مما يُحافظ على\nالنسيج المجتمعي الداعم للصحة النفسية.<\/span><\/p>\n<h1 id=\"الفصل-الثاني-مناظرة-الإنسان-مع-روحه-بردية-برلين-3024---أقدم-وثيقة-نفسية-وجودية\"><span dir=\"rtl\">الفصل الثاني: مناظرة الإنسان مع روحه (بردية برلين 3024 - أقدم\nوثيقة نفسية وجودية)<\/span><\/h1>\n<p><span dir=\"rtl\">تُعتبر بردية برلين رقم 3024، المعروفة باسم &#39;جدال بين\nإنسان وروحه&#39; (Dispute Between a Man and His Ba)، والتي يعود تاريخها إلى\nالأسرة الثانية عشرة في المملكة الوسطى (حوالي 1900 ق.م)، أقدم نص أدبي\nوفلسفي مكتوب في تاريخ البشرية يحلل الأزمة النفسية الوجودية، ومشاعر\nالاكتئاب الجسيم، والتفكير في الموت.<\/span><\/p>\n<h2 id=\"السياق-التاريخي-والظروف-النفسية-للنص\"><span dir=\"rtl\">2.1 السياق\nالتاريخي والظروف النفسية للنص<\/span><\/h2>\n<p><span dir=\"rtl\">كُتب النص في فترة شهدت فيها مصر اضطرابات اجتماعية\nوسياسية عقب انهيار التوازن في الفترة الانتقالية الأولى. يعكس النص\nالمعاناة النفسية لرجل يشعر بالوهن الشديد، ويشهد تفكك القيم الأخلاقية في\nمجتمعه، وانتقال الأصدقاء إلى الغدر والخيانة، مما جعله يعاني من فقدان\nالمعنى والاكتئاب السوداوي وتفضيل الموت على الاستمرار في المعاناة\nالأرضية.<\/span><\/p>\n<h2 id=\"التحليل-النصي-والوجداني-للحوار\"><span dir=\"rtl\">2.2 التحليل\nالنصي والوجداني للحوار<\/span><\/h2>\n<p><span dir=\"rtl\">يتشكل النص من حوار استبصاري داخلي دقيق بين الرجل\nالمستغيث وروحه (Ba) التي تُمثل صوت الحكمة والعقل الباطن:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">شكوى الرجل ومناجاته: يصف الرجل الموت بأسلوب شعري\nوجداني رائع: &#39;الموت أمامي اليوم كشفاء المريض، كخروج الإنسان إلى الفضاء\nبعد سقم طويل... الموت أمامي اليوم كرائحة اللوتس، كجلسة على ضفة النشوة&#39;.\nتشير هذه الأبيات إلى قمة الاشتياق للراحة من آلام الدنيا.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">رد الـ Ba والمواجهة الاستبصارية: ترفض الـ Ba\nالاستسلام السريع لليأس أو الإقدام على إنهاء الحياة بحماقة. تذكره الـ Ba\nبأن الموت قبل الأوان يحرث الآلام، وتدعوه إلى الاستمتاع بالحياة اليومية،\nوتذوق الجمال الطبيعي، والاندماج مع المجتمع، مبيناً أن الحياة تستحق أن\nتُعاش برغم مرارتها.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الصلح والاتزان النهائي: ينتهي النص بتوافق\nواستقرار نفسي؛ حيث تعد الـ Ba صاحبها بأن تبقى معه وسنداً له طوال رحلته في\nالحياة حتى يأتي أجله الطبيعي، وهو ما يمثل نجاحاً مبكراً لتقنية العلاج\nبالحوار (Talk Therapy) وإعادة بناء البصيرة.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"المقارنة-مع-مدرسة-التحليل-النفسي-الحديث-كارل-يونغ\"><span dir=\"rtl\">2.3 المقارنة مع مدرسة التحليل النفسي الحديث (كارل\nيونغ)<\/span><\/h2>\n<p><span dir=\"rtl\">درس علماء النفس المحدثون (وعلى رأسهم أتباع مدرسة كارل\nيونغ) هذا النص باعتباره تجسيداً مبكراً لعملية &#39;التخيل النشط&#39; (Active\nImagination) ومواجهة الذات العميقة؛ حيث يمثل الحوار آلية دفاعية نفسية\nمتقدمة تُساعد الفرد على تجاوز الأزمات الوجودية بدون عقاقير أو قسر، مما\nيجعل النص درة التراث النفسي العالمي.<\/span><\/p>\n<h1 id=\"الفصل-الثالث-التشخيص-الطبي-والاضطرابات-النفسية-في-البرديات-الفرعونية\"><span dir=\"rtl\">الفصل الثالث: التشخيص الطبي والاضطرابات النفسية في البرديات\nالفرعونية<\/span><\/h1>\n<p><span dir=\"rtl\">تزخر البرديات الطبية الفرعونية بتشخيصات وتوصيفات\nسريرية تثبت أن الأطباء الفراعنة لم يكتفوا بالقراءة الروحية، بل قاموا\nبملاحظات تجريبية دقيقة للأعراض النفسية والوجدانية وتأثيرها المباشر على\nوظائف الجسد.<\/span><\/p>\n<h2 id=\"بردية-إيبرس-ebers-papyrus---1550-ق.م-وكتاب-القلوب\"><span dir=\"rtl\">3.1 بردية إيبرس (Ebers Papyrus - 1550 ق.م) و&#39;كتاب\nالقلوب&#39;<\/span><\/h2>\n<p><span dir=\"rtl\">تُعتبر بردية إيبرس أضخم مرجع طبي مصري قديم. تضمنت\nالبردية نصاً كاملاً يُعرف بـ &#39;كتاب القلوب&#39; (Book of Hearts) يشرح كيف تتأثر\nالحالة النفسية والمزاجية بالقلب والأوعية:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">توصيف الاكتئاب والوهن: &#39;العقل في القلب يعلو\nويغرق، يعطف عقله ويتعب قلبه، فلا يأكل إلا القليل ويكون متطلباً ومستنكراً\nللصحبة والحديث&#39;.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">توصيف التوهان والغم: &#39;عقله غارق، وكأن عقله يلفه\nالظلام، أو كأنه يفكر في شيء غائب لا يدركه من حوله&#39;.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">نظرية القنوات والأوعية (Metu): اعتقد الأطباء أن\nالقنوات تنقل الدماء والعواطف في الجسد، وأن الانسداد الوجداني الناجم عن\nالخوف أو الغضب يسبب أعراضاً جسدية ونفسية متداخلة.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"بردية-إدوين-سميث-edwin-smith-papyrus---1600-ق.م-واكتشاف-المخ\"><span dir=\"rtl\">3.2 بردية إدوين سميث (Edwin Smith Papyrus - 1600 ق.م) واكتشاف\nالمخ<\/span><\/h2>\n<p><span dir=\"rtl\">تُعتبر بردية إدوين سميث الوثيقة الجراحية الأولى في\nالتاريخ التي سجلت اكتشاف المخ (Brain)، وتوصيف الغشاء السحائي والسائل\nالنخاعي:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">ربط إصابات الرأس بالتغير السلوكي: لاحظ الطبيب\nالمصري أن الشجوج وإصابات الرأس تؤدي إلى فقدان القدرة على الكلام\n(Aphasia)، وتغيرات حادة في الشخصية، وفقدان الاتزان الحركي\nوالنفسي.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">التمييز السريري بين المرض العضوي العصبي والتغير\nالوجداني النفسي.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"بردية-كاهون-الطبية-kahun-papyrus---1900-ق.م-وتشخيص-الهستيريا\"><span dir=\"rtl\">3.3 بردية كاهون الطبية (Kahun Papyrus - 1900 ق.م) وتشخيص\nالهستيريا<\/span><\/h2>\n<p><span dir=\"rtl\">سجلت بردية كاهون أقدم دراسة سريرية للاضطرابات\nالنفسية-الجسدية لدى النساء (Somatic Symptom Disorders)، والمعروفة\nتاريخياً بالهستيريا. ووصف الأطباء الفراعنة شعور المرأة بآلام متنقلة في\nالرقبة والعيون والعمود الفقري نتيجة الحزن والكبت العاطفي، وعالجوها\nبالروائح العطرية الاسترخائية، والتثقيف البيئي، وتوفير الدعم\nالأسري.<\/span><\/p>\n<h1 id=\"الفصل-الرابع-دراسة-أكاديمية-متخصصة-في-الهستيريا-والأرق-جامعة-سوهاج---ejars\"><span dir=\"rtl\">الفصل الرابع: دراسة أكاديمية متخصصة في الهستيريا والأرق (جامعة\nسوهاج - EJARS)<\/span><\/h1>\n<p><span dir=\"rtl\">قدمت الدراسة الأكاديمية الصادرة عن مجلة (EJARS)\nبجامعة سوهاج تحليلاً آثارياً وطبياً شاملاً لظاهرتي الهستيريا والأرق في\nالمجتمع المصري القديم ومقارنتها بالعصر الإغريقي والروماني.<\/span><\/p>\n<h2 id=\"الأسباب-الاجتماعية-والنفسية-للهستيريا-في-مصر-القديمة\"><span dir=\"rtl\">4.1 الأسباب الاجتماعية والنفسية للهستيريا في مصر\nالقديمة<\/span><\/h2>\n<p><span dir=\"rtl\">كشفت النصوص والجداريات الفرعونية عن أن الهستيريا\nوالاضطرابات الوجدانية الحادة لدى النساء والرجال كانت ترتبط بصدمات نفسية\nواجتماعية مباشرة:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">فقدان الأحباء والحداد الفاجع: توثق جداريات مقبرة\nعنخ ما حور بسقارة (الأسرة السادسة) ومقبرة توتا بكتاب الموتى مشاهد الحزن\nالشديد؛ حيث يُصور الأقارب وهم يضعون أيديهم على رؤوسهم ويسقطون أرضاً من شدة\nالنحيب والصدمة النفسية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">العنف الأسري وفقدان المعيل: أشارت البرديات إلى أن\nالصدمات المنزلية وخيبات الأمل المفاجئة كانت من أبرز محفزات نوبات\nالانسحاب الوجداني والصراخ الهستيري.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"أنواع-الأرق-وأسبابه-primary-secondary-insomnia\"><span dir=\"rtl\">4.2 أنواع الأرق وأسبابه (Primary &amp; Secondary\nInsomnia)<\/span><\/h2>\n<p><span dir=\"rtl\">صنف الأطباء الفراعنة اضطرابات النوم إلى\nنوعين:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">الأرق الأولي (Primary Insomnia): الناجم عن\nالإفراط في المشروبات والخمور في الحفلات (كما تصوره جداريات مقبرة نفر حتب\nرقم 49)، أو الناجم عن إصابات الرأس والجروح الفيزيائية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الأرق الثانوي (Secondary Insomnia): الناجم عن\nالاكتئاب، والغم، والخوف من الأرواح والكوابيس الليلية.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"آليات-المواجهة-والتمائم-الاستشفائية-defense-mechanisms\"><span dir=\"rtl\">4.3 آليات المواجهة والتمائم الاستشفائية (Defense\nMechanisms)<\/span><\/h2>\n<p><span dir=\"rtl\">اعتمد الفراعنة على وسائل نفسية ورمزية لحماية المريض\nوتحفيز آليات الدفاع النفسي لديه:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">التمائم على الوسائد والأسرة: نقش صور المعبود &#39;بس&#39;\n(Bes) و&#39;تواريت&#39; (Tawaret) و&#39;سوبك&#39; على مساند الرأس وقوائم الأسرة لطرد\nالمخاوف الليلية وتوفير الشعور بالأمان.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الرسائل للموتى (Letters to the Dead): ممارسة\nكتابة رسائل عتاب أو استغاثة للراحلين (مثل رسالة هيني، وبردية ليدن 731)\nلشكوى الكوابيس والتفريغ الوجداني عن المشاعر المكتومة.<\/span><\/p><\/li>\n<\/ul>\n<h1 id=\"الفصل-الخامس-مصحات-معابد-النوم-وتحليل-الأحلام-sanatoria-dream-incubation\"><span dir=\"rtl\">الفصل الخامس: مصحات &#39;معابد النوم&#39; وتحليل الأحلام (Sanatoria\n&amp; Dream Incubation)<\/span><\/h1>\n<p><span dir=\"rtl\">تُعتبر &#39;معابد النوم&#39; أو المصحات الاستشفائية\n(Sanatoria) في مصر القديمة أولى المؤسسات العلاجية المخصصة للاستشفاء\nالنفسي والعقلي عبر النوم التنويمي وتفسير الأحلام.<\/span><\/p>\n<h2 id=\"مصحات-إيمحوتب-وأمنحتب-بن-حابو\"><span dir=\"rtl\">5.1 مصحات إيمحوتب\nوأمنحتب بن حابو<\/span><\/h2>\n<p><span dir=\"rtl\">أقيمت مصحات استشفائية شهيرة في معابد الطبيب المؤله\nإيمحوتب في سقارة ومعابد أمنحتب بن حابو في الأقصر وفي معبد إيزيس بفيلة.\nكانت هذه المعابد تستقبل المرضى الذين يعانون من اضطرابات نفسية، أو قلق\nمزمن، أو أمراض مستعصية لم تنجح معها الوصفات الجسدية.<\/span><\/p>\n<h2 id=\"تقنيات-النوم-التنويمي-والاستبصار-dream-incubation\"><span dir=\"rtl\">5.2 تقنيات النوم التنويمي والاستبصار (Dream\nIncubation)<\/span><\/h2>\n<p><span dir=\"rtl\">يدخل المريض إلى حجرة مظلمة مخصصة تُدعى &#39;حضانة\nالأحلام&#39;؛ حيث يتم حث حالة من الاسترخاء العميق والنوم التنويمي\nباستخدام:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">مصابيح زيوت خاصة وإشعال أخشاب معطرة كالبخور\nوالسمغ.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">ترنيمات وصوات إيقاعية خفيفة يُلقيها الكهنة لتنظيم\nالتنفس وتهدئة الجهاز العصبي.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تحرير العقل الباطن من قيود الجسد للاستبصار وتلقي\nالرؤى الشافية.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"كتاب-الأحلام-الفرعوني-بردية-تشستر-بيتي-iii-ومقارنته-بفرويد\"><span dir=\"rtl\">5.3 كتاب الأحلام الفرعوني (بردية تشستر بيتي III) ومقارنته\nبفرويد<\/span><\/h2>\n<p><span dir=\"rtl\">عند استيقاظ المريض، يقص حلمه على الكهنة والمعالجين\nالذين يستعينون بـ &#39;كتاب الأحلام الفرعوني&#39; (الذي يعود للأسرة الـ\n12):<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">تقسيم الشخصيات: قسم الكتاب الأشخاص إلى خيرين\nوأشرار، وأورد تفاسير للرؤى بناءً على شخصية الفرد.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">مبدأ &#39;أنت تصنع حلمك&#39;: اعتقد الفراعنة وجود علاقة\nمتبادلة بين سلوك الإنسان وأفكاره في اليقظة ومحتوى\nأحلامه.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">المقارنة مع سيغموند فرويد: بينما رأى فرويد في\nكتابه (تفسير الأحلام 1899) أن الحلم هو تحقيق رغبات كبتها العقل الباطن،\nرأى الفراعنة أن الحلم عالم موازٍ وحوار استبصاري يمنح الإنسان توجيهاً\nوحلولاً لمشاكله النفسية.<\/span><\/p><\/li>\n<\/ul>\n<h1 id=\"الفصل-السادس-الوسائط-الاستشفائية-والعلاجات-التكملية-البيئية\"><span dir=\"rtl\">الفصل السادس: الوسائط الاستشفائية والعلاجات التكملية\nالبيئية<\/span><\/h1>\n<p><span dir=\"rtl\">اعتمد الفراعنة على وسائط علاجية بيئية وفنية متنوعة\nلتعديل المزاج وتجديد الطاقة النفسية:<\/span><\/p>\n<h2 id=\"العلاج-بالموسيقى-والإيقاع-music-therapy\"><span dir=\"rtl\">6.1\nالعلاج بالموسيقى والإيقاع (Music Therapy)<\/span><\/h2>\n<p><span dir=\"rtl\">أدرك المصري القديم التأثير المباشر للموسيقى والنغمات\nعلى الجهاز العصبي والعواطف. شهدت معابد المعافاة (خاصة معابد حتحور ربة\nالبهجة والموسيقى) استخدام:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">الصلاصل (Sistrum) والقيثارات والناي لإحداث ذبذبات\nصوتية مهدئة تُبدد الحزن وتطرد المشاعر السلبية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">الأنشطة الغنائية الجماعية لتعديل مزاج المرضى\nوإعادة الاندماج الاجتماعي.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"العلاج-بالنباتات-والأعشاب-المهدئة-herbal-remedies\"><span dir=\"rtl\">6.2 العلاج بالنباتات والأعشاب المهدئة (Herbal\nRemedies)<\/span><\/h2>\n<p><span dir=\"rtl\">استخدم الأطباء الفراعنة مركبات عشبية ونباتية مهدئة\nمثبتة علمياً اليوم:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">زهرة اللوتس الزرقاء (Nymphaea caerulea): احتوت\nعلى مركبات مهدئة ومحفزة للاسترخاء والتخفيف من القلق.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">بذور الخشخاش (Poppy seeds): استخدمت بحذر كمسكن\nومهدئ للأرق والآلام النفسية الشديدة (كما ورد في الوصفة 782 ببردية\nإيبرس).<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">البابونج واللافندر والثوم: مهدئات طبيعية\nومستحضرات تساعد على تنشيط الدورة الدموية وتحسين جودة\nالنوم.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">دواء الغم: تركيبات عشبية تعتمد على نبيذ الخل ولبن\nالنساء مع أعشاب مهدئة لعلاج الغضب والغم.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"الرياضة-والتفاعل-مع-الطبيعة\"><span dir=\"rtl\">6.3 الرياضة\nوالتفاعل مع الطبيعة<\/span><\/h2>\n<p><span dir=\"rtl\">نصح المعالجون المرضى بممارسة الأنشطة البدنية مثل\nالمشي في الحدائق المائية، والعدو، والتأمل بين الأشجار والزهور؛ لإعادة\nتدفق الحيوية في قنوات الجسد (Metu) وإفراز هرمونات البهجة.<\/span><\/p>\n<h1 id=\"الفصل-السابع-البعد-الاجتماعي-والأسري-وقواعد-الصحة-النفسية-الوقائية\"><span dir=\"rtl\">الفصل السابع: البُعد الاجتماعي والأسري وقواعد الصحة النفسية\nالوقائية<\/span><\/h1>\n<p><span dir=\"rtl\">اعتبر الفراعنة أن الأسرة هي الحصن الأول للصحة النفسية\nوالاستقرار الوجداني للمجتمع:<\/span><\/p>\n<h2 id=\"الزواج-وقاية-من-الكبت-والاضطرابات\"><span dir=\"rtl\">7.1 الزواج\nوقاية من الكبت والاضطرابات<\/span><\/h2>\n<p><span dir=\"rtl\">شجعت التعاليم المصرية القديمة على الزواج المبكر\nوتأسيس الأسرة؛ لما له من دور مباشر في الوقاية من الكبت النفسي، والجنسي،\nوالانحرافات السلوكية، وتوفير الدعم العاطفي المتبادل.<\/span><\/p>\n<h2 id=\"حكم-ونظام-الإنصات-التعاطفي-empathetic-listening\"><span dir=\"rtl\">7.2 حكم ونظام الإنصات التعاطفي (Empathetic\nListening)<\/span><\/h2>\n<p><span dir=\"rtl\">حوت وصايا الحكماء (مثل وصايا بتاح حتب وأمرابون) قواعد\nذهبية في التعامل الإنساني والإنصات النفسي:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">وصية بتاح حتب: &#39;إذا كنت رجلاً ذا قيادة، فاستمع\nبهدوء لشائك، ولا تصده حتى يفرغ من كشف ما في قلبه، فإن المتألم يحب أن\nيفرغ محتويات نفسه أكثر من تحقيق طلبه&#39;. وهذه الوصية تمثل المبدأ الأساسي\nللإنصات التعاطفي في العلاج النفسي الحديث.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تقدير الزوجة الواحدة: بالرغم من السماح بتعدد\nالزوجات، إلا أن النمط الشائع والمفضل كان الزوجة الواحدة، مما يعكس حرص\nالمجتمع على الاستقرار العاطفي والأمان النفسي للأبناء.<\/span><\/p><\/li>\n<\/ul>\n<h1 id=\"الفصل-الثامن-مؤسسة-بيت-الحياة-per-ankh-وعلاج-النفوس-بالمعرفة\"><span dir=\"rtl\">الفصل الثامن: مؤسسة &#39;بيت الحياة&#39; (Per Ankh) وعلاج النفوس\nبالمعرفة<\/span><\/h1>\n<p><span dir=\"rtl\">تُعتبر مؤسسات &#39;بيت الحياة&#39; (Per Ankh) في المعابد\nالمصرية القديمة (مثل الرمسيوم وأبيدوس وتل العمارنة) مجمعات علمية وفكرية\nواستشفائية رفيعة المستوى.<\/span><\/p>\n<h2 id=\"شعار-مقر-شفاء-النفوس-psyches-iatreion\"><span dir=\"rtl\">8.1 شعار\n&#39;مقر شفاء النفوس&#39; (Psyches Iatreion)<\/span><\/h2>\n<p><span dir=\"rtl\">نقش المصريون القدماء على مداخل مكتبات وقاعات &#39;بيت\nالحياة&#39; عبارة &#39;مقر شفاء النفوس&#39; (Healing Place of the Soul / Psyches\nIatreion). وتوضح هذه التسمية الوعي المبكر بدور المعرفة، والقراءة،\nوالتثقيف في علاج الأمراض الروحية والنفسية وتوسيع بصيرة\nالإنسان.<\/span><\/p>\n<h2 id=\"العلاج-بالقراءة-والتأمل-bibliotherapy\"><span dir=\"rtl\">8.2\nالعلاج بالقراءة والتأمل (Bibliotherapy)<\/span><\/h2>\n<p><span dir=\"rtl\">استخدم الكهنة والمعلمون قراءة القصص والحكم والبرديات\nوالأشعار كأداة لإعادة بناء المعنى لدى الأفراد المعرضين لليأس أو الحزن،\nوهو ما يُعرف في العصر الحديث بـ &#39;العلاج بالقراءة&#39;\n(Bibliotherapy).<\/span><\/p>\n<h1 id=\"الفصل-التاسع-التجربة-النفسية-واللغوية-المبكرة-للملك-إبسامتيك-الأول\"><span dir=\"rtl\">الفصل التاسع: التجربة النفسية واللغوية المبكرة للملك إبسامتيك\nالأول<\/span><\/h1>\n<p><span dir=\"rtl\">تضمنت المصادر التاريخية (كما دونها هيرودوت وأكدتها\nالدراسات الحديثة) تجربة فريدة قام بها الملك إبسامتيك الأول (القرن السابع\nقبل الميلاد) لعزل طفلين حديثي الولادة في مكان نائي دون أن يسمعا أي كلام\nبشري، وذلك لمعرفة اللغة الفطرية الأصلية للبشرية.<\/span><\/p>\n<p><span dir=\"rtl\">بالرغم من القصور العلمي والتطبيقي بمفاهيم اليوم لهذه\nالتجربة، إلا أنها تُعد أول تجربة ميدانية في علم النفس اللغوي والنمائي\n(Psycholinguistics) لمعرفة مدى تأثير الفطرة مقابل الاكتساب في النمو\nالنفسي واللغوي للإنسان.<\/span><\/p>\n<h1 id=\"الفصل-العاشر-تاريخ-الطب-النفسي-في-مصر-عبر-العصور-وثيقة-منظمة-الصحة-العالمية---who\"><span dir=\"rtl\">الفصل العاشر: تاريخ الطب النفسي في مصر عبر العصور (وثيقة منظمة\nالصحة العالمية - WHO)<\/span><\/h1>\n<p><span dir=\"rtl\">استعرض التقرير الصادر عن منظمة الصحة العالمية (WHO)\nالتطور التاريخي المتصل للطب النفسي والرعاية الصحية في مصر عبر العصور\nالمتتابعة:<\/span><\/p>\n<h2 id=\"انتقال-الطب-الفرعوني-إلى-العصر-الإغريقي-والروماني\"><span dir=\"rtl\">10.1 انتقال الطب الفرعوني إلى العصر الإغريقي\nوالروماني<\/span><\/h2>\n<p><span dir=\"rtl\">تأثر أطباء وفلاسفة اليونان والروم (مثل جالينوس،\nأرسطو، ديسقوريدس، ومدرسة الإسكندرية) بالطب الفرعوني ومصحات النوم\nوممارسات التداوي بالأعشاب، ونقلوا الكثير من المبادئ الاستشفائية المصرية\nإلى أوروبا.<\/span><\/p>\n<h2 id=\"الطب-النفسي-في-العصر-الإسلامي-والبيمارستانات\"><span dir=\"rtl\">10.2 الطب النفسي في العصر الإسلامي والبيمارستانات<\/span><\/h2>\n<p><span dir=\"rtl\">مع دخول الإسلام، تطور مفهوم &#39;المجنون&#39; ليصبح شخصاً\nيحتاج إلى الرعاية والعطف والطب وليس العقاب. وتم تأسيس البيمارستانات\nالتاريخية في مصر، ومن أبرزها:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">بيمارستان قلاوون بالقاهرة (تأسس عام 1283م): كان\nصرحاً طبياً ونفسياً متكاملاً يقدم العلاج المجاني للمرضى النفسيين، ويستخدم\nالموسيقى، والحدائق، والمياه الجارية، والأغذية المتخصصة لتوفير البيئة\nالعلاجية التكافلية.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"نشأة-الطب-النفسي-الحديث-والتشريعات-الوطنية\"><span dir=\"rtl\">10.3\nنشأة الطب النفسي الحديث والتشريعات الوطنية<\/span><\/h2>\n<p><span dir=\"rtl\">تأسس الطب النفسي الحديث في مصر مع بناء مستشفى\nالعباسية (1882م) ومستشفى الخانكة، وتطور المؤسسات الأكاديمية (مثل جامعة\nعين شمس والقاهرة)، وصياغة قوانين رعاية المريض النفسي وسياسات الصحة\nالنفسية الوطنية بالتعاون مع منظمة الصحة العالمية.<\/span><\/p>\n<h1 id=\"الفصل-الحادي-عشر-التطبيقات-النفسية-المعاصرة-للتراث-والعلاج-بالمتاحف-museum-therapy\"><span dir=\"rtl\">الفصل الحادي عشر: التطبيقات النفسية المعاصرة للتراث والعلاج\nبالمتاحف (Museum Therapy)<\/span><\/h1>\n<p><span dir=\"rtl\">أثبتت الدراسات النفسية والتراثية الحديثة أن التفاعل\nمع الآثار المصرية والتراث الثقافي يمثل أداة علاجية ودعماً نفسياً فعّالاً في\nالعصر الحديث.<\/span><\/p>\n<h2 id=\"الأثر-النفسي-لزيارة-المتحف-المصري-الكبير-دراسة-د.-أحمد-أمين\"><span dir=\"rtl\">11.1 الأثر النفسي لزيارة المتحف المصري الكبير (دراسة د. أحمد\nأمين)<\/span><\/h2>\n<p><span dir=\"rtl\">أكدت دراسات التناغم النفسي والمتاحف أن زيارة المتحف\nالمصري الكبير والأماكن التاريخية تحقق فوائد صحية ونفسية\nمباشرة:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">خفض مستويات التوتر والقلق: توفر المساحات الهندسية\nالمفتوحة، والإضاءة الهدائة، والهدوء المعماري بيئة خافضة لهرمون\nالكورتيزول ومجددة للطاقة الوجدانية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تنسيط الإبداع والبصيرة: رؤية الإنجازات الحضارية\nتحفز العقل على التفكير النقدي وإيجاد حلول للمشكلات\nالشخصية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تعزيز الهوية والاتزان: الارتباط بجذور تاريخية\nممتدة يمنح الفرد شعوراً بالأمان والأصالة والصلابة\nالوجدانية.<\/span><\/p><\/li>\n<\/ul>\n<h2 id=\"مبادرات-المتحف-القومي-للحضارة-المصرية-nmec\"><span dir=\"rtl\">11.2\nمبادرات المتحف القومي للحضارة المصرية (NMEC)<\/span><\/h2>\n<p><span dir=\"rtl\">يشارك المتحف القومي للحضارة المصرية في تقديم برامج\nدعم نفسي ومجتمعي متكاملة، مثل مبادرة &#39;طبلية مصر&#39; التي تهدف إلى إحياء\nالتراث الغذائي والترابط الأسري والمجتمعي والتواصل بين الأجيال عبر التراث\nالغذائي.<\/span><\/p>\n<h2 id=\"مبادرات-إزالة-وصمة-المرض-النفسي-مؤسسة-فاهم-والمؤسسات-الوطنية\"><span dir=\"rtl\">11.3 مبادرات إزالة وصمة المرض النفسي (مؤسسة فاهم والمؤسسات\nالوطنية)<\/span><\/h2>\n<p><span dir=\"rtl\">تُعتبر الشراكة بين المؤسسات التراثية والمتاحف\nوالمؤسسات الأهلية (مثل مؤسسة فاهم للدعم النفسي) خطوة رائدة لاستخدام الفن\nوالتراث في دمج المرضى النفسيين، وإزالة الوصمة المجتمعية، ونشر الثقافة\nالاستشفائية.<\/span><\/p>\n<h1 id=\"الفصل-الثاني-عشر-العلاج-بالفن-والحرف-التراثية-وتطوير-المرونة-النفسية-resilience\"><span dir=\"rtl\">الفصل الثاني عشر: العلاج بالفن والحرف التراثية وتطوير المرونة\nالنفسية (Resilience)<\/span><\/h1>\n<p><span dir=\"rtl\">يُمثل دمج الحرف والفنون التراثية الفرعونية والمصرية في\nبرامج العلاج النفسي الحديثة ركيزة أساسية لتعزيز المرونة النفسية\n(Psychological Resilience):<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">العلاج بالفن التراثي (Art Therapy): ممارسة صناعة\nالفخار، النسيج، الرسم الهيروغليفي، أو النحت تساعد الأفراد على التفريغ\nالوجداني وإعادة التركيز والتعافي من الصدمات.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تقوية الهوية الوطنية: الحماية من أزمات الهوية\nوالانغلاق، وتوفير شعور بالامتداد الحضاري والافتخار\nبالجذور.<\/span><\/p><\/li>\n<\/ul>\n<h1 id=\"الفصل-الثالث-عشر-جدول-مقارنة-مجمع-وتكاملي-بين-الأساليب-الفرعونية-والطب-النفسي-المعاصر\"><span dir=\"rtl\">الفصل الثالث عشر: جدول مقارنة مجمع وتكاملي بين الأساليب\nالفرعونية والطب النفسي المعاصر<\/span><\/h1>\n<p><span dir=\"rtl\">يلخص الجدول التالي المقارنة العلمية والتكاملية بين\nالتقنيات الاستشفائية في مصر القديمة والمفاهيم المقابلة لها في مدارس الطب\nالنفسي الحديث:<\/span><\/p>\n<table>\n<colgroup>\n<col style=\"width: 33%\" />\n<col style=\"width: 33%\" />\n<col style=\"width: 33%\" />\n<\/colgroup>\n<thead>\n<tr class=\"header\">\n<th><span dir=\"rtl\">التقنية الفرعونية القديمة<\/span><\/th>\n<th><span dir=\"rtl\">السند التاريخي والبردية<\/span><\/th>\n<th><span dir=\"rtl\">المفهوم المقابل في الطب النفسي الحديث<\/span><\/th>\n<\/tr>\n<\/thead>\n<tbody>\n<tr class=\"odd\">\n<td><span dir=\"rtl\">مناظرة الـ Ba (حوار النفس)<\/span><\/td>\n<td><span dir=\"rtl\">بردية برلين 3024 (1900 ق.م)<\/span><\/td>\n<td><span dir=\"rtl\">العلاج بالحوار / الاستبصار الذاتي (Insight-Oriented\nTherapy / Jungian Active Imagination)<\/span><\/td>\n<\/tr>\n<tr class=\"even\">\n<td><span dir=\"rtl\">كتاب القلوب وربط المشاعر بالجسد<\/span><\/td>\n<td><span dir=\"rtl\">بردية إيبرس (1550 ق.م)<\/span><\/td>\n<td><span dir=\"rtl\">الاضطرابات النفسية-الجسدية (Psychosomatic Disorders\n&amp; Affective Neuroscience)<\/span><\/td>\n<\/tr>\n<tr class=\"odd\">\n<td><span dir=\"rtl\">معابد النوم (Sanatoria)<\/span><\/td>\n<td><span dir=\"rtl\">معابد إيمحوتب وإيزيس بفيلا<\/span><\/td>\n<td><span dir=\"rtl\">العلاج بالتنويم المغناطيسي والاسترخاء العميق\n(Hypnotherapy &amp; Sleep Therapy)<\/span><\/td>\n<\/tr>\n<tr class=\"even\">\n<td><span dir=\"rtl\">كتاب الأحلام وتفسير الرؤى<\/span><\/td>\n<td><span dir=\"rtl\">بردية تشستر بيتي III<\/span><\/td>\n<td><span dir=\"rtl\">تحليل الأحلام والعقل الباطن (Freudian &amp; Jungian\nDream Analysis)<\/span><\/td>\n<\/tr>\n<tr class=\"odd\">\n<td><span dir=\"rtl\">علاج الهستيريا بالروائح والتهدئة<\/span><\/td>\n<td><span dir=\"rtl\">بردية كاهون الطبية<\/span><\/td>\n<td><span dir=\"rtl\">علاج اضطرابات الأعراض الجسدية والتكيف (Somatic &amp;\nConversion Disorders)<\/span><\/td>\n<\/tr>\n<tr class=\"even\">\n<td><span dir=\"rtl\">التمائم والتفريغ بالرسائل<\/span><\/td>\n<td><span dir=\"rtl\">بردية ليدن 731 / تمائم بس<\/span><\/td>\n<td><span dir=\"rtl\">آليات الدفاع النفسي والتفريغ الكتابي (Defense\nMechanisms &amp; Expressive Writing)<\/span><\/td>\n<\/tr>\n<tr class=\"odd\">\n<td><span dir=\"rtl\">العلاج بالموسيقى والإيقاع<\/span><\/td>\n<td><span dir=\"rtl\">طقوس معابد حتحور والصلاصل<\/span><\/td>\n<td><span dir=\"rtl\">العلاج بالموسيقى والاستجابة الصوتية (Music\nTherapy)<\/span><\/td>\n<\/tr>\n<tr class=\"even\">\n<td><span dir=\"rtl\">العقاقير العشبية واللوتس والخشخاش<\/span><\/td>\n<td><span dir=\"rtl\">الوصفة 782 ببردية إيبرس<\/span><\/td>\n<td><span dir=\"rtl\">علم الأدوية النفسية النباتية (Psychopharmacology\n&amp; Phytotherapy)<\/span><\/td>\n<\/tr>\n<tr class=\"odd\">\n<td><span dir=\"rtl\">وصايا الإنصات والاستقرار الأسري<\/span><\/td>\n<td><span dir=\"rtl\">حكم بتاح حتب وأمرابون<\/span><\/td>\n<td><span dir=\"rtl\">الإنصات التعاطفي والعلاج الأسري (Empathetic\nListening &amp; Family Therapy)<\/span><\/td>\n<\/tr>\n<tr class=\"even\">\n<td><span dir=\"rtl\">بيت الحياة وشعار شفاء النفوس<\/span><\/td>\n<td><span dir=\"rtl\">مكتبات الرمسيوم (Per Ankh)<\/span><\/td>\n<td><span dir=\"rtl\">العلاج بالقراءة والتثقيف النفسي (Bibliotherapy &amp;\nPsychoeducation)<\/span><\/td>\n<\/tr>\n<tr class=\"odd\">\n<td><span dir=\"rtl\">العلاج بالمتاحف والتراث<\/span><\/td>\n<td><span dir=\"rtl\">المتحف الكبير والمتحف القومي<\/span><\/td>\n<td><span dir=\"rtl\">العلاج بالمتاحف والبيئة (Museum Therapy &amp;\nEnvironmental Psychology)<\/span><\/td>\n<\/tr>\n<tr class=\"even\">\n<td><span dir=\"rtl\">البيمارستانات والتكامل التكافلي<\/span><\/td>\n<td><span dir=\"rtl\">بيمارستان قلاوون (1283م)<\/span><\/td>\n<td><span dir=\"rtl\">الرعاية النفسية المجتمعية والمؤسسية (Community\nMental Health Care)<\/span><\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n<p><span dir=\"rtl\"><\/span><\/p>\n<h1 id=\"الفصل-الرابع-عشر-الخاتمة-والتوصيات-الاستراتيجية\"><span dir=\"rtl\">الفصل الرابع عشر: الخاتمة والتوصيات الاستراتيجية<\/span><\/h1>\n<p><span dir=\"rtl\">تثبت هذه الدراسة الموسعة أن الحضارة المصرية القديمة\nوالتراث المصري لا يمثلان فقط صفحات مجيدة من التاريخ الأثري والمعماري، بل\nيشكلان مدرسة استشفائية ونفسية متكاملة سبقت الطب النفسي الحديث بآلاف\nالسنين في فهم الطبيعة الإنسانية والربط بين الجسد والعقل والروح\nوالبيئة.<\/span><\/p>\n<h2 id=\"التوصيات-الاستراتيجية-للتطبيق-المعاصر\"><span dir=\"rtl\">التوصيات\nالاستراتيجية للتطبيق المعاصر<\/span><\/h2>\n<ul>\n<li><p><span dir=\"rtl\">تطوير برامج &#39;العلاج بالمتاحف&#39; (Museum Therapy) في\nمصر والوطن العربي، واعتبار زيارة المعالم التراثية والحدائق التاريخية\nجزءاً من الوصفات العلاجية النفسية للتخفيف من التوتر\nوالقلق.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">إدماج المفاهيم الفرعونية للاتزان (مثل مبدأ ماعت،\nوالاستبصار الذاتي، والإنصات التعاطفي) في المناهج والأكاديميات النفسية\nالوطنية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">توسيع المبادرات التوعوية الأهلية (مثل تجربة مؤسسة\nفاهم والدعم التراثي بالمتحف القومي للحضارة والمتحف الكبير) لإزالة وصمة\nالمرض النفسي عبر الاستناد إلى الهوية الثقافية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تشجيع البحث الأكاديمي البيني بين علوم الآثار\nوالطب النفسي وعصبويات المعرفة لاستكشاف المزيد من أسرار البرديات والمصحات\nالفرعونية.<\/span><\/p><\/li>\n<\/ul>\n<h1 id=\"الفصل-الخامس-عشر-قائمة-المصادر-والمراجع-التوثيقية-الشاملة\"><span dir=\"rtl\">الفصل الخامس عشر: قائمة المصادر والمراجع التوثيقية\nالشاملة<\/span><\/h1>\n<p><span dir=\"rtl\">تعتمد هذه الدراسة المرجعية الموسعة على التوثيق الكامل\nوالمباشر للمصادر والدراسات الأكاديمية والتاريخية المتاحة في دفتر\nالبحث:<\/span><\/p>\n<ul>\n<li><p><span dir=\"rtl\">Dispute Between a Man and His Ba (Papyrus Berlin\n3024) - دراسة وتحليل أقدم نص مكتوب في تاريخ البشرية حول الاكتئاب والحوار\nالنفسي الوجودي (المملكة الوسطى، الأسرة 12).<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">Mental Health in Ancient Egypt - Dr. Kathleen M.\nPike, PhD - دراسة توثيقية حول البرديات الطبية ومعابد النوم وتحليل\nالأحلام مقارنة بنظريات فرويد.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">Treatments of Hysteria and Insomnia in Ancient\nEgypt till the Graeco-Roman Period - EJARS Journal, Sohag University (M.\nFaragalla, M. Raafat, N. Shalaby) - دراسة أكاديمية متخصصة في علاج\nالهستيريا والأرق والتأثير المصري على الطب اليوناني\nوالروماني.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">Egyptian Contribution to the Concept of Mental\nHealth - Eastern Mediterranean Health Journal, World Health Organization\n(WHO) (Prof. A. Okasha) - وثيقة منظمة الصحة العالمية الرسمية لتاريخ الطب\nالنفسي من الفراعنة إلى العصر الحديث.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">آخر الأرشيف والمبادرات التراثية بالمتحف القومي\nللحضارة المصرية (NMEC) - تقرير المبادرات المجتمعية ومبادرة &#39;طبلية مصر&#39;\nوالدعم النفسي التراثي.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">التأثير النفسي لزيارة المتحف المصري الكبير وتخفيف\nالتوتر - د. أحمد أمين (دراسات التناغم النفسي والمتاحف\n2024).<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تقرير بحثي موسع: الحضارات المصرية القديمة والتراث\nالمصري في الدعم النفسي - مراجعة شاملة للبرديات والمصحات والوسائط\nالعلاجية.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">تقرير بحثي: الحضارات المصرية القديمة والتراث\nالمصري في الدعم النفسي - توثيق المبادرات الأهلية ومؤسسات بيت\nالحياة.<\/span><\/p><\/li>\n<li><p><span dir=\"rtl\">طب الفراعنة: الأمراض النفسية والعلاج بالموسيقى\nوالأحلام والرياضة - منصة باب مصر للتراث ودراسات د. حسن كمال ود. سمير\nأديب.<\/span><\/p><\/li>\n<\/ul>\n";
+  function fsEgyptToc(){
+    let n = 0; const items = [];
+    const doc = FS_EGYPT_DOC.replace(/<h1([^>]*)>([\s\S]*?)<\/h1>/g, (m, attrs, inner) => {
+      const k = n++;
+      items.push([k, inner.replace(/<[^>]+>/g, '')]);
+      return '<h1 data-eg="' + k + '" style="scroll-margin-top:150px"' + attrs + '>' + inner + '</h1>';
+    });
+    items.push(['src', 'المصادر']);
+    const go = k => "document.querySelector('[data-eg=&quot;" + k + "&quot;]').scrollIntoView({behavior:'smooth'})";
+    const short = ['النظرة للنفس','حوار الـ Ba','البرديات الطبية','الهستيريا والأرق','معابد النوم','العلاجات البيئية','الأسرة والوقاية','بيت الحياة','تجربة إبسامتيك','تاريخ الطب النفسي','العلاج بالمتاحف','الفن والحرف','جدول المقارنة','الخاتمة','المراجع'];
+    const icons = ['🧍','💬','📜','🌙','🛌','🌿','🏠','📚','👶','🕌','🏛️','🎨','📊','✅','🔖'];
+    const toc = '<nav class="card" id="egToc" dir="rtl" aria-label="موضوعات مصر القديمة" style="margin-bottom:1.2rem;scroll-margin-top:150px"><h2>الموضوعات</h2><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:.8rem">'
+      + items.map(x => '<button type="button" title="' + x[1].replace(/"/g, '&quot;') + '" style="width:84px;height:84px;padding:4px;border-radius:10px;border:1px solid rgba(37,99,235,.3);background:rgba(37,99,235,.08);color:inherit;font:700 11px/1.5 Cairo,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer" onclick="' + go(x[0]) + '"><span style="font-size:20px">' + (icons[x[0]] || '🔗') + '</span>' + (short[x[0]] || x[1]) + '</button>').join('') + '</div></nav>';
+    const back = '<button type="button" class="btn btn-primary btn-sm" style="position:fixed;bottom:90px;right:18px;z-index:40" onclick="document.getElementById(\'egToc\').scrollIntoView({behavior:\'smooth\'})">↑ الموضوعات</button>';
+    return { doc, toc, back };
+  }
+
+  function renderAncientEgyptPage(){
+    const ar = lang === 'ar';
+    document.title = t('titlePrefix') + (ar ? 'مصر القديمة' : 'Ancient Egypt');
+    const eg = fsEgyptToc();
+    return '<style>.fs-egy{line-height:2}.fs-egy h1,.fs-egy h2{margin:1.8rem 0 .8rem}.fs-egy h1{font-size:1.6rem}.fs-egy h2{font-size:1.25rem}.fs-egy ul{padding-inline-start:1.4rem}.fs-egy table{border-collapse:collapse;width:100%;margin:1rem 0}.fs-egy td,.fs-egy th{border:1px solid rgba(127,127,127,.35);padding:.6rem;vertical-align:top}</style>'
+      + '<main class="page-in"><section class="phead"><div class="wrap"><h1>' + (ar ? 'مصر القديمة' : 'Ancient Egypt') + '</h1></div></section><section class="section"><div class="wrap"><p class="card" dir="rtl">لو تمر بضيق شديد أو أفكار لإيذاء نفسك، اتصل بالخط 16328 أو الإسعاف 123.</p>' + eg.toc + eg.back + '<article class="card fs-egy" dir="rtl" style="overflow-x:auto">' + eg.doc + '<p>دراسة مرجعية موسعة: الصحة النفسية في الحضارة المصرية القديمة وتطبيقها التراثي المعاصر</p></article><section class="card" dir="rtl" data-eg="src" style="margin-top:1.2rem;scroll-margin-top:150px"><h2>المصادر</h2><ol style="padding-inline-start:1.4rem"><li style="margin:.6rem 0" dir="auto"><a href="https://en.wikipedia.org/wiki/Dispute_between_a_man_and_his_Ba" target="_blank" rel="noopener noreferrer">Dispute Between a Man and His Ba — Wikipedia ↗</a></li><li style="margin:.6rem 0" dir="auto"><a href="http://ejars.sohag-univ.edu.eg/Articles/Downloadfile/268" target="_blank" rel="noopener noreferrer">Treatments of Hysteria and Insomnia in Ancient Egypt — EJARS, Sohag University ↗</a></li><li style="margin:.6rem 0" dir="auto"><a href="https://iris.who.int/bitstreams/95958ba1-048d-4a7a-aea0-1cff95c9b940/download" target="_blank" rel="noopener noreferrer">Egyptian Contribution to the Concept of Mental Health — WHO ↗</a></li><li style="margin:.6rem 0" dir="auto"><a href="https://research.manchester.ac.uk/en/publications/medicine-and-healing-practices-in-ancient-egypt/" target="_blank" rel="noopener noreferrer">Medicine and Healing Practices in Ancient Egypt — University of Manchester ↗</a></li><li style="margin:.6rem 0" dir="auto">Mental Health in Ancient Egypt — Kathleen M. Pike, PhD</li><li style="margin:.6rem 0" dir="auto">آخر الأرشيف - NMEC</li><li style="margin:.6rem 0" dir="auto"><a href="https://www.elbalad.news/6751020" target="_blank" rel="noopener noreferrer">التأثير النفسي لزيارة المتحف المصري الكبير .. يعالج التوتر ويحسن من حالتك النفسية ↗</a></li><li style="margin:.6rem 0" dir="auto">تقرير بحثي موسع: الحضارات المصرية القديمة والتراث المصري في الدعم النفسي</li><li style="margin:.6rem 0" dir="auto">تقرير بحثي: الحضارات المصرية القديمة والتراث المصري في الدعم النفسي</li><li style="margin:.6rem 0" dir="auto">طب الفراعنة| «الأمراض النفسية» فسروها بتحليل الأحلام وعالجوها بالموسيقى والرياضة - باب مصر</li></ol></section></div></section></main>';
+  }
+
   function renderDisabilitySupportHubPage(){
     const ar = lang === 'ar';
     const allTopics = getAllDsTopics();
     const totalTopics = allTopics.length;
-    document.title = t('titlePrefix') + (ar ? 'دعم ذوي الإعاقة' : 'Disability Support');
+    document.title = t('titlePrefix') + (ar ? 'دعم ذوي الهمم' : 'Disability Support');
     const cats = [
       { k: 'all', label: ar ? `الكل (${totalTopics})` : `All (${totalTopics})`, ico: '♿' },
       ...Object.keys(FS_A11Y_PILLARS).map(k => ({
@@ -2203,7 +2385,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
         label: (ar ? FS_A11Y_PILLARS[k].title_ar : FS_A11Y_PILLARS[k].title_en) + ` (${FS_A11Y_PILLARS[k].topics.length})`
       }))
     ];
-    const cardsHtml = allTopics.map(({ key, idx, pillar, tp }) => {
+    const cardOf = ({ key, idx, pillar, tp }) => {
       const title = ar ? tp.t_ar : tp.t_en;
       const desc = ar ? tp.p_ar : tp.p_en;
       const catLabel = ar ? pillar.title_ar : pillar.title_en;
@@ -2216,12 +2398,20 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
         <p>${escapeHtml(desc)}</p>
         <a class="more" href="#/disability-support/${key}/${idx}">${ar ? 'اقرأ الموضوع كاملًا ←' : 'Read full topic →'}</a>
       </article>`;
-    }).join('');
+    };
+    const keys = Object.keys(FS_A11Y_PILLARS);
+    const jump = keys.map(k => { const p = FS_A11Y_PILLARS[k]; return `<button type="button" class="card" style="text-align:center;cursor:pointer;font:inherit" onclick="document.getElementById('ds-sec-${k}').scrollIntoView({behavior:'smooth'})"><div style="font-size:2.4rem">${p.ico}</div><h3>${escapeHtml(ar ? p.title_ar : p.title_en)}</h3><p>${p.topics.length} ${ar ? 'موضوعًا' : 'topics'}</p></button>`; }).join('');
+    const cardsHtml = keys.map(k => { const p = FS_A11Y_PILLARS[k]; return `<section class="ds-sec" id="ds-sec-${k}" style="margin-top:2.5rem;scroll-margin-top:90px"><h2>${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)}</h2><p>${escapeHtml(ar ? p.short_ar : p.short_en)}</p><div class="grid g3">${allTopics.filter(x => x.key === k).map(cardOf).join('')}</div></section>`; }).join('');
     return `<main class="page-in">
-      <section class="phead"><div class="wrap">
-        <div class="crumb"><a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> / <span>${ar ? 'دعم ذوي الإعاقة' : 'Disability Support'}</span></div>
-        <h1>${ar ? 'مركز دعم ذوي الإعاقة وإتاحة الوصول' : 'Disability Support & Accessibility Hub'}</h1>
-        <p class="lead">${ar ? `مكتبة تفاعلية كاملة تضم ${totalTopics} موضوعًا متخصصًا موزّعة على 4 مسارات (20 موضوعًا في كل مسار) — بنفس عمق وأقسام مركز المعرفة مع إمكانية الاستماع الصوتي وتكبير الخط.` : `A complete interactive library of ${totalTopics} specialized topics across 4 tracks (20 per track) — with the same deep structure as the Knowledge Hub, audio playback, and text scaling.`}</p>
+      <section class="phead" id="dsHubHead"><div class="wrap">
+        <div class="crumb"><a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> / <span>${ar ? 'دعم ذوي الهمم' : 'Disability Support'}</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <h1>${ar ? 'مركز دعم ذوي الهمم وإتاحة الوصول' : 'Disability Support & Accessibility Hub'}</h1>
+            <p class="lead">${ar ? `مكتبة تفاعلية كاملة تضم ${totalTopics} موضوعًا متخصصًا موزّعة على 4 مسارات (20 موضوعًا في كل مسار) — بنفس عمق وأقسام مركز المعرفة مع إمكانية الاستماع الصوتي وتكبير الخط.` : `A complete interactive library of ${totalTopics} specialized topics across 4 tracks (20 per track) — with the same deep structure as the Knowledge Hub, audio playback, and text scaling.`}</p>
+          </div>
+          <button type="button" class="ss-tts-btn" data-tts-btn="dsHubHead">${ar ? '🔊 استماع للتعريف' : '🔊 Listen to Intro'}</button>
+        </div>
       </div></section>
       <section class="section"><div class="wrap">
         <div class="filters">
@@ -2230,7 +2420,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
             ${cats.map((c, i) => `<button type="button" class="chip ${i===0?'on':''}" data-ds-filter="${c.k}">${c.ico} ${escapeHtml(c.label)}</button>`).join('')}
           </div>
         </div>
-        <div class="grid g3" id="dsHubGrid">${cardsHtml}</div>
+        <div class="grid g3" style="margin-top:1rem">${jump}</div>
+        <div id="dsHubGrid">${cardsHtml}</div>
       </div></section>
     </main>`;
   }
@@ -2260,10 +2451,15 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </article>`;
     }).join('');
     return `<main class="page-in">
-      <section class="phead"><div class="wrap">
-        <div class="crumb"><a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> / <a href="#/disability-support">${ar ? 'دعم ذوي الإعاقة' : 'Disability Support'}</a> / <span>${escapeHtml(ar ? p.title_ar : p.title_en)}</span></div>
-        <h1>${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)}</h1>
-        <p class="lead">${escapeHtml(ar ? p.intro_ar : p.intro_en)}</p>
+      <section class="phead" id="dsCatHead"><div class="wrap">
+        <div class="crumb"><a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> / <a href="#/disability-support">${ar ? 'دعم ذوي الهمم' : 'Disability Support'}</a> / <span>${escapeHtml(ar ? p.title_ar : p.title_en)}</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px">
+          <div>
+            <h1>${p.ico} ${escapeHtml(ar ? p.title_ar : p.title_en)}</h1>
+            <p class="lead">${escapeHtml(ar ? p.intro_ar : p.intro_en)}</p>
+          </div>
+          <button type="button" class="ss-tts-btn" data-tts-btn="dsCatHead">${ar ? '🔊 استماع للمسار' : '🔊 Listen to Track'}</button>
+        </div>
       </div></section>
       <section class="section"><div class="wrap">
         <div class="filters">
@@ -2279,6 +2475,127 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
   }
 
   /* Dedicated Full Topic Detail Page: #/disability-support/<key>/<idx> — EXACT SAME RICH DEPTH AS KNOWLEDGE HUB */
+  const FS_DS_RESEARCH = {
+    'learning/0': { h: [["افهم الموقف", "الأصوات والأضواء والزحام قد تتراكم حتى يصعب التفكير أو الكلام."], ["خطوات عملية", "اعرف محفزاتك، واستخدم سدادات أو سماعات عازلة، واخرج لمكان هادئ مبكرًا قبل الانهيار."], ["جملة أو سؤال يساعدك", "«محتاج خمس دقائق في مكان هادي»."], ["دور الأسرة", "قللوا المثيرات ولا تكثروا الأسئلة وقتها."]], s: [] },
+    'learning/3': { h: [["افهم الموقف", "سنوات النقد قد تجعلك تصف الصعوبة بأنها غباء أو كسل، وهذا غير صحيح."], ["خطوات عملية", "لاحظ الجملة القاسية، واستبدلها بوصف دقيق، وسجّل ثلاث نقاط قوة."], ["جملة أو سؤال يساعدك", "«دي مهارة صعبة عليّ، مش دليل إني فاشل»."], ["دور الأسرة", "انتقدوا السلوك لا الشخص."]], s: [] },
+    'learning/4': { h: [["افهم الموقف", "المشاعر قد تأتي سريعة وقوية، ويمكن بناء مساحة قبل الرد."], ["خطوات عملية", "توقف، وتنفس، وابتعد دقيقة، وأجّل الرسائل الغاضبة. لو تكرر ضرر أو خطر فاطلب مختصًا."], ["جملة أو سؤال يساعدك", "«هرد عليك بعد شوية»."], ["دور الأسرة", "اهدؤوا أنتم أولًا وناقشوا لاحقًا."]], s: [] },
+    'learning/5': { h: [["افهم الموقف", "الروتين المرن يعطي ثباتًا دون ملل."], ["خطوات عملية", "ثبت ثلاث محطات: الصحيان والأكل والنوم، وغيّر ترتيب ما بينها، وضع قائمة مرئية."], ["جملة أو سؤال يساعدك", "ما الحد الأدنى لليوم الصعب؟"], ["دور الأسرة", "ذكّروا بلطف دون محاضرات."]], s: [] },
+    'learning/6': { h: [["افهم الموقف", "محاولة الظهور مثل الآخرين طوال الوقت مرهقة."], ["خطوات عملية", "اختر أماكن وأشخاصًا ترتاح معهم، واسمح لنفسك بالحركة أو الصمت، وحدد وقت المغادرة."], ["جملة أو سؤال يساعدك", "«أنا بركز أحسن وأنا بتحرك»."], ["دور الأسرة", "لا تجبروه على التواصل البصري."]], s: [] },
+    'learning/7': { h: [["افهم الموقف", "الاستعداد المقسّم يقلل قلق الامتحان والعرض."], ["خطوات عملية", "وزع المادة على أيام، وحل أسئلة سابقة، وتدرب بصوت عال، واطلب وقتًا إضافيًا مبكرًا إن كانت جهتك تتيحه."], ["جملة أو سؤال يساعدك", "ما أول سؤال أقدر أجاوبه؟"], ["دور الأسرة", "وفروا نومًا وأكلًا ولا تزيدوا الضغط."]], s: [] },
+    'learning/8': { h: [["افهم الموقف", "لكل عقل سرعة وطريقة، والمقارنة لا تكشف قدرتك."], ["خطوات عملية", "راقب متى وكيف تفهم أفضل، وجرّب طريقة واحدة أسبوعًا ثم قيّم."], ["جملة أو سؤال يساعدك", "متى شعرت آخر مرة أني فهمت بسهولة؟"], ["دور الأسرة", "اسألوه ما الذي يساعده."]], s: [] },
+    'learning/9': { h: [["افهم الموقف", "التركيز الشديد قد يكون قوة، وقد ينسيك الأكل والنوم."], ["خطوات عملية", "اضبط منبهًا خارجيًا، وضع ماء بجانبك، واكتب أين توقفت قبل القيام."], ["جملة أو سؤال يساعدك", "ما الذي أجلته وأنا مندمج؟"], ["دور الأسرة", "نبهوه قبل الانتقال بعشر دقائق."]], s: [] },
+    'learning/10': { h: [["افهم الموقف", "المؤقت المرئي يجعل الوقت شيئًا تراه."], ["خطوات عملية", "استخدم ساعة رملية أو مؤقتًا دائريًا، وقدّر مدة المهمة ثم قارنها بالواقع."], ["جملة أو سؤال يساعدك", "كم تأخذ المهمة فعلًا؟"], ["دور الأسرة", "استخدموا المؤقت معه كمساعد لا كعقاب."]], s: [] },
+    'learning/11': { h: [["افهم الموقف", "صعوبة البدء ليست دائمًا قلة رغبة، فقد تكون المهمة غامضة أو كبيرة."], ["خطوات عملية", "اجعل الخطوة صغيرة جدًا: افتح الملف فقط. اشتغل بجانب شخص، وابدأ بدقيقتين."], ["جملة أو سؤال يساعدك", "ما أول حركة بإيدي؟"], ["دور الأسرة", "اجلسوا معه في البداية."]], s: [] },
+    'learning/12': { h: [["افهم الموقف", "قد يبدو النقد أو التجاهل رفضًا كاملًا ويؤلم بشدة."], ["خطوات عملية", "انتظر قبل الرد، وافصل بين الملاحظة وقيمتك، واسأل عن المقصود."], ["جملة أو سؤال يساعدك", "«تقصد الشغل كله ولا الجزء ده؟»"], ["دور الأسرة", "ابدؤوا بالإيجابي وكونوا محددين."]], s: [] },
+    'learning/13': { h: [["افهم الموقف", "الخرائط الذهنية تربط الأفكار بصريًا."], ["خطوات عملية", "ضع العنوان في المنتصف، وفروعًا بألوان، وكلمة لكل فرع، ثم اشرحها بصوتك من الذاكرة."], ["جملة أو سؤال يساعدك", "هل أقدر أشرح الخريطة دون الكتاب؟"], ["دور الأسرة", "كونوا جمهورًا للشرح."]], s: [] },
+    'learning/14': { h: [["افهم الموقف", "كثرة الأشياء أمامك تسحب انتباهك."], ["خطوات عملية", "اترك على المكتب ما تحتاجه الآن، وصندوقًا للمؤجل، وثلاث دقائق ترتيب آخر اليوم."], ["جملة أو سؤال يساعدك", "ما الذي يشتتني الآن؟"], ["دور الأسرة", "رتبوا معه لا بدلًا منه."]], s: [] },
+    'learning/15': { h: [["افهم الموقف", "التقنية تعوض جزءًا من عبء الكتابة والقراءة."], ["خطوات عملية", "جرب القراءة الصوتية والإملاء والتدقيق، وراجع النص بالسماع، وانتبه لأخطاء التطبيقات في العربية."], ["جملة أو سؤال يساعدك", "أي مهمة تستهلك أكثر وقتي؟"], ["دور الأسرة", "الأداة ليست غشًا في الاستخدام المسموح."]], s: [] },
+    'learning/16': { h: [["افهم الموقف", "نشاط الأفكار ليلًا يؤخر النوم."], ["خطوات عملية", "ثبت الصحيان، واكتب ما يشغلك قبل النوم، وأبعد الشاشات، وقلل الكافيين. أرق مستمر أو شخير شديد يحتاج طبيبًا."], ["جملة أو سؤال يساعدك", "ما الذي يمكن تأجيله للصبح؟"], ["دور الأسرة", "هيئوا هدوءًا في البيت."]], s: [] },
+    'learning/17': { h: [["افهم الموقف", "المهارات الاجتماعية تُتعلم، والحدود جزء منها."], ["خطوات عملية", "تدرب على موقف واحد، وانتظر دورك بملاحظة الوقفة، وقل لا باختصار."], ["جملة أو سؤال يساعدك", "«مش هقدر المرة دي، شكرًا»."], ["دور الأسرة", "احترموا رفضه حتى يثق فيه."]], s: [] },
+    'learning/18': { h: [["افهم الموقف", "البيئة المناسبة تظهر قوتك."], ["خطوات عملية", "اكتب ما ينشطك وما يستنزفك، وجرب تدريبًا قصيرًا، واسأل عن المرونة والهدوء ووضوح المهام."], ["جملة أو سؤال يساعدك", "أين نجحت قبل كده ولماذا؟"], ["دور الأسرة", "اقترحوا دون فرض تخصص."]], s: [] },
+    'learning/19': { h: [["افهم الموقف", "الكمالية قد تمنعك من التسليم وتخفي تقدمك."], ["خطوات عملية", "حدد معنى «كفاية» قبل البدء، وسلّم مسودة، وسجل إنجازًا صغيرًا يوميًا."], ["جملة أو سؤال يساعدك", "هل التعديل ده هيفرق فعلًا؟"], ["دور الأسرة", "احتفوا بالمحاولة لا الدرجة فقط."]], s: [] },
+    'hearing/0': { h: [["افهم الموقف", "الاستماع مع ضعف السمع جهد ذهني متواصل، فالتعب آخر اليوم ليس كسلًا."], ["خطوات عملية", "خذ استراحات هادئة قصيرة، واجلس بعيدًا عن الضوضاء، واستخدم الترجمة المكتوبة، ووزّع المكالمات الثقيلة."], ["جملة أو سؤال يساعدك", "«محتاج عشر دقائق هدوء وهرجع»."], ["دور الأسرة", "تكلموا واحدًا واحدًا وأطفئوا التلفزيون وقت الحديث."]], s: [] },
+    'hearing/1': { h: [["افهم الموقف", "التواصل الواضح مسؤولية الطرفين، وليس عليك وحدك."], ["خطوات عملية", "اطلب من المتحدث مواجهتك، وأن يعيد بصيغة أخرى، واكتب الأسماء والأرقام للتأكيد."], ["جملة أو سؤال يساعدك", "«ممكن تقولها بطريقة تانية وأنت باصصلي؟»"], ["دور الأسرة", "لا تقولوا «مش مهم» حين يطلب الإعادة."]], s: [] },
+    'hearing/2': { h: [["افهم الموقف", "الحديث السريع المتداخل قد يجعلك حاضرًا بجسمك فقط."], ["خطوات عملية", "اختر مقعدًا ترى منه الوجوه، واتفق مع شخص ينبهك لتغير الموضوع، واقترح دورًا في الكلام."], ["جملة أو سؤال يساعدك", "«إحنا بنتكلم عن إيه دلوقتي؟»"], ["دور الأسرة", "لخّصوا له الموضوع وأشركوه بلغته المفضلة."]], s: [] },
+    'hearing/3': { h: [["افهم الموقف", "الترجمة النصية تقلل جهد التخمين."], ["خطوات عملية", "فعّل الترجمة في الفيديو، وجرّب التفريغ الفوري في الهاتف، وتذكّر أنه قد يخطئ في الأسماء والأرقام."], ["جملة أو سؤال يساعدك", "أين أحتاج النص أكثر في يومي؟"], ["دور الأسرة", "شغلوا الترجمة للجميع."]], s: [] },
+    'hearing/4': { h: [["افهم الموقف", "الاجتماعات الجماعية صعبة دون تنظيم، لا دون كفاءة."], ["خطوات عملية", "اطلب جدول الأعمال مسبقًا، وكاميرات مفتوحة، وترجمة، ومحضرًا مكتوبًا."], ["جملة أو سؤال يساعدك", "«المحضر المكتوب هيخليني أتابع كل القرارات»."], ["دور الأسرة", "شجعوه على طلب التسهيل."]], s: [] },
+    'hearing/5': { h: [["افهم الموقف", "كثير من الصم يرون الصمم هوية وثقافة ولغة إشارة، ولكل شخص حق تعريف نفسه."], ["خطوات عملية", "تعرف على مجتمع الصم، وتعلم أو طور لغة الإشارة، واختر طريقة تواصلك دون ذنب."], ["جملة أو سؤال يساعدك", "ما الذي يجعلني فخورًا بنفسي؟"], ["دور الأسرة", "تعلموا لغة الإشارة معه."]], s: [] },
+    'hearing/6': { h: [["افهم الموقف", "أي تغير مفاجئ في السمع، خصوصًا في أذن واحدة، حالة عاجلة."], ["خطوات عملية", "توجه للطبيب أو الطوارئ في نفس اليوم ولا تنتظر أن يزول. بعدها اطلب دعمًا للقلق."], ["جملة أو سؤال يساعدك", "«سمعي اتغير فجأة ومحتاج كشف النهارده»."], ["دور الأسرة", "رافقوه واكتبوا له كلام الطبيب."]], s: [] },
+    'hearing/7': { h: [["افهم الموقف", "الطفل يحتاج لغة كاملة مبكرًا وشعورًا بالانتماء."], ["خطوات عملية", "تابعوا مع أخصائي سمع، ونسقوا مع المدرسة، واسألوه عن يومه، وعرفوه بأقران مثله، وراقبوا الانسحاب أو التنمر."], ["جملة أو سؤال يساعدك", "«إيه أسهل وأصعب حاجة النهارده؟»"], ["دور الأسرة", "تواصلوا معه بالطريقة التي يفهمها، لا التي تريحكم فقط."]], s: [] },
+    'hearing/9': { h: [["افهم الموقف", "من حقك الحصول على المعلومة بصورة تفهمها، خصوصًا في العلاج والمال."], ["خطوات عملية", "اطلب الكتابة أو مترجم إشارة مسبقًا، ولا توقع على ما لم تفهمه، واحتفظ بنسخة."], ["جملة أو سؤال يساعدك", "«من فضلك اكتبلي ده قبل ما أوقع»."], ["دور الأسرة", "ساعدوه دون أن تقرروا بدلًا منه."]], s: [] },
+    'hearing/10': { h: [["افهم الموقف", "التكيف مع السماعة يحتاج وقتًا لأن المخ يعتاد أصواتًا جديدة."], ["خطوات عملية", "ابدأ بمكان هادئ، وزد ساعات الاستخدام حسب إرشاد المختص، وارجع لضبطها. ألم أو إفرازات تحتاج طبيبًا."], ["جملة أو سؤال يساعدك", "ما الصوت الذي أزعجني اليوم؟"], ["دور الأسرة", "لا تتوقعوا سمعًا طبيعيًا فورًا."]], s: [] },
+    'hearing/11': { h: [["افهم الموقف", "العلاقة القوية تقوم على اتفاق واضح على طريقة التواصل."], ["خطوات عملية", "تحدثا وجهًا لوجه في ضوء جيد، واتفقا على إشارة للتوقف، ولا تناقشا الخلاف من غرفة لأخرى."], ["جملة أو سؤال يساعدك", "«عايز أفهمك، خلينا نقعد قصاد بعض»."], ["دور الأسرة", "يتعلم الشريك إشارات أو طرقًا بصرية."]], s: [] },
+    'hearing/12': { h: [["افهم الموقف", "التنبيهات المرئية والاهتزازية تزيد أمانك واستقلالك."], ["خطوات عملية", "ركب كاشف دخان بضوء أو هزاز، ومنبه اهتزاز، وإشعارًا ضوئيًا لجرس الباب، واختبرها دوريًا."], ["جملة أو سؤال يساعدك", "هل سأنتبه للحريق وأنا نائم؟"], ["دور الأسرة", "ضعوا خطة إخلاء وشخصًا مسؤولًا عن تنبيهه."]], s: [] },
+    'hearing/13': { h: [["افهم الموقف", "السخرية خطأ من فاعلها وليست ذنبك."], ["خطوات عملية", "سمِّ السلوك بهدوء، ووثق المتكرر، وأبلغ المدرسة أو العمل."], ["جملة أو سؤال يساعدك", "«الكلام ده مش مقبول»."], ["دور الأسرة", "صدقوه وتابعوا الشكوى."]], s: [] },
+    'hearing/14': { h: [["افهم الموقف", "الإرهاق بعد الدراسة أو الاجتماع نتيجة تركيز طويل."], ["خطوات عملية", "خطط لربع ساعة بلا كلام، واطلب الملخص بدل إعادة الاستماع، ولا تحجز اجتماعات متتالية."], ["جملة أو سؤال يساعدك", "كم بقي من طاقتي؟"], ["دور الأسرة", "أجلوا النقاشات المهمة حتى يرتاح."]], s: [] },
+    'hearing/15': { h: [["افهم الموقف", "اختيار التخصص يبدأ من ميولك، ثم التسهيلات المتاحة."], ["خطوات عملية", "اسأل الجامعة أو مركز التدريب عن مترجم الإشارة والملاحظات المكتوبة وطريقة الامتحان قبل التقديم."], ["جملة أو سؤال يساعدك", "ما الذي أحب تعلمه فعلًا؟"], ["دور الأسرة", "لا تحصروه في تخصصات معينة."]], s: [] },
+    'hearing/16': { h: [["افهم الموقف", "الصداقة تحتاج صبرًا على التواصل من الطرفين."], ["خطوات عملية", "انضم لنشاط بصري أو رياضي، وقابل أشخاصًا داخل مجتمع الصم وخارجه، وابدأ بمجموعات صغيرة."], ["جملة أو سؤال يساعدك", "«نتقابل في مكان هادي ونوره كويس؟»"], ["دور الأسرة", "شجعوا الزيارات والأنشطة."]], s: [] },
+    'hearing/17': { h: [["افهم الموقف", "الطوارئ تحتاج تجهيزًا قبل حدوثها."], ["خطوات عملية", "احفظ بطاقة فيها أنك أصم أو ضعيف سمع وأرقام قريبين وحالتك الصحية، ورسالة جاهزة بموقعك لشخص يتصل بالإسعاف 123."], ["جملة أو سؤال يساعدك", "«أنا لا أسمع، اكتب لي من فضلك»."], ["دور الأسرة", "اتفقوا على من يتصل ومن يصل أولًا."]], s: [] },
+    'hearing/18': { h: [["افهم الموقف", "قراءة الشفاه لا تنقل كل الكلام لأن أصواتًا كثيرة تتشابه على الفم."], ["خطوات عملية", "اطلب ضوءًا على وجه المتحدث ووضوحًا بلا صراخ، واستعن بالكتابة دون حرج."], ["جملة أو سؤال يساعدك", "«مش واضحة، اكتبها لي»."], ["دور الأسرة", "لا تغطوا الفم ولا تبالغوا في حركة الشفاه."]], s: [] },
+    'hearing/19': { h: [["افهم الموقف", "عدم سماع ما حولك ليلًا قد يقلقك، وخلع السماعة قد يزيد ذلك."], ["خطوات عملية", "استخدم منبهات اهتزازية وضوء ليلي، وثبت موعد النوم، وأبعد الهاتف مع إبقاء تنبيه الطوارئ."], ["جملة أو سؤال يساعدك", "ما الذي يطمئنني قبل النوم؟"], ["دور الأسرة", "اتفقوا على طريقة لطيفة لإيقاظه."]], s: [] },
+    'visual/1': { h: [["افهم الموقف", "المكان غير المألوف يستهلك تركيزك لأنك تبني خريطته أثناء الحركة."], ["خطوات عملية", "اسأل عن المدخل والمعالم قبل الذهاب، وتدرّب مع أخصائي توجّه وحركة، واستخدم العصا أو تطبيق الملاحة، وخذ وقتًا إضافيًا."], ["جملة أو سؤال يساعدك", "«ممكن توصفلي المكان من عند الباب؟»"], ["دور الأسرة", "صفوا الاتجاهات بوضوح (يمينك، شمالك) بدل «هنا» و«هناك»."]], s: [] },
+    'visual/2': { h: [["افهم الموقف", "تغيّر البصر، تدريجيًا أو فجأة، قد يصاحبه حزن وخوف. وقد يرى بعض من فقدوا جزءًا من بصرهم صورًا غير حقيقية (متلازمة شارل بونيه)، وهي ليست بالضرورة مرضًا نفسيًا."], ["خطوات عملية", "أخبر طبيب العيون بأي رؤى أو تغيرات، واطلب تأهيلًا لضعف البصر، وتعلّم مهارة واحدة كل أسبوع. أي تغير مفاجئ يحتاج طوارئ."], ["جملة أو سؤال يساعدك", "ما الذي ما زلت أريد فعله، وما الأداة التي توصلني له؟"], ["دور الأسرة", "لا تنكروا الخسارة ولا تتولوا كل شيء عنه."]], s: [] },
+    'visual/3': { h: [["افهم الموقف", "في التجمعات تفوتك الإشارات البصرية فتشعر أنك خارج الحديث."], ["خطوات عملية", "اطلب من الناس ذكر أسمائهم، واجلس قرب شخص مريح، وابدأ أنت بسؤال."], ["جملة أو سؤال يساعدك", "«قولوا أساميكم وأنتم بتتكلموا»."], ["دور الأسرة", "عرّفوا بالحاضرين وأخبروه حين يغادر أحد."]], s: [] },
+    'visual/4': { h: [["افهم الموقف", "قارئ الشاشة مهارة تحتاج تدريبًا، والبطء في البداية طبيعي."], ["خطوات عملية", "جرّب NVDA على الحاسوب، وTalkBack أو VoiceOver على الهاتف. تعلّم خمسة أوامر أولًا، وزد السرعة تدريجيًا."], ["جملة أو سؤال يساعدك", "ما المهمة اليومية التي سأتقنها أولًا؟"], ["دور الأسرة", "أرسلوا نصوصًا لا صورًا للنص، وأضيفوا وصفًا للصور."]], s: [] },
+    'visual/5': { h: [["افهم الموقف", "ضعف إدراك الضوء قد يربك الساعة البيولوجية لبعض المكفوفين."], ["خطوات عملية", "ثبّت موعد الاستيقاظ، وتعرّض لنور الصباح وتحرك، وقلل المنبهات مساءً، واستخدم منبهًا ناطقًا. استمرار الأرق يستدعي طبيب نوم."], ["جملة أو سؤال يساعدك", "هل موعد استيقاظي ثابت فعلًا؟"], ["دور الأسرة", "ساعدوا على روتين هادئ دون إيقاظ مفاجئ."]], s: [] },
+    'visual/6': { h: [["افهم الموقف", "الصوت يفتح أبوابًا واسعة: التسجيل والتعليق الصوتي والبودكاست والدراسة المسموعة."], ["خطوات عملية", "لخّص كل درس بصوتك، ونظم الملفات بأسماء واضحة، وجرّب مشروعًا صوتيًا قصيرًا."], ["جملة أو سؤال يساعدك", "ما الفكرة التي أحب أن يسمعها الناس؟"], ["دور الأسرة", "وفروا مكانًا هادئًا."]], s: [] },
+    'visual/7': { h: [["افهم الموقف", "الشفقة قد توحي بأنك عاجز، وقيمتك لا تحددها نظرة الآخرين."], ["خطوات عملية", "ارفض المساعدة غير المطلوبة بلطف، وتولَّ مسؤولية حقيقية، وسجّل ما تنجزه."], ["جملة أو سؤال يساعدك", "«شكرًا على اهتمامك، أنا متمكن»."], ["دور الأسرة", "عاملوه كراشد له رأي."]], s: [] },
+    'visual/8': { h: [["افهم الموقف", "ثبات أماكن الأشياء يحوّل الذاكرة واللمس إلى خريطة آمنة."], ["خطوات عملية", "خصص مكانًا لكل شيء، وضع علامات بارزة أو برايل، وأغلق الأبواب والأدراج أو افتحها بالكامل."], ["جملة أو سؤال يساعدك", "ما الشيء الذي أبحث عنه كثيرًا؟"], ["دور الأسرة", "أعيدوا كل شيء مكانه ولا تتركوا عوائق."]], s: [] },
+    'visual/9': { h: [["افهم الموقف", "الانتباه السمعي واللمسي يتحسن بالتدريب، وليس قدرة خارقة تلقائية."], ["خطوات عملية", "ميّز أصوات الشارع، وكرر المعلومات بصوتك، وقسّمها لمجموعات صغيرة."], ["جملة أو سؤال يساعدك", "ما ثلاثة أصوات تحدد مكاني الآن؟"], ["دور الأسرة", "قللوا الضوضاء أثناء تعلمه."]], s: [] },
+    'visual/10': { h: [["افهم الموقف", "التباين والإضاءة المناسبان يختلفان من عين لأخرى."], ["خطوات عملية", "جرّب خلفية داكنة أو فاتحة، ومصباحًا موجهًا، ونظارة تقلل الوهج، وتكبيرًا. اطلب تقييم ضعف بصر."], ["جملة أو سؤال يساعدك", "متى أرى بأوضح شكل؟"], ["دور الأسرة", "ميزوا حواف السلالم والأكواب بألوان متباينة."]], s: [] },
+    'visual/11': { h: [["افهم الموقف", "الفقدان المفاجئ صدمة، والذهول والإنكار والغضب ردود متوقعة."], ["خطوات عملية", "الأولوية للطوارئ الطبية فورًا. بعدها اقبل المساعدة مؤقتًا، واطلب دعمًا نفسيًا وتأهيلًا، وخذ يومًا بيوم."], ["جملة أو سؤال يساعدك", "من الشخص الذي أكلمه الليلة؟"], ["دور الأسرة", "ابقوا قريبين واسمعوا. أي كلام عن إيذاء النفس يستدعي مساعدة فورية."]], s: [] },
+    'visual/12': { h: [["افهم الموقف", "من حقك تعليم دون تمييز، وقانون 10 لسنة 2018 يؤكد ذلك."], ["خطوات عملية", "اطلب مبكرًا وكتابةً ما تحتاجه: مرافقًا للكتابة أو امتحانًا إلكترونيًا أو برايل أو وقتًا إضافيًا، وراجع لائحة جهتك."], ["جملة أو سؤال يساعدك", "«أحتاج الامتحان بصيغة أقدر أقرأها»."], ["دور الأسرة", "تابعوا الأوراق والمواعيد معه."]], s: [] },
+    'visual/13': { h: [["افهم الموقف", "القلق الاجتماعي يزيد حين لا ترى ردود الوجوه."], ["خطوات عملية", "حضّر طريقة طلب المساعدة: تمسك أنت ذراع المرشد. واسأل مباشرة بدل التخمين."], ["جملة أو سؤال يساعدك", "«خليني أمسك دراعك، وقولي لو فيه سلم»."], ["دور الأسرة", "اعرضوا الذراع ولا تسحبوه."]], s: [] },
+    'visual/14': { h: [["افهم الموقف", "الكتابة الصوتية والبرمجة بقارئ الشاشة مجالات ممكنة بالتدريب."], ["خطوات عملية", "تعلم اختصارات لوحة المفاتيح، واستخدم العناوين في المستندات، واحفظ نسخًا احتياطية، وراجع الإملاء الصوتي بالسماع."], ["جملة أو سؤال يساعدك", "ما الخطوة المتكررة التي يمكنني اختصارها؟"], ["دور الأسرة", "أرسلوا ملفات نصية قابلة للقراءة."]], s: [] },
+    'visual/15': { h: [["افهم الموقف", "حماية ما تبقى من البصر تحتاج متابعة طبية منتظمة."], ["خطوات عملية", "التزم بالقطرات والمواعيد، وخذ استراحات، وارمش، واحمِ عينك أثناء الأعمال الخطرة. ألم أو ومضات أو ظل مفاجئ يعني طوارئ."], ["جملة أو سؤال يساعدك", "متى موعد فحصي القادم؟"], ["دور الأسرة", "ذكّروه دون ضغط."]], s: [] },
+    'visual/16': { h: [["افهم الموقف", "الحركة ممكنة وتفيد المزاج والنوم."], ["خطوات عملية", "جرّب المشي مع مرشد، أو السباحة بحبل الحارة، أو الدراجة الثابتة، أو كرة الهدف. ابدأ بالتدريج."], ["جملة أو سؤال يساعدك", "أي نشاط كان سيمتعني؟"], ["دور الأسرة", "شاركوه كمرشد رياضي."]], s: [] },
+    'visual/17': { h: [["افهم الموقف", "ذوقك يظهر باللمس والقص والخامة والنصيحة التي تختارها أنت."], ["خطوات عملية", "رتب الملابس بمجموعات أو علامات، واستخدم تطبيق تعرف على الألوان، واسأل شخصًا صريحًا."], ["جملة أو سؤال يساعدك", "ما الذي أشعر فيه أني أنا؟"], ["دور الأسرة", "أعطوا رأيًا صادقًا دون فرض."]], s: [] },
+    'visual/18': { h: [["افهم الموقف", "طلب العين في مهمة دقيقة لا يلغي استقلالك."], ["خطوات عملية", "حدد المهام التي تحتاج مساعدة، وجرب تطبيقات الوصف مثل Be My Eyes، ولا تشارك بيانات حساسة مع غرباء."], ["جملة أو سؤال يساعدك", "من أثق به لقراءة الأوراق الخاصة؟"], ["دور الأسرة", "احفظوا خصوصيته واقرؤوا النص كما هو."]], s: [] },
+    'visual/19': { h: [["افهم الموقف", "صوتك أداة قيادة: الوضوح والإيقاع والإنصات."], ["خطوات عملية", "ابدأ بالفكرة الأساسية، وسجّل نفسك، واطلب رأيًا، وأدر الدور في النقاش بالأسماء."], ["جملة أو سؤال يساعدك", "«رأيك إيه يا أحمد؟»"], ["دور الأسرة", "أعطوه مساحة ليتكلم دون مقاطعة."]], s: [] },
+    'mobility/0': { h: [["افهم الموقف", "الإحباط أمام سلم أو باب ضيق رد طبيعي على عائق في المكان، وليس ضعفًا فيك."], ["خطوات عملية", "سمِّ الشعور، ثم افصل بين ما تغيّره الآن وما يحتاج شكوى أو طلبًا رسميًا. جهّز بديلًا للأماكن المتكررة، ووثّق العائق بصورة."], ["جملة أو سؤال يساعدك", "«المشكلة في تصميم المكان، وأنا من حقي أوصل»."], ["دور الأسرة", "اسألوا عن إتاحة المكان قبل الخروج، ولا تقللوا من ضيقه."]], s: [] },
+    'mobility/2': { h: [["افهم الموقف", "الاستقلالية لا تعني أن تفعل كل شيء وحدك، بل أن تقرر أنت متى وكيف تتلقى المساعدة."], ["خطوات عملية", "اكتب ثلاث قوائم: أعمله وحدي، أحتاج فيه مساعدة، أختار تفويضه. اشرح طريقة المساعدة قبل أن تبدأ."], ["جملة أو سؤال يساعدك", "«شكرًا، هقدر لوحدي. لو احتجت هقولك»."], ["دور الأسرة", "اسألوا قبل المساعدة، ولا تحركوا الكرسي أو العكاز دون إذن."]], s: [] },
+    'mobility/3': { h: [["افهم الموقف", "بعد إصابة أو مرض قد تمر بصدمة وحزن وغضب وقبول، بلا ترتيب ثابت ولا موعد نهائي."], ["خطوات عملية", "ضع أهدافًا أسبوعية صغيرة مع فريق التأهيل. تعرّف على أشخاص مرّوا بتجربة مشابهة. اكتب ما بقي مهمًا لك."], ["جملة أو سؤال يساعدك", "ما الشيء الذي يهمني ويمكنني الوصول إليه بطريقة مختلفة؟"], ["دور الأسرة", "اسمعوا دون استعجال التفاؤل."]], s: [] },
+    'mobility/4': { h: [["افهم الموقف", "التوتر في مكان جديد طبيعي، خصوصًا حين لا تعرف مدى إتاحته."], ["خطوات عملية", "اسأل مسبقًا عن المدخل والمصعد والحمام. حضّر جملة تعريف قصيرة، واطلب التسهيلات كتابةً."], ["جملة أو سؤال يساعدك", "«أقدر أشتغل بكفاءة، ومحتاج مكتب في مكان سهل الوصول»."], ["دور الأسرة", "شجعوا التجربة ولا تتحدثوا بالنيابة عنه."]], s: [] },
+    'mobility/5': { h: [["افهم الموقف", "النظرات والأسئلة تقول شيئًا عن معرفة الناس، لا عن قيمتك. ولست ملزمًا بشرح حالتك."], ["خطوات عملية", "اختر مسبقًا ردًا من ثلاثة: إجابة مختصرة، أو تغيير الموضوع، أو رفض مهذب."], ["جملة أو سؤال يساعدك", "«ده موضوع خاص، خلينا في كلامنا»."], ["دور الأسرة", "لا تعتذروا عنه، واتركوا له اختيار الرد."]], s: [] },
+    'mobility/7': { h: [["افهم الموقف", "العلاقات تحمي الصحة النفسية، والعزلة قد تزيد حين تكون المواصلات والأماكن صعبة."], ["خطوات عملية", "تواصل مع شخص واحد أسبوعيًا. انضم لنشاط حول اهتمام تحبه. تحدث بوضوح مع شريكك عن الاحتياجات والحدود."], ["جملة أو سؤال يساعدك", "«نفسي أشوفكم، ممكن نختار مكان سهل أدخله؟»"], ["دور الأسرة", "اختاروا أماكن متاحة وادعوه دائمًا ودعوه يقرر."]], s: [] },
+    'mobility/8': { h: [["افهم الموقف", "عدم معرفة الطريق هو أكبر مصدر للقلق، والتخطيط يقلله."], ["خطوات عملية", "راجع المدخل والرصيف، واشحن الأداة المساعدة، واحفظ رقم شخص للطوارئ، وجهّز وسيلة رجوع بديلة."], ["جملة أو سؤال يساعدك", "ما أسوأ احتمال واقعي، وما خطتي له؟"], ["دور الأسرة", "اتفقوا على خطة دون منعه من الخروج."]], s: [] },
+    'mobility/9': { h: [["افهم الموقف", "الحركة بإعاقة قد تستهلك طاقة أكبر، فالإرهاق ليس كسلًا."], ["خطوات عملية", "رتّب مهامك: ضروري، مؤجل، مفوَّض. وزّع المجهود على الأسبوع، وخذ راحة قبل الانهيار، واجلس أثناء ما يمكن."], ["جملة أو سؤال يساعدك", "ما أهم شيء واحد اليوم؟"], ["دور الأسرة", "لا تفسروا الراحة تقاعسًا. وإرهاق جديد أو شديد يحتاج طبيبًا."]], s: [] },
+    'mobility/10': { h: [["افهم الموقف", "من حقك أن تفهم خطتك وتشارك في القرار."], ["خطوات عملية", "اكتب أهم ثلاثة أسئلة، وقائمة الأدوية، والتغيرات منذ آخر زيارة. اطلب إعادة الشرح ببساطة."], ["جملة أو سؤال يساعدك", "«ما البدائل؟ وما المتوقع؟ ومتى أرجع فورًا؟»"], ["دور الأسرة", "رافقوه إن طلب، ووجهوا الكلام إليه هو."]], s: [] },
+    'mobility/11': { h: [["افهم الموقف", "الكرسي أو العكاز أو الطرف الصناعي أداة حرية، وليس إعلان عجز."], ["خطوات عملية", "جرّبه في مكان مريح أولًا، واختر شكلًا يشبهك، وراجع المقاس مع المختص. ألم أو احمرار أو جرح مكان الأداة يحتاج مراجعة."], ["جملة أو سؤال يساعدك", "ماذا أصبحت أستطيع بفضله؟"], ["دور الأسرة", "لا تعلقوا سلبًا على شكله."]], s: [] },
+    'mobility/12': { h: [["افهم الموقف", "المقارنة بالماضي أو بالآخرين تتجاهل اختلاف الظروف."], ["خطوات عملية", "قارن نفسك بالشهر الماضي. سجّل إنجازًا واحدًا يوميًا. قلّل الحسابات التي تتركك محبطًا."], ["جملة أو سؤال يساعدك", "لو صديقي مكاني، ماذا كنت سأقول له؟"], ["دور الأسرة", "امدحوا المجهود دون مقارنة."]], s: [] },
+    'mobility/13': { h: [["افهم الموقف", "قانون 10 لسنة 2018 في مصر يحظر التمييز ضد ذوي الهمم، ويلزم أصحاب الأعمال المشمولين بنسبة 5% لتشغيلهم."], ["خطوات عملية", "استخرج بطاقة الخدمات المتكاملة، واطلب التسهيلات كتابةً، واحتفظ بنسخ. العمل عن بُعد يتم بالاتفاق. راجع النص الرسمي أو محاميًا في حالتك."], ["جملة أو سؤال يساعدك", "«التسهيل ده هيخليني أنجز شغلي بشكل أفضل»."], ["دور الأسرة", "ساعدوا في تجميع الأوراق."]], s: [] },
+    'mobility/14': { h: [["افهم الموقف", "القلق المالي مفهوم مع تكاليف العلاج والأدوات."], ["خطوات عملية", "اكتب التكاليف الضرورية، واسأل عن التأمين الصحي وبرامج الدعم الاجتماعي والجمعيات الموثوقة. خصص وقتًا أسبوعيًا للحسابات بدل التفكير طوال اليوم."], ["جملة أو سؤال يساعدك", "ما الخطوة الواحدة هذا الأسبوع؟"], ["دور الأسرة", "ناقشوا الميزانية معًا دون إشعاره أنه عبء."]], s: [] },
+    'mobility/15': { h: [["افهم الموقف", "ترتيب البيت يقلل السقوط والمجهود ويزيد استقلالك."], ["خطوات عملية", "وسّع الممرات، وأزل السجاد المنزلق والأسلاك، وضع الأشياء المستخدمة على ارتفاع مريح، وأضف مقابض في الحمام وإضاءة ليلية."], ["جملة أو سؤال يساعدك", "أين أتعب أو أتعثر أكثر؟"], ["دور الأسرة", "استشيروه قبل تغيير مكان أي شيء."]], s: [] },
+    'mobility/16': { h: [["افهم الموقف", "الحزن والغضب من القيود مشاعر مفهومة، والمهم ألا تبقى وحدك معها."], ["خطوات عملية", "خذ أنفاسًا بطيئة، واكتب ما حدث، وتحرك أو ابتعد دقائق، وكلّم شخصًا تثق به. إذا استمر الحزن أكثر من أسبوعين أو أثر على نومك وأكلك فاطلب مختصًا."], ["جملة أو سؤال يساعدك", "ما الذي يحتاجه هذا الشعور الآن؟"], ["دور الأسرة", "استمعوا بهدوء. أي كلام عن إيذاء النفس يستدعي مساعدة فورية."]], s: [] },
+    'mobility/17': { h: [["افهم الموقف", "الهواية تعطيك هوية ومتعة بعيدًا عن العلاج."], ["خطوات عملية", "اختر شيئًا: رسم رقمي، موسيقى، كتابة، زراعة على طاولة مرتفعة، رياضة معدّلة. ابدأ بعشر دقائق وعدّل الأدوات."], ["جملة أو سؤال يساعدك", "ما الذي كان يشدني وأنا صغير؟"], ["دور الأسرة", "وفروا الأداة واتركوا له الاختيار."]], s: [] },
+    'mobility/18': { h: [["افهم الموقف", "السفر والمناسبات تحتاج تحضيرًا كي تستمتع."], ["خطوات عملية", "أبلغ شركة السفر مبكرًا، وخذ أدويتك معك في حقيبة اليد، واسأل عن المكان، وحدد وقت راحة وجملة للمغادرة."], ["جملة أو سؤال يساعدك", "«هحضر ساعتين وبعدين أرتاح»."], ["دور الأسرة", "احترموا رغبته في المغادرة."]], s: [] },
+    'mobility/19': { h: [["افهم الموقف", "روتين بسيط يقلل القرارات ويمنحك إحساسًا بالتحكم."], ["خطوات عملية", "استيقظ في وقت ثابت، وافتح الشباك، واشرب ماء، وتحرك أو تمدد حسب قدرتك، واختر مهمة أساسية واحدة. جهّز ملابسك من الليل."], ["جملة أو سؤال يساعدك", "في يوم التعب: ما أصغر نسخة من روتيني؟"], ["دور الأسرة", "أعطوه وقته دون استعجال."]], s: [] },
+    'mobility/1': { h: [
+      ['الألم والنشاط', 'الألم المزمن هو ألم يستمر أو يتكرر لأكثر من 3 أشهر. الإرشادات تعتبر الحركة المناسبة من أهم وسائل التعامل معه، لأنها قد تقلل شدة الألم والإعاقة المرتبطة به وتحسّن القوة والمرونة والتحمّل.'],
+      ['ابدأ بالتدريج', 'اختر نشاطًا صغيرًا تقدر عليه في يوم سيئ، وزوّده ببطء. تجنّب دورة «المجهود الزائد في اليوم الجيد ثم الانهيار بعده».'],
+      ['دفتر الألم', 'سجّل أسبوعين: شدة الألم من 10، والنوم، والنشاط، والمزاج. خذه معك للطبيب.'],
+      ['الجانب النفسي', 'الألم يؤثر على المزاج والنوم والعكس صحيح. العلاج المعرفي السلوكي يساعد على التعايش، ولا يعني أن الألم «في دماغك».'],
+      ['اطلب الطبيب فورًا', 'ألم جديد مفاجئ وشديد، أو ضعف أو تنميل جديد، أو فقدان التحكم في البول أو الإخراج، أو حرارة مع الألم.']
+    ], s: [['الرابطة الدولية لدراسة الألم', 'https://www.iasp-pain.org/?p=4212']] },
+    'mobility/6': { h: [
+      ['كم من النشاط؟', 'للبالغين ومنهم ذوو الهمم: من 150 إلى 300 دقيقة أسبوعيًا من نشاط هوائي متوسط، أو 75 إلى 150 دقيقة من نشاط مرتفع الشدة، مع تمارين تقوية يومين على الأقل أسبوعيًا، حسب القدرة.'],
+      ['لو لا تقدر على الرقم', 'أي حركة أفضل من لا شيء، حتى 5 دقائق. قلّل الجلوس الطويل قدر استطاعتك.'],
+      ['أمثلة', 'دفع الكرسي المتحرك، السباحة أو تمارين الماء، أشرطة المقاومة، الأوزان اليدوية الخفيفة.'],
+      ['الفائدة النفسية', 'النشاط المنتظم يساعد على تقليل أعراض القلق والاكتئاب وتحسين صحة القلب والمخ.'],
+      ['الأمان', 'استشر طبيبًا أو أخصائي علاج طبيعي لاختيار النوع والكمية المناسبين، وتوقف عند ألم في الصدر أو دوخة أو ضيق نفس غير معتاد.']
+    ], s: [['CDC', 'https://www.cdc.gov/physical-activity-basics/guidelines/chronic-health-conditions-and-disabilities.html'], ['WHO', 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/table/T4']] },
+    'visual/0': { h: [
+      ['ما هو إجهاد العين الرقمي؟', 'أعراض من طول استخدام الشاشات: زغللة، جفاف أو حرقان، صداع، وألم في الرقبة والكتفين. غالبًا مؤقت ويتحسن بتغيير العادات.'],
+      ['قاعدة 20-20-20', 'كل 20 دقيقة انظر لشيء على بعد حوالي 6 أمتار لمدة 20 ثانية. ولو عندك ضعف بصر شديد، أغمض عينيك أو استخدم قارئ الشاشة في هذه الاستراحة.'],
+      ['الرمش', 'نرمش أقل أمام الشاشة. ارمش بوعي، واسأل الطبيب عن الدموع الصناعية.'],
+      ['ضبط المكان', 'الشاشة أسفل مستوى العين قليلًا، بلا انعكاسات، مع تكبير الخط والتباين المناسب. وخذ 15 دقيقة راحة كل ساعتين.'],
+      ['اطلب الطبيب فورًا', 'فقدان مفاجئ للنظر، ومضات ضوئية، ظل أو ستارة على الرؤية، أو ألم شديد في العين.']
+    ], s: [['Cleveland Clinic', 'https://my.clevelandclinic.org/health/diseases/24802-computer-vision-syndrome'], ['AOA', 'https://www.aoa.org/AOA/Documents/Practice%20Management/Patient%20and%20Community%20Education%20Downloads/Q23_DigitalEyeStrain_Flyer_Flat.pdf']] },
+    'hearing/8': { h: [
+      ['ما هو الطنين؟', 'سماع صوت (صفير أو أزيز) بلا مصدر خارجي، وقد يصاحب ضعف السمع. كثيرون يتعلمون العيش معه جيدًا.'],
+      ['العلاج النفسي المثبت', 'إرشادات NICE تدعم العلاج المعرفي السلوكي، والمعرفي القائم على اليقظة، وعلاج القبول والالتزام لتقليل الضيق من الطنين. هدفها تقليل أثره، لا وعد باختفائه.'],
+      ['مساعدة ذاتية', 'تمارين استرخاء، وكتب المساعدة الذاتية، وتقييم السمع لأن علاج ضعف السمع قد يساعد.'],
+      ['اطلب الطبيب فورًا', 'طنين مع أعراض عصبية مفاجئة كضعف في الوجه. وراجع بسرعة لو فقدت السمع فجأة، أو كان الطنين نابضًا مع القلب أو في أذن واحدة، أو سبّب لك ضيقًا شديدًا.']
+    ], s: [['NICE NG155', 'https://www.nice.org.uk/guidance/NG155/chapter/recommendations']] },
+    'learning/1': { h: [
+      ['ما هو عسر القراءة؟', 'اختلاف تعلّم مدى الحياة يؤثر أساسًا على القراءة والكتابة، وقد يمتد للتنظيم والذاكرة. تقدّر الجمعية البريطانية انتشاره بحوالي 10%. وليس دليلًا على قلة الذكاء.'],
+      ['تسهيل النصوص', 'جمل قصيرة وكلمات بسيطة، فقرات غير مزدحمة، صيغة المبني للمعلوم، وتجنّب النفي المزدوج.'],
+      ['أدوات', 'تحويل النص لصوت، والإملاء الصوتي، واستلام المواد قبل المحاضرة أو الاجتماع.'],
+      ['التقييم', 'لو الصعوبة تعطل الدراسة أو العمل، اطلب تقييمًا من أخصائي مؤهل.']
+    ], s: [['NHS', 'https://www.nhs.uk/conditions/dyslexia-in-adults/'], ['British Dyslexia Association', 'https://cdn.bdadyslexia.org.uk/uploads/documents/Downloadable-Guides/British-Dyslexia-Association-Guide-for-Employers.pdf']] },
+    'learning/2': { h: [
+      ['مهم', 'التشتت والتسويف لا يعنيان وحدهما اضطراب فرط الحركة وتشتت الانتباه؛ التشخيص يحتاج متخصصًا.'],
+      ['قسّم المهمة', 'اكتب أول خطوة تأخذ 5 دقائق فقط، ثم اضبط مؤقتًا (25 دقيقة شغل و5 راحة، أو أقل).'],
+      ['حركة ويقظة', 'استراحات حركة قصيرة وتمارين يقظة ذهنية قد تساعد.'],
+      ['دعم مهني', 'العلاج المعرفي السلوكي أو اليقظة قد يفيدان البالغين المشخّصين، ويقرر الطبيب مدى الحاجة لعلاج دوائي.']
+    ], s: [['NHS', 'https://www.nhs.uk/conditions/adhd-adults/']] }
+  };
+  function dsResearch(key, idx, ar){
+    const d = FS_DS_RESEARCH[key + '/' + idx];
+    if (!d || !ar) return '';
+    return '<div class="card" dir="rtl" style="margin-bottom:1.2rem"><h2>' + (d.s.length ? 'معلومات موسّعة مع مصادرها' : 'دليل موسّع (إرشادات عامة)') + '</h2>' + d.h.map(x => '<h3 style="margin-top:1rem">' + x[0] + '</h3><p>' + x[1] + '</p>').join('') + (d.s.length ? '<p style="margin-top:1rem"><strong>المصادر:</strong> ' : '') + d.s.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' ↗</a>').join(' • ') + (d.s.length ? '</p>' : '') + '</div>';
+  }
+
   function renderDisabilityTopicPage(key, rawIdx){
     const ar = lang === 'ar';
     const validKey = FS_A11Y_PILLARS[key] ? key : 'mobility';
@@ -2312,7 +2629,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       <section class="phead"><div class="wrap">
         <div class="crumb">
           <a href="#/">${ar ? 'الرئيسية' : 'Home'}</a> /
-          <a href="#/disability-support">${ar ? 'دعم ذوي الإعاقة' : 'Disability Support'}</a> /
+          <a href="#/disability-support">${ar ? 'دعم ذوي الهمم' : 'Disability Support'}</a> /
           <a href="#/disability-support/${validKey}">${escapeHtml(catLabel)}</a> /
           <span>${escapeHtml(title)}</span>
         </div>
@@ -2355,7 +2672,8 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
             <h2>${ar ? 'الخطوات العملية الفورية' : 'Immediate Practical Steps'}</h2>
             <ul class="fs-ds-steps">${steps.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
           </section>
-          ${tip ? `<section class="tsec" id="sec-ds-tip">
+          ${tip ? `${dsResearch(validKey, idx, ar)}
+<section class="tsec" id="sec-ds-tip">
             <div class="callout">
               <h3>💡 ${ar ? 'رسالة طمأنة ومبدأ أساسي' : 'Key Grounding Reminder'}</h3>
               <p>${escapeHtml(tip)}</p>
@@ -2477,15 +2795,15 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
     <section class="sec"><div class="wrap center">
       <span class="eyebrow" style="color:var(--royal)">${t('home.whyEyebrow')}</span>
       <h2 class="rv" style="--d:0.08s">${t('home.whyH2')}</h2>
-      <div class="grid g2" style="margin-top:2.4rem;max-width:860px;margin-inline:auto">
-        <div class="card rv" style="--d:0.16s"><div class="bignum">${t('home.stat1Num')}</div><p style="margin-top:.6rem">${t('home.stat1Text')}</p></div>
+      <div class="ss-stats">
+        <div class="card rv" style="--d:0.16s"><div class="bignum">${t('home.stat1Num')}</div><div class="ss-people" aria-hidden="true">${'<i></i>'.repeat(8)}</div><p style="margin-top:.6rem">${t('home.stat1Text')}</p></div>
         <div class="card rv" style="--d:0.24s"><div class="bignum"><span data-count="970">970</span> ${t('home.stat2Word')}</div><p style="margin-top:.6rem">${t('home.stat2Text')}</p></div>
       </div>
       <p class="cite">${t('home.cite')}</p>
     </div></section>
     <section class="sec tabs-sec"><div class="wrap">
       <div class="center"><h2 class="rv" style="--d:0s">${t('home.featH2')}</h2></div>
-      <div class="grid g3" style="margin-top:2.4rem">
+      <div class="ss-feats">
         <div class="card hov rv" data-tilt style="--d:0.04s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="11" rx="3" width="6" x="9" y="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div><h3>${t('home.f1t')}</h3><p>${t('home.f1p')}</p></div>
         <div class="card hov rv" data-tilt style="--d:0.08s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg></div><h3>${t('home.f2t')}</h3><p>${t('home.f2p')}</p></div>
         <div class="card hov rv" data-tilt style="--d:0.12s"><div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24"><rect height="10" rx="3" width="14" x="5" y="11"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></div><h3>${t('home.f5t')}</h3><p>${t('home.f5p')}</p></div>
@@ -2495,14 +2813,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </div>
     </div></section>
     ${renderHomeAgeSection()}
-    <section class="sec"><div class="wrap">
-      <div class="center"><h2 class="rv" style="--d:0.1s">${t('home.howH2')}</h2></div>
-      <div class="grid g3 steps" style="margin-top:2.4rem">
-        <div class="step rv" style="--d:0s"><h3>${t('home.s1t')}</h3><p class="sub">${t('home.s1p')}</p></div>
-        <div class="step rv" style="--d:0.08s"><h3>${t('home.s2t')}</h3><p class="sub">${t('home.s2p')}</p></div>
-        <div class="step rv" style="--d:0.16s"><h3>${t('home.s3t')}</h3><p class="sub">${t('home.s3p')}</p></div>
-      </div>
-    </div></section>
+    
     ${renderHomeAiSection()}
 
     <section class="sec pc-pro-sec">
@@ -2720,7 +3031,7 @@ document.addEventListener('mouseover',label,{passive:true});document.addEventLis
       </div>
     </section>
     ${renderHomeIslamicSection()}
-    ${renderHomeDisabilitySection()}
+    ${renderHomePromos()}
     ${renderHomeUpdatesSection()}
     <section class="sec end-cta-sec">
       <div class="wrap">
@@ -6564,20 +6875,20 @@ function renderAssistant(){
     ];
     return `<section class="sec" id="homeAgeSection">
       <div class="wrap">
-        <div class="center" style="max-width:44rem;margin:0 auto 1.6rem">
+        <div class="center" style="max-width:60rem;margin:0 auto">
           <span class="eyebrow">${ar ? 'دعم نفسي مخصص لكل مرحلة' : 'Age-Tailored Psychological Support Guide'}</span>
           <h2>${ar ? 'دليل الصحة النفسية حسب المرحلة العمرية' : 'Age-Tailored Psychological Support Guide'}</h2>
           <p class="sub">${ar ? 'اضغط على أي مرحلة عمرية للدخول إلى قسم دليل الأعمار واستعراض المشاكل والحلول العملية والكتب المخصصة.' : 'Select any age stage to open the Age Guide with tailored challenges, practical solutions, and curated books.'}</p>
         </div>
-        <div class="grid g3" style="gap:1rem">
-          ${tabs.map(tb => `<a href="#/age-guide/${tb.k}" class="card hov" data-home-age-go="${tb.k}" style="text-align:start;text-decoration:none;color:inherit;display:block">
-            <div style="font-size:1.75rem;margin-bottom:.4rem">${tb.ico}</div>
+        <div class="ss-ages">
+          ${tabs.map(tb => `<a href="#/age-guide/${tb.k}" class="card hov" data-home-age-go="${tb.k}" style="text-decoration:none;color:inherit;display:block">
+            <div class="age-ico">${tb.ico}</div>
             <h3 style="margin:0 0 .35rem">${escapeHtml(tb.t)}</h3>
             <p style="margin:0 0 .7rem;font-size:.88rem;opacity:.88">${escapeHtml(tb.sub)}</p>
             <span style="font-size:.86rem;font-weight:700;color:var(--royal)">${ar ? 'افتح القسم ←' : 'Open section →'}</span>
           </a>`).join('')}
         </div>
-        <div class="center" style="margin-top:1.4rem">
+        <div class="center" style="margin-top:2.4rem">
           <a class="btn btn-primary" href="#/age-guide">${ar ? 'دخول قسم دليل الأعمار' : 'Explore Age Guide'}</a>
         </div>
       </div>
@@ -7887,7 +8198,7 @@ function renderAssistant(){
       if (!el) return '';
       const clone = el.cloneNode(true);
       clone.querySelectorAll('.ss-tts-btn, .ss-tts-bar, .kb-toc-drawer, .crumb, .k-cat, .pill, .eyebrow, .bm, .btn, button, nav, svg, style, script, input, select, textarea').forEach(n => n.remove());
-      const blocks = clone.querySelectorAll('h2, h3, h4, p, li, blockquote');
+      const blocks = clone.querySelectorAll('h1, h2, h3, h4, p, li, blockquote, .fs-a11y-ev-item');
       if (blocks.length){
         const lines = [];
         blocks.forEach(b => {
@@ -7940,14 +8251,14 @@ function renderAssistant(){
       const voices = __ssVoicesCache || [];
       if (!voices.length) return null;
       const exact = isAr
-        ? ['ar-eg', 'ar-sa', 'ar-ae', 'ar-xa', 'ar-001', 'ar-jo', 'ar-lb', 'ar']
+        ? ['ar-eg', 'ar-sa', 'ar-ae', 'ar-xa', 'ar-001', 'ar-jo', 'ar-lb', 'ar-ma', 'ar-dz', 'ar-tn', 'ar-kw', 'ar-qa', 'ar-bh', 'ar-om', 'ar-iq', 'ar-sy', 'ar-ye', 'ar-ps', 'ar-sd', 'ar-ly', 'ar']
         : ['en-us', 'en-gb', 'en'];
       for (const p of exact){
-        const hit = voices.find(v => v.lang && v.lang.toLowerCase().replace('_', '-').startsWith(p));
+        const hit = voices.find(v => v.lang && v.lang.toLowerCase().replace(/_/g, '-').startsWith(p));
         if (hit) return hit;
       }
       if (isAr){
-        const byName = voices.find(v => /arabic|عرب|tarik|laila|maged|hoda|shakir|salma|naayf|zeina/i.test(v.name || ''));
+        const byName = voices.find(v => /arabic|عرب|tarik|laila|maged|hoda|shakir|salma|naayf|zeina|amira|fatima|omar|hassan|zariyah|hamed/i.test(v.name || ''));
         if (byName) return byName;
       }
       return null;
@@ -7973,7 +8284,7 @@ function renderAssistant(){
 
       const textHasAr = /[\u0600-\u06FF]/.test(text);
       const useAr = textHasAr || ar;
-      const chunks = ssSplitSpeechChunks(text, 140);
+      const chunks = ssSplitSpeechChunks(text, useAr ? 80 : 140);
       if (!chunks.length){
         window.ssStopReadAloud();
         return;
@@ -7987,19 +8298,21 @@ function renderAssistant(){
             window.ssStopReadAloud();
             return;
           }
-          const q = chunks[idx++];
+          const q = chunks[idx++].trim();
+          if (!q){ nextAudio(); return; }
           const chunkIsAr = /[\u0600-\u06FF]/.test(q) || useAr;
           const tl = chunkIsAr ? 'ar' : 'en';
+          const enc = encodeURIComponent(q);
           const urls = [
-            'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + encodeURIComponent(q),
-            'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=' + tl + '&q=' + encodeURIComponent(q),
-            'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + encodeURIComponent(q)
+            'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + enc,
+            'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=' + tl + '&q=' + enc,
+            'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + enc
           ];
           const tryUrl = (ui) => {
             if (myToken !== __ssTtsQueueToken) return;
             if (ui >= urls.length){
               window.ssStopReadAloud();
-              if (typeof showToast === 'function') showToast(ar ? 'تعذر تشغيل الصوت العربي على هذا المتصفح. جرّب Chrome أو تأكد من الاتصال بالإنترنت.' : 'Could not play audio on this browser.');
+              if (typeof showToast === 'function') showToast(ar ? 'متصفحك لا يحتوي على صوت عربي مثبت، وتم حظر الصوت الأونلاين. جرّب Microsoft Edge أو ثبّت حزمة الصوت العربية في إعدادات الجهاز.' : 'Could not play audio on this browser.');
               return;
             }
             const aud = new Audio();
@@ -8020,7 +8333,7 @@ function renderAssistant(){
       __ssLoadVoices();
       const syncVoice = ssPickVoice(useAr);
 
-      // If no Arabic voice is installed on this device, play online Arabic TTS IMMEDIATELY inside user gesture
+      // If no Arabic voice is installed on this device, NEVER let an English voice read Arabic — play short-chunk online Arabic TTS immediately
       if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined' || (useAr && !syncVoice)){
         playAudioChunks(0);
         return;
@@ -8787,7 +9100,203 @@ function renderAssistant(){
       <div class="chap"><h2>📅 ${ar ? 'الفصل الرابع: خطة التطبيق العملي (7 أيام)' : 'Chapter 4: 7-Day Practical Plan'}</h2><ul>${(deepObj.weekPlan || []).map(d => `<li><strong>${escapeHtml(d[0])}:</strong> ${escapeHtml(d[1])}</li>`).join('')}</ul></div>
       <div class="chap"><h2>🔗 ${ar ? 'توثيق المصدر' : 'Source Attribution'}</h2><p>${ar ? 'المصدر الأصلي المعتمد:' : 'Primary Source:'} ${escapeHtml(srcTxt)}</p></div>
       <script>setTimeout(function(){ try{ window.print(); }catch(e){} }, 350);<' + '/script>
-    </body></html>`;
+    <style id="fs-nav-restored">
+/* ==========================================================================
+   Restored Original 2-Row Centered Pill Navbar + Ancient Egypt Section
+   ========================================================================== */
+@media (min-width: 1200px) {
+  html[lang] body header#mainNav.nav {
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+  html[lang] body header#mainNav .wrap {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: min(1460px, 98%) !important;
+    max-width: 1460px !important;
+    height: auto !important;
+    min-height: 88px !important;
+    margin: 0 auto !important;
+    padding: 8px 12px !important;
+    gap: 12px !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+  }
+  html[lang] body header#mainNav .logo {
+    order: 0 !important;
+    flex: 0 0 auto !important;
+    font-size: 1.2rem !important;
+  }
+  html[lang] body header#mainNav .nav-actions {
+    order: 2 !important;
+    flex: 0 0 auto !important;
+    gap: 6px !important;
+  }
+  html[lang] body header#mainNav .burger {
+    display: none !important;
+  }
+
+  /* Centered 2-row pill container */
+  html[lang] body header#mainNav .nav-links,
+  html[lang="ar"] body header#mainNav .nav-links,
+  html[lang="en"] body header#mainNav .nav-links {
+    order: 1 !important;
+    position: static !important;
+    transform: none !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-content: center !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 840px !important;
+    margin: 0 auto !important;
+    padding: 5px 8px !important;
+    gap: 6px 6px !important;
+    border-top: none !important;
+    border-radius: 14px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+  html[lang] body header#mainNav .nav-links .nav-br {
+    display: block !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Dark-navy rounded pill buttons matching the original screenshot */
+  html[lang] body header#mainNav .nav-links > a,
+  html[lang] body header#mainNav .nav-links > a:nth-child(n),
+  html[lang="ar"] body header#mainNav .nav-links > a:nth-child(n),
+  html[lang="en"] body header#mainNav .nav-links > a:nth-child(n) {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: auto !important;
+    min-width: max-content !important;
+    max-width: none !important;
+    height: 34px !important;
+    padding: 0 13px !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    background: rgba(15, 36, 86, 0.9) !important;
+    border: 1px solid rgba(125, 211, 252, 0.14) !important;
+    color: #eef4ff !important;
+    font-family: "Cairo", system-ui, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 12px -6px rgba(2, 8, 28, 0.55) !important;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+  }
+  html[lang="en"] body header#mainNav .nav-links > a,
+  html[lang="en"] body header#mainNav .nav-links > a:nth-child(n) {
+    font-size: 12px !important;
+    padding: 0 9.5px !important;
+    height: 32px !important;
+  }
+  html[lang] body header#mainNav .nav-links > a:hover {
+    background: rgba(29, 64, 138, 0.95) !important;
+    border-color: rgba(125, 211, 252, 0.42) !important;
+    color: #ffffff !important;
+    transform: translateY(-1px) !important;
+  }
+  html[lang] body header#mainNav .nav-links > a.on {
+    background: linear-gradient(180deg, rgba(20, 62, 108, 0.96), rgba(14, 48, 88, 0.96)) !important;
+    border-color: rgba(56, 189, 248, 0.52) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 18px -6px rgba(56, 189, 248, 0.55) !important;
+  }
+  html[lang] body header#mainNav .nav-links > a.on::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 2px !important;
+    transform: translateX(-50%) !important;
+    width: 62% !important;
+    height: 3px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #38bdf8, #93c5fd, #38bdf8) !important;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.9) !important;
+  }
+
+  /* Match hero/page-header top offset to the 2-row pill header height */
+  html[lang] body section.dark.hero {
+    padding-top: 122px !important;
+  }
+  html[lang] body main .phead {
+    padding-top: 126px !important;
+  }
+}
+
+/* Balanced tablet-laptop range (1024px - 1199px): clean wrapped pill rows */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  html[lang] body header#mainNav .nav-links {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 5px 6px !important;
+    padding: 6px 0 8px !important;
+    overflow: visible !important;
+  }
+  html[lang] body header#mainNav .nav-links .nav-br {
+    display: none !important;
+  }
+  html[lang] body header#mainNav .nav-links > a,
+  html[lang="ar"] body header#mainNav .nav-links > a,
+  html[lang="en"] body header#mainNav .nav-links > a {
+    height: 30px !important;
+    padding: 0 10px !important;
+    border-radius: 9px !important;
+    background: rgba(15, 36, 86, 0.9) !important;
+    border: 1px solid rgba(125, 211, 252, 0.14) !important;
+    color: #eef4ff !important;
+    font-size: 12px !important;
+  }
+  html[lang] body header#mainNav .nav-links > a.on {
+    background: linear-gradient(180deg, rgba(20, 62, 108, 0.96), rgba(14, 48, 88, 0.96)) !important;
+    border-color: rgba(56, 189, 248, 0.52) !important;
+    color: #ffffff !important;
+  }
+  html[lang] body header#mainNav .nav-links > a.on::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    left: 50% !important;
+    bottom: 2px !important;
+    transform: translateX(-50%) !important;
+    width: 60% !important;
+    height: 2.5px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(90deg, #38bdf8, #93c5fd, #38bdf8) !important;
+  }
+}
+
+/* Mobile & Tablet drawer (<= 1023px): keep break hidden */
+@media (max-width: 1023px) {
+  html[lang] body header#mainNav .nav-links .nav-br {
+    display: none !important;
+  }
+}
+</style>
+</body></html>`;
     const w = window.open('', '_blank');
     if (w){
       w.document.open();
@@ -9147,14 +9656,6 @@ function renderAssistant(){
     const arrIco = '<svg class="isl-arr" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     return `<section class="sec isl-pro-sec" style="padding-top:2.2rem;padding-bottom:2.2rem"><div class="wrap">
       <div class="isl-pro rv">
-        <svg class="isl-pro-pattern" aria-hidden="true" viewBox="0 0 160 160" fill="none">
-          <g stroke="currentColor" stroke-width="1.2" opacity=".45">
-            <rect x="44" y="44" width="72" height="72" rx="4"/>
-            <rect x="44" y="44" width="72" height="72" rx="4" transform="rotate(45 80 80)"/>
-            <circle cx="80" cy="80" r="24"/>
-            <circle cx="80" cy="80" r="56" stroke-dasharray="4 6"/>
-          </g>
-        </svg>
         <div class="isl-pro-head">
           <div class="isl-pro-copy">
             <span class="isl-pro-badge"><i aria-hidden="true"></i>${ar ? 'التكامل الإيماني والنفسي' : 'Faith & Psychological Integration'}</span>
@@ -9250,7 +9751,7 @@ function renderAssistant(){
             <h2>${ar ? 'لماذا Free Space مساحة حرة وآمنة للجميع؟' : 'Why Free Space Works for Everyone'}</h2>
             <p class="sub" style="max-width:720px;margin:.5rem auto 0">${ar ? 'دعم فني ونفسي مع متخصص بدون معرفة هويتك، سهولة استخدام، خصوصية مطلقة لا يراها حتى الأدمن، ومحتوى علمي موثّق.' : 'Anonymous specialist support, effortless usability, zero-admin-access privacy, and globally sourced content.'}</p>
           </div>
-          <div class="grid g3">
+          <div class="ss-why">
             ${items.map((it, idx) => `
               <a class="card hov rv ss-upd-card" href="${it.href}" style="--d:${(idx*0.05).toFixed(2)}s">
                 <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem">
@@ -10759,7 +11260,7 @@ function renderAssistant(){
       route === '/books' || route.startsWith('/book/') ||
       route === '/stories' || route.startsWith('/stories/') || route.startsWith('/story/') ||
       route === '/islamic-support' || route.startsWith('/islamic-support/') || route === '/parents' || route.startsWith('/parents/') ||
-      route === '/age-guide' || route.startsWith('/age-guide/') || route === '/my-age-guide' || route === '/disability-support' || route.startsWith('/disability-support/') ||
+      route === '/age-guide' || route.startsWith('/age-guide/') || route === '/my-age-guide' || route === '/ancient-egypt' || route === '/disability-support' || route.startsWith('/disability-support/') ||
       route === '/sessions-info' || route === '/sessions' || route === '/room' || route.startsWith('/room?')
     ));
     if (!show) { if (btn) btn.remove(); return; }
@@ -12262,53 +12763,19 @@ function renderAssistant(){
         #ssNavRevealBtn:hover{box-shadow:0 10px 28px rgba(2,8,28,.58),0 0 20px rgba(56,189,248,.45);border-color:#bae6fd;}
         #ssNavRevealBtn.show{transform:translateX(-50%) translateY(0);opacity:1;pointer-events:auto;}
         #ssNavRevealBtn svg{width:18px;height:18px;display:block;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;}
-        header.nav{
-          padding:.55rem 0!important;
-          background:linear-gradient(135deg,rgba(4,12,38,.97),rgba(2,7,24,.98))!important;
-          backdrop-filter:blur(14px)!important;
-          border-bottom:1px solid rgba(59,130,246,.28)!important;
-        }
-        header.nav .wrap.ss-nav-box{
-          width:min(1400px,96%)!important;height:auto!important;
-          padding:.6rem 1.25rem .55rem!important;
-          border-radius:18px!important;
-          background:linear-gradient(180deg,rgba(7,19,54,.96),rgba(4,11,34,.98))!important;
-          backdrop-filter:blur(16px)!important;
-          border:1.5px solid rgba(125,211,252,.52)!important;
-          box-shadow:0 12px 34px rgba(14,165,233,.26), inset 0 1px 0 rgba(186,230,253,.2)!important;
-          display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:.45rem!important;
-        }
-        header.nav .ss-nav-row1{
-          display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;width:100%!important;gap:1rem!important;
-        }
-        header.nav .logo.ss-brand-wordmark{flex-shrink:0!important;white-space:nowrap!important;display:inline-flex;align-items:center;gap:.55rem;}
-        header.nav .ss-brand-txt{
-          font-family:'Georgia','Times New Roman',serif!important;
-          font-size:1.68rem!important;font-weight:800!important;letter-spacing:.04em!important;
-          background:linear-gradient(90deg,#ffffff 0%,#bae6fd 55%,#38bdf8 100%);
-          -webkit-background-clip:text;-webkit-text-fill-color:transparent;
-          text-shadow:0 2px 16px rgba(56,189,248,.32);
-        }
-        header.nav .ss-nav-mid-controls{display:flex;align-items:center;gap:.65rem;flex-wrap:nowrap;}
-        header.nav .nav-actions.ss-nav-end-cta{gap:.5rem!important;flex-shrink:0!important;white-space:nowrap!important;display:flex;align-items:center;}
-        header.nav .nav-links{width:100%!important;display:flex!important;justify-content:space-between!important;align-items:center!important;flex-wrap:wrap!important;gap:.25rem .4rem!important;padding-top:.48rem;border-top:1px solid rgba(125,211,252,.28);}
-        header.nav .nav-links a{white-space:nowrap!important;flex-shrink:0!important;font-size:.9rem!important;font-weight:600!important;padding:.34rem .58rem!important;background:rgba(37,99,235,.28);color:#f0f9ff!important;}
-        header.nav .nav-links a:hover, header.nav .nav-links a.on{background:rgba(56,189,248,.34)!important;color:#fff!important;}
-        .phead, .page-hero{padding-top:clamp(8.2rem,11.5vw,9.4rem)!important;}
-        .hero{padding-top:clamp(6.15rem,8.4vw,6.85rem)!important;padding-bottom:clamp(1.6rem,3vw,2.4rem)!important;min-height:auto!important;overflow:hidden!important;}
+        .phead, .page-hero{padding-top:clamp(7.4rem,10.2vw,8.6rem)!important;}
+        .hero{padding-top:clamp(6.8rem,8.8vw,7.4rem)!important;padding-bottom:clamp(1.6rem,3vw,2.4rem)!important;min-height:auto!important;overflow:hidden!important;}
         .hero .wrap{align-items:start!important;width:min(1400px,96%)!important;}
-        .hero .wrap > div:first-child{margin-top:-22px!important;}
+        .hero .wrap > div:first-child{margin-top:-12px!important;}
         .hero .eyebrow{display:none!important;}
         .hero h1{font-size:clamp(3.05rem,4.9vw,4.35rem)!important;line-height:1.16!important;margin:.15rem 0 .85rem!important;}
         .hero .lead, .hero p{font-size:clamp(1.22rem,1.48vw,1.44rem)!important;margin-bottom:1rem!important;line-height:1.72!important;max-width:46ch!important;}
         .hero .hero-actions, .hero .cta, .hero .btns{margin-top:.95rem!important;gap:.75rem!important;}
         .hero .hero-actions .btn, .hero .cta .btn, .hero .btns .btn{font-size:1.08rem!important;padding:.82rem 1.65rem!important;}
         .hero-art{max-width:780px!important;margin-top:-8px!important;transform:scale(1.18)!important;transform-origin:center center!important;}
-        @media(max-width:980px){
-          header.nav .wrap.ss-nav-box{padding:.45rem .75rem!important;}
-          header.nav .ss-brand-txt{font-size:1.25rem!important;}
-          header.nav .ss-nav-mid-controls{display:none!important;}
-          header.nav .nav-links{display:none!important;}
+        @media(max-width:1023px){
+          .phead, .page-hero{padding-top:5.6rem!important;}
+          .hero{padding-top:5.2rem!important;}
         }
       `;
       document.head.appendChild(st);
@@ -12621,6 +13088,13 @@ function renderAssistant(){
       if (/^\d+$/.test(raw) && !b.hasAttribute('data-count') && parseInt(raw, 10) > 0) {
         b.setAttribute('data-count', raw);
       }
+    });
+
+    document.querySelectorAll('.ss-stats').forEach(box => {
+      if (!('IntersectionObserver' in window)) return;
+      new IntersectionObserver((es, io) => {
+        if (es.some(e => e.isIntersecting)) { box.classList.add('go'); io.disconnect(); }
+      }, { threshold: 0.3 }).observe(box);
     });
 
     const countEls = document.querySelectorAll('[data-count]');
@@ -16417,6 +16891,9 @@ function kbStartBreathing() {
     else if (route === '/age-guide') {
       html = headerHtml('/age-guide') + renderAgeGuidePage() + footerHtml();
     }
+    else if (route === '/ancient-egypt') {
+      html = headerHtml('/ancient-egypt') + renderAncientEgyptPage() + footerHtml();
+    }
     else if (route === '/disability-support') {
       html = headerHtml('/disability-support') + renderDisabilitySupportHubPage() + footerHtml();
     }
@@ -18278,6 +18755,9 @@ if (!silent) initNeural(); else initHomeNeuralBg();
       const okQ = (!q || txt.includes(q));
       card.style.display = (okCat && okQ) ? '' : 'none';
     });
+    grid.querySelectorAll('.ds-sec').forEach(sec => {
+      sec.style.display = [...sec.querySelectorAll('.ds-kb-card')].some(c => c.style.display !== 'none') ? '' : 'none';
+    });
   }
   document.addEventListener('click', function(e){
     const chip = e.target.closest('[data-ds-filter]');
@@ -18290,4 +18770,34 @@ if (!silent) initNeural(); else initHomeNeuralBg();
   document.addEventListener('input', function(e){
     if (e.target && e.target.id === 'dsHubSearch') applyDsFilter();
   });
+})();
+
+
+;
+
+(function(){
+  // light motion: only opacity and translate, each element once, nothing runs while idle
+  if(!('IntersectionObserver' in window) || !Element.prototype.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var view=document.getElementById('view'); if(!view) return;
+  var SEL='h1,h2,.card,.step,.band,.cite', seen=new WeakSet(), queued=false;
+  var io=new IntersectionObserver(function(entries){
+    var n=0;
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.animate([{opacity:0,translate:'0 22px'},{opacity:1,translate:'0 0'}],
+        {duration:520,delay:Math.min(n++,5)*70,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+    });
+  },{rootMargin:'0px 0px -4% 0px'});
+  function scan(){
+    queued=false;
+    view.querySelectorAll(SEL).forEach(function(el){
+      if(seen.has(el)) return; seen.add(el);
+      if(el.closest('.rv,.ss-stats,[role=dialog]')) return;
+      io.observe(el);
+    });
+  }
+  new MutationObserver(function(){ if(!queued){ queued=true; requestAnimationFrame(scan); } }).observe(view,{childList:true,subtree:true});
+  addEventListener('hashchange',function(){ view.animate([{opacity:0},{opacity:1}],{duration:280,easing:'ease-out'}); });
+  scan();
 })();
